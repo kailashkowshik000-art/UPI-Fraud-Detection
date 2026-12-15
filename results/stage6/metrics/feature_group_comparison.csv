@@ -1,0 +1,7 @@
+algorithm,feature_group,feature_count,val_pr_auc,val_roc_auc,val_f1_score,val_f2_score,val_mcc,training_time_sec,latency_per_txn_ms
+XGBoost,Application-Only,93,0.99811,0.99996,0.9576,0.9797,0.9574,4.84,0.0017
+LightGBM,Application-Only,93,0.99833,0.99996,0.9531,0.9778,0.9529,2.73,0.0028
+CatBoost,Application-Only,93,0.99793,0.99996,0.9317,0.9696,0.9323,5.09,0.0006
+XGBoost,Combined,95,1.0,1.0,1.0,1.0,1.0,4.11,0.0009
+LightGBM,Combined,95,1.0,1.0,0.9992,0.9997,0.9992,1.79,0.001
+CatBoost,Combined,95,1.0,1.0,1.0,1.0,1.0,4.36,0.0003

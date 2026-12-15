@@ -1,0 +1,218 @@
+{
+  "pipeline": "custom_80k_20k",
+  "stage": "stage13_training_and_internal_validation",
+  "random_seed": 42,
+  "demo_20k_accessed": false,
+  "splits": {
+    "train_60d_rows": 53197,
+    "train_60d_fraud": 2663,
+    "val_15d_rows": 13328,
+    "val_15d_fraud": 657,
+    "internal_test_15d_rows": 13475,
+    "internal_test_15d_fraud": 680
+  },
+  "tier1_champion": {
+    "run_key": "tier1_app_behavioral__cost_sensitive__catboost",
+    "tier": "tier1_app_behavioral",
+    "strategy": "cost_sensitive",
+    "model": "catboost",
+    "train_rows": 53197,
+    "train_pos": 2663,
+    "features": 112,
+    "fit_seconds": 17.38,
+    "val_thr_f1": 0.843092,
+    "val_pr_auc": 0.940974,
+    "val_roc_auc": 0.992424,
+    "val_f1": 0.89101,
+    "val_precision": 0.933333,
+    "val_recall": 0.852359,
+    "val_brier": 0.014996,
+    "test_pr_auc": 0.930503,
+    "test_roc_auc": 0.989486,
+    "test_f1": 0.865533,
+    "test_precision": 0.912052,
+    "test_recall": 0.823529,
+    "test_brier": 0.016105,
+    "test_recall_1pct_fpr": 0.877941,
+    "test_recall_2pct_fpr": 0.908824,
+    "test_tn": 12741,
+    "test_fp": 54,
+    "test_fn": 120,
+    "test_tp": 560,
+    "val_thr_cost_10to1": 0.41,
+    "test_cost_precision": 0.705479,
+    "test_cost_recall": 0.908824,
+    "test_cost_f1": 0.794344
+  },
+  "tier2_champion": {
+    "run_key": "tier2_with_receiver_intel__smotenc__catboost",
+    "tier": "tier2_with_receiver_intel",
+    "strategy": "smotenc",
+    "model": "catboost",
+    "train_rows": 75801,
+    "train_pos": 25267,
+    "features": 115,
+    "fit_seconds": 32.31,
+    "val_thr_f1": 0.564992,
+    "val_pr_auc": 0.947825,
+    "val_roc_auc": 0.992536,
+    "val_f1": 0.902458,
+    "val_precision": 0.942053,
+    "val_recall": 0.866058,
+    "val_brier": 0.008163,
+    "test_pr_auc": 0.937363,
+    "test_roc_auc": 0.990959,
+    "test_f1": 0.870498,
+    "test_precision": 0.9088,
+    "test_recall": 0.835294,
+    "test_brier": 0.010069,
+    "test_recall_1pct_fpr": 0.870588,
+    "test_recall_2pct_fpr": 0.922059,
+    "test_tn": 12738,
+    "test_fp": 57,
+    "test_fn": 112,
+    "test_tp": 568,
+    "val_thr_cost_10to1": 0.15,
+    "test_cost_precision": 0.659729,
+    "test_cost_recall": 0.932353,
+    "test_cost_f1": 0.7727
+  },
+  "calibration_summary": {
+    "tier1_champion": {
+      "run_key": "tier1_app_behavioral__cost_sensitive__catboost",
+      "uncalibrated_test": {
+        "threshold": 0.843092,
+        "roc_auc": 0.989486,
+        "pr_auc": 0.930503,
+        "precision": 0.912052,
+        "recall": 0.823529,
+        "f1": 0.865533,
+        "brier_score": 0.016105,
+        "recall_at_1pct_fpr": 0.877941,
+        "recall_at_2pct_fpr": 0.908824,
+        "tn": 12741,
+        "fp": 54,
+        "fn": 120,
+        "tp": 560,
+        "support_pos": 680,
+        "support_neg": 12795
+      },
+      "platt_calibrated_test": {
+        "threshold": 0.431975,
+        "roc_auc": 0.989486,
+        "pr_auc": 0.930503,
+        "precision": 0.912052,
+        "recall": 0.823529,
+        "f1": 0.865533,
+        "brier_score": 0.0099,
+        "recall_at_1pct_fpr": 0.877941,
+        "recall_at_2pct_fpr": 0.908824,
+        "tn": 12741,
+        "fp": 54,
+        "fn": 120,
+        "tp": 560,
+        "support_pos": 680,
+        "support_neg": 12795
+      }
+    },
+    "tier2_champion": {
+      "run_key": "tier2_with_receiver_intel__smotenc__catboost",
+      "uncalibrated_test": {
+        "threshold": 0.564992,
+        "roc_auc": 0.990959,
+        "pr_auc": 0.937363,
+        "precision": 0.9088,
+        "recall": 0.835294,
+        "f1": 0.870498,
+        "brier_score": 0.010069,
+        "recall_at_1pct_fpr": 0.870588,
+        "recall_at_2pct_fpr": 0.922059,
+        "tn": 12738,
+        "fp": 57,
+        "fn": 112,
+        "tp": 568,
+        "support_pos": 680,
+        "support_neg": 12795
+      },
+      "platt_calibrated_test": {
+        "threshold": 0.441771,
+        "roc_auc": 0.990959,
+        "pr_auc": 0.937363,
+        "precision": 0.9088,
+        "recall": 0.835294,
+        "f1": 0.870498,
+        "brier_score": 0.009446,
+        "recall_at_1pct_fpr": 0.870588,
+        "recall_at_2pct_fpr": 0.922059,
+        "tn": 12738,
+        "fp": 57,
+        "fn": 112,
+        "tp": 568,
+        "support_pos": 680,
+        "support_neg": 12795
+      }
+    }
+  },
+  "shap_top15_tier1_champion": [
+    {
+      "feature": "num__Amount_Deviation",
+      "mean_abs_shap": 2.74581657999384
+    },
+    {
+      "feature": "num__Transaction_Amount_INR",
+      "mean_abs_shap": 2.2508259773951917
+    },
+    {
+      "feature": "bin__Is_New_Beneficiary",
+      "mean_abs_shap": 1.4625411452916475
+    },
+    {
+      "feature": "num__Failed_PIN_Attempts",
+      "mean_abs_shap": 1.4112236596651853
+    },
+    {
+      "feature": "num__Average_Transaction_Amount_INR",
+      "mean_abs_shap": 0.3783341110197904
+    },
+    {
+      "feature": "num__Last_Transaction_Gap_Minutes",
+      "mean_abs_shap": 0.17807331474498647
+    },
+    {
+      "feature": "cat__Authentication_Method_Device PIN",
+      "mean_abs_shap": 0.1718035485446315
+    },
+    {
+      "feature": "bin__Is_VPN_Used",
+      "mean_abs_shap": 0.14720378453073832
+    },
+    {
+      "feature": "num__Distance_From_Previous_Transaction_KM",
+      "mean_abs_shap": 0.1406591653102257
+    },
+    {
+      "feature": "num__day_of_week",
+      "mean_abs_shap": 0.12512060713096237
+    },
+    {
+      "feature": "num__Previous_Transaction_Count",
+      "mean_abs_shap": 0.12022874079516127
+    },
+    {
+      "feature": "bin__Is_New_Location",
+      "mean_abs_shap": 0.10516650681059221
+    },
+    {
+      "feature": "cat__Device_Type_Android",
+      "mean_abs_shap": 0.10233240514512236
+    },
+    {
+      "feature": "num__Account_Age_Days",
+      "mean_abs_shap": 0.0976672645220885
+    },
+    {
+      "feature": "cat__Receiver_City_Kozhikode",
+      "mean_abs_shap": 0.0543364264890543
+    }
+  ]
+}

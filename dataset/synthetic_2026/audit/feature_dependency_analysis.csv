@@ -1,0 +1,8 @@
+ablation_scenario,feature_count,description,lr_test_roc_auc,lr_test_pr_auc,dt_test_roc_auc,dt_test_pr_auc
+Baseline (All 95 Features),95,Complete feature set,0.9981,0.9366,1.0,0.9998
+Ablation 1: Exclude Network Inflow/Outflow,94,Removes highest univariate predictor,0.9958,0.9069,0.9928,0.8005
+Ablation 2: Exclude Both Network Telemetry,93,Pure application-level feature space,0.989,0.7981,0.9892,0.7922
+Ablation 3: Exclude Geo Travel Features,89,Tests model resilience when geolocation/GPS telemetry is unavailable,0.9369,0.3508,0.9714,0.818
+Ablation 4: Exclude Device Integrity Flags,89,Tests detection without device fingerprinting signals,0.9897,0.7979,0.9892,0.7922
+Ablation 5: Exclude Velocity Features,87,Tests detection without transaction velocity windows,0.9822,0.7354,0.9892,0.7922
+Ablation 6: Minimalist Feature Set (Transaction Core Only),13,Only basic transaction payload fields available,0.871,0.0865,0.8914,0.1143

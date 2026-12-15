@@ -1,0 +1,132 @@
+{
+  "train_80k_total": 80000,
+  "demo_20k_total": 20000,
+  "chronological_splits": {
+    "train_60d": {
+      "rows": 53197,
+      "fraud_count": 2663,
+      "fraud_rate_pct": 5.0059,
+      "date_min": "2026-01-01",
+      "date_max": "2026-03-01",
+      "first_txn_flags": 9583
+    },
+    "val_15d": {
+      "rows": 13328,
+      "fraud_count": 657,
+      "fraud_rate_pct": 4.9295,
+      "date_min": "2026-03-02",
+      "date_max": "2026-03-16",
+      "first_txn_flags": 33
+    },
+    "internal_test_15d": {
+      "rows": 13475,
+      "fraud_count": 680,
+      "fraud_rate_pct": 5.0464,
+      "date_min": "2026-03-17",
+      "date_max": "2026-03-31",
+      "first_txn_flags": 6
+    },
+    "demo_20k_holdout": {
+      "rows": 20000,
+      "fraud_count": 1000,
+      "fraud_rate_pct": 5.0,
+      "date_min": "2026-01-01",
+      "date_max": "2026-03-31",
+      "first_txn_flags": 2372
+    }
+  },
+  "tiers": {
+    "tier1_app_behavioral": {
+      "raw_numerical_count": 13,
+      "raw_binary_count": 7,
+      "raw_categorical_count": 9,
+      "transformed_feature_count": 112,
+      "train_shape": [
+        53197,
+        112
+      ],
+      "val_shape": [
+        13328,
+        112
+      ],
+      "internal_test_shape": [
+        13475,
+        112
+      ],
+      "demo_shape": [
+        20000,
+        112
+      ],
+      "sample_feature_names_head": [
+        "num__Transaction_Amount_INR",
+        "num__Failed_PIN_Attempts",
+        "num__Account_Age_Days",
+        "num__Previous_Transaction_Count",
+        "num__Average_Transaction_Amount_INR",
+        "num__Last_Transaction_Gap_Minutes",
+        "num__Transactions_Last_1_Hour",
+        "num__Transactions_Last_24_Hours",
+        "num__Amount_Deviation",
+        "num__Transaction_Velocity"
+      ],
+      "sample_feature_names_tail": [
+        "cat__Device_Type_iOS",
+        "cat__OS_Type_Android",
+        "cat__OS_Type_Web",
+        "cat__OS_Type_iOS",
+        "cat__Authentication_Method_Biometric",
+        "cat__Authentication_Method_Device PIN",
+        "cat__Authentication_Method_UPI PIN",
+        "cat__Transaction_Channel_Bank App",
+        "cat__Transaction_Channel_Mobile App",
+        "cat__Transaction_Channel_Web Portal"
+      ]
+    },
+    "tier2_with_receiver_intel": {
+      "raw_numerical_count": 15,
+      "raw_binary_count": 8,
+      "raw_categorical_count": 9,
+      "transformed_feature_count": 115,
+      "train_shape": [
+        53197,
+        115
+      ],
+      "val_shape": [
+        13328,
+        115
+      ],
+      "internal_test_shape": [
+        13475,
+        115
+      ],
+      "demo_shape": [
+        20000,
+        115
+      ],
+      "sample_feature_names_head": [
+        "num__Transaction_Amount_INR",
+        "num__Failed_PIN_Attempts",
+        "num__Account_Age_Days",
+        "num__Previous_Transaction_Count",
+        "num__Average_Transaction_Amount_INR",
+        "num__Last_Transaction_Gap_Minutes",
+        "num__Transactions_Last_1_Hour",
+        "num__Transactions_Last_24_Hours",
+        "num__Amount_Deviation",
+        "num__Transaction_Velocity"
+      ],
+      "sample_feature_names_tail": [
+        "cat__Device_Type_iOS",
+        "cat__OS_Type_Android",
+        "cat__OS_Type_Web",
+        "cat__OS_Type_iOS",
+        "cat__Authentication_Method_Biometric",
+        "cat__Authentication_Method_Device PIN",
+        "cat__Authentication_Method_UPI PIN",
+        "cat__Transaction_Channel_Bank App",
+        "cat__Transaction_Channel_Mobile App",
+        "cat__Transaction_Channel_Web Portal"
+      ]
+    }
+  }
+}

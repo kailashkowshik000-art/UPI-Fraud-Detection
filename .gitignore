@@ -1,0 +1,122 @@
+# ==========================================
+# ENVIRONMENT VARIABLES & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+secrets/
+credentials/
+
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+reports/coverage/
+.tox/
+.nox/
+.venv/
+venv/
+ENV/
+build/
+*.egg-info/
+.eggs/
+
+# ==========================================
+# NODE.JS / FRONTEND
+# ==========================================
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# ==========================================
+# IDE & EDITORS
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# OPERATING SYSTEM
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# LOGS & TEMPORARY FILES
+# ==========================================
+*.log
+logs/
+*.tmp
+*.temp
+.eslintcache
+catboost_info/
+
+# ==========================================
+# LOCAL AI AGENT FRAMEWORK
+# ==========================================
+.agents/skills/gravitas/
+
+# ==========================================
+# ARCHIVED DATASETS & EXPERIMENTS
+# ==========================================
+archive/
+results/workspace_sessions/
+
+# ==========================================
+# LARGE TRAINING DATASETS
+# ==========================================
+dataset/synthetic_2026/raw/*.csv
+dataset/synthetic_2026/processed/*.csv
+dataset/synthetic_2026/stage8_independent/*.csv
+
+dataset/custom_80k_20k/raw/upi_fraud_train_80k.csv
+
+# ==========================================
+# GENERATED PREDICTION FILES
+# ==========================================
+models/synthetic_2026/stage5_test_predictions.csv
+results/stage8/predictions/*.csv
+
+# ==========================================
+# LOCAL DATABASE & BACKUPS
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.backup
+*.dump
+backups/
+
+# ==========================================
+# NOTE: IMPORTANT PROJECT FILES ARE INTENTIONALLY
+# NOT IGNORED. KEEP THESE TRACKED:
+#
+# models/                         Trained models and metadata
+# results/stage6/models/          Backend inference models
+# results/stage7/configurations/  Calibration and threshold configs
+# dataset/synthetic_2026/processed/*.json
+#                                 Preprocessing metadata
+# tests/fixtures/                  Required test datasets
+# reports/figures/*.png            Report/test figures
+#
+# Do not add blanket ignore rules for these paths.
+# ==========================================

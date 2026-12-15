@@ -1,0 +1,112 @@
+{
+  "LightGBM_Approach_B (CHAMPION)": {
+    "status": "VALID",
+    "sha256": "6b0bccd7cb6bdb80bbabc3d6e8e3f163433503f734d084bed920bd6b12bbe2c8",
+    "size_bytes": 368519,
+    "modified_time": "Fri Nov 13 19:56:39 2026",
+    "recomputed_test_roc_auc": 1.0,
+    "recomputed_test_pr_auc": 1.0,
+    "matched_prediction_column": "LightGBM (Approach B (Cost-Sensitive))",
+    "max_probability_delta_vs_csv": 1.1102230246251565e-16,
+    "exact_csv_match": true
+  },
+  "XGBoost_Approach_B": {
+    "status": "VALID",
+    "sha256": "3f230ac5e7aec82c918ffa65980a0e5de62014100d3a6847df2985e8336ec5e8",
+    "size_bytes": 187201,
+    "modified_time": "Fri Nov 13 19:56:37 2026",
+    "recomputed_test_roc_auc": 1.0,
+    "recomputed_test_pr_auc": 1.0,
+    "matched_prediction_column": "XGBoost (Approach B (Cost-Sensitive))",
+    "max_probability_delta_vs_csv": 2.948303223782034e-08,
+    "exact_csv_match": true
+  },
+  "CatBoost_Approach_B": {
+    "status": "VALID",
+    "sha256": "5d83b0bc90ad187c1a696225d43d3e1a06dc8f684071141a666d90397d2f1841",
+    "size_bytes": 182097,
+    "modified_time": "Fri Nov 13 19:56:43 2026",
+    "recomputed_test_roc_auc": 1.0,
+    "recomputed_test_pr_auc": 1.0,
+    "matched_prediction_column": "CatBoost (Approach B (Cost-Sensitive))",
+    "max_probability_delta_vs_csv": 1.1102230246251565e-16,
+    "exact_csv_match": true
+  },
+  "Random_Forest_Approach_B": {
+    "status": "VALID",
+    "sha256": "2a585db57dee5ffc378581d96da6724b9ae9b7f5e0028b4bffa16d36929d7f16",
+    "size_bytes": 2319699,
+    "modified_time": "Fri Nov 13 19:56:34 2026",
+    "recomputed_test_roc_auc": 1.0,
+    "recomputed_test_pr_auc": 1.0,
+    "matched_prediction_column": "Random Forest (Approach B (Cost-Sensitive))",
+    "max_probability_delta_vs_csv": 3.3306690738754696e-16,
+    "exact_csv_match": true
+  },
+  "Logistic_Regression_Approach_B": {
+    "status": "VALID",
+    "sha256": "756be5010153c4cb76e58dd0f597e848d8655c7551eb5871a4b3abc5e2d0536f",
+    "size_bytes": 3861,
+    "modified_time": "Fri Nov 13 19:56:31 2026",
+    "recomputed_test_roc_auc": 0.998052,
+    "recomputed_test_pr_auc": 0.93663,
+    "matched_prediction_column": "Logistic Regression (Approach B (Cost-Sensitive))",
+    "max_probability_delta_vs_csv": 1.1102230246251565e-16,
+    "exact_csv_match": true
+  },
+  "LightGBM_Approach_A": {
+    "status": "VALID",
+    "sha256": "e2647acc0eefdf0a72bb54712a6e464665209a8ab3689414c105f3201fe47258",
+    "size_bytes": 431929,
+    "modified_time": "Fri Nov 13 19:56:13 2026",
+    "recomputed_test_roc_auc": 1.0,
+    "recomputed_test_pr_auc": 1.0,
+    "matched_prediction_column": "LightGBM (Approach A (SMOTENC))",
+    "max_probability_delta_vs_csv": 1.1102230246251565e-16,
+    "exact_csv_match": true
+  },
+  "XGBoost_Approach_A": {
+    "status": "VALID",
+    "sha256": "2d89452723a8fd431b253ba906d61d50e32d021997687e0a19ac5904a379e020",
+    "size_bytes": 186566,
+    "modified_time": "Fri Nov 13 19:56:11 2026",
+    "recomputed_test_roc_auc": 1.0,
+    "recomputed_test_pr_auc": 1.0,
+    "matched_prediction_column": "XGBoost (Approach A (SMOTENC))",
+    "max_probability_delta_vs_csv": 2.9571533222139124e-08,
+    "exact_csv_match": true
+  },
+  "CatBoost_Approach_A": {
+    "status": "VALID",
+    "sha256": "70205e90714fab36fec109f62a506f14a17f70fc30ae883d4131f4aec74f30b8",
+    "size_bytes": 182177,
+    "modified_time": "Fri Nov 13 19:56:18 2026",
+    "recomputed_test_roc_auc": 1.0,
+    "recomputed_test_pr_auc": 1.0,
+    "matched_prediction_column": "CatBoost (Approach A (SMOTENC))",
+    "max_probability_delta_vs_csv": 1.1102230246251565e-16,
+    "exact_csv_match": true
+  },
+  "Random_Forest_Approach_A": {
+    "status": "VALID",
+    "sha256": "d0f2d4b87cb500fa3681f9b556d25c7dc73e0a3369635643dcb137a301fa907d",
+    "size_bytes": 2326172,
+    "modified_time": "Fri Nov 13 19:56:07 2026",
+    "recomputed_test_roc_auc": 1.0,
+    "recomputed_test_pr_auc": 1.0,
+    "matched_prediction_column": "Random Forest (Approach A (SMOTENC))",
+    "max_probability_delta_vs_csv": 2.220446049250313e-16,
+    "exact_csv_match": true
+  },
+  "Logistic_Regression_Approach_A": {
+    "status": "VALID",
+    "sha256": "73ba21044a5066a8c6db2afe9c97011b542ba249d67435ff3fbf74536278ac5b",
+    "size_bytes": 3851,
+    "modified_time": "Fri Nov 13 19:56:01 2026",
+    "recomputed_test_roc_auc": 0.995768,
+    "recomputed_test_pr_auc": 0.924981,
+    "matched_prediction_column": "Logistic Regression (Approach A (SMOTENC))",
+    "max_probability_delta_vs_csv": 1.1102230246251565e-16,
+    "exact_csv_match": true
+  }
+}

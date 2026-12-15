@@ -1,0 +1,19 @@
+model_configuration,scenario_code,scenario_name,total_cases,detected_or_cleared,errors,accuracy_rate_pct,mean_score
+Optimized LightGBM (Application-Only),F01,Account Takeover (ATO),85,85,0,100.0,0.999751
+Optimized CatBoost (Combined),F01,Account Takeover (ATO),85,85,0,100.0,0.999913
+Optimized LightGBM (Application-Only),F02,UPI Phishing & Fake Collect,85,85,0,100.0,0.999269
+Optimized CatBoost (Combined),F02,UPI Phishing & Fake Collect,85,85,0,100.0,0.999926
+Optimized LightGBM (Application-Only),F03,Rapid Smurfing & Velocity Storm,85,85,0,100.0,0.942984
+Optimized CatBoost (Combined),F03,Rapid Smurfing & Velocity Storm,85,85,0,100.0,0.999887
+Optimized LightGBM (Application-Only),F04,Amount Outlier Anomaly,85,85,0,100.0,0.99757
+Optimized CatBoost (Combined),F04,Amount Outlier Anomaly,85,85,0,100.0,0.99927
+Optimized LightGBM (Application-Only),F05,New Receiver & Payee Fraud,85,85,0,100.0,0.999821
+Optimized CatBoost (Combined),F05,New Receiver & Payee Fraud,85,85,0,100.0,0.999963
+Optimized LightGBM (Application-Only),F06,Device Botnet & Emulator Farm,85,85,0,100.0,0.999827
+Optimized CatBoost (Combined),F06,Device Botnet & Emulator Farm,85,85,0,100.0,0.999979
+Optimized LightGBM (Application-Only),F07,Geographic Velocity Anomaly,85,85,0,100.0,0.999847
+Optimized CatBoost (Combined),F07,Geographic Velocity Anomaly,85,85,0,100.0,0.999745
+Optimized LightGBM (Application-Only),F08,Mule Account Layering & Sweep,85,85,0,100.0,0.999549
+Optimized CatBoost (Combined),F08,Mule Account Layering & Sweep,85,85,0,100.0,0.999975
+Optimized LightGBM (Application-Only),GENUINE,Legitimate Transactions (Specificity),33320,33135,185,99.44,0.0037
+Optimized CatBoost (Combined),GENUINE,Legitimate Transactions (Specificity),33320,33320,0,100.0,0.000166

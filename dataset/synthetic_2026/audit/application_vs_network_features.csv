@@ -1,0 +1,4 @@
+feature_group,feature_count,description,lr_val_roc_auc,lr_test_roc_auc,lr_val_pr_auc,lr_test_pr_auc,lr_test_brier_score,dt_val_roc_auc,dt_test_roc_auc,dt_val_pr_auc,dt_test_pr_auc,dt_test_brier_score
+Full Feature Set (All 95 Features),95,Combined application-level and network telemetry,0.9977,0.9981,0.9393,0.9366,0.01506,1.0,1.0,0.9998,0.9998,3e-05
+Application-Level Features (93 Features),93,"Device, user, behavioral, and local session features",0.989,0.989,0.8052,0.7981,0.06399,0.9877,0.9892,0.7794,0.7922,0.03845
+Network-Level Telemetry Only (2 Features),2,receiver_inflow_to_outflow_ratio_24h & receiver_distinct_senders_last_24h,0.9904,0.9912,0.8485,0.8532,0.04685,1.0,1.0,0.9987,0.9979,0.00033

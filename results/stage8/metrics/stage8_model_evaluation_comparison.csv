@@ -1,0 +1,7 @@
+model_configuration,feature_group,operating_threshold,operating_note,pr_auc,roc_auc,precision,recall,f1_score,f2_score,specificity,fpr,fnr,mcc,tp,tn,fp,fn,brier_score_uncalibrated,brier_score_calibrated,log_loss_uncalibrated,log_loss_calibrated,ece_uncalibrated,ece_calibrated,financial_loss_inr
+Optimized XGBoost (Application-Only),Application-Only (93),0.5,Standard Baseline (t=0.50),0.998117,0.999957,0.8827,0.9956,0.9357,0.9707,0.9973,0.0027,0.00441,0.9361,677,33230,90,3,0.001821,0.000562,0.00611,0.00211,0.00358,0.00035,4800.0
+Optimized LightGBM (Application-Only),Application-Only (93),0.16,Stage 7 Cost-Minimized Champion (t=0.16),0.998273,0.999961,0.7861,1.0,0.8803,0.9484,0.9944,0.00555,0.0,0.8842,680,33135,185,0,0.001997,0.00062,0.00655,0.00217,0.00347,0.00053,3700.0
+Optimized CatBoost (Application-Only),Application-Only (93),0.5,Standard Baseline (t=0.50),0.997677,0.999946,0.8246,0.9956,0.9021,0.9559,0.9957,0.00432,0.00441,0.9041,677,33176,144,3,0.002912,0.000624,0.00971,0.0023,0.0058,0.0004,5880.0
+Optimized XGBoost (Combined),Combined (95),0.5,Standard Baseline (t=0.50),1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0,680,33320,0,0,2e-06,0.0,8e-05,1e-05,8e-05,1e-05,0.0
+Optimized LightGBM (Combined),Combined (95),0.5,Standard Baseline (t=0.50),1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0,680,33320,0,0,0.0,0.0,1e-05,1e-05,1e-05,1e-05,0.0
+Optimized CatBoost (Combined),Combined (95),0.95,Stage 7 Cost-Minimized Champion (t=0.95),1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,1.0,680,33320,0,0,2.5e-05,0.0,0.00018,1e-05,0.00017,1e-05,0.0

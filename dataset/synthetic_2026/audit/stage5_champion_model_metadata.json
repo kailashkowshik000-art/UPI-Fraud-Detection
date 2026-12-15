@@ -1,0 +1,38 @@
+{
+  "model_title": "Champion UPI Fraud Detection Model",
+  "algorithm": "LightGBM",
+  "imbalance_handling_approach": "Approach B (Cost-Sensitive)",
+  "training_dataset": "train_original.csv",
+  "feature_space": "Combined Full Pre-Authorization Features (95 features)",
+  "selection_protocol": "Strict Validation PR-AUC Maximization (Out-of-Time Days 126\u2013153)",
+  "optimal_decision_threshold": 0.95,
+  "validation_performance": {
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "f1_score": 1.0,
+    "financial_cost_inr": 0.0
+  },
+  "held_out_test_generalization": {
+    "test_period": "Days 153\u2013180 (June 2 to June 28, 2024)",
+    "total_test_transactions": 30000,
+    "test_fraud_count": 590,
+    "test_pr_auc": 1.0,
+    "test_roc_auc": 1.0,
+    "test_f1_score": 1.0,
+    "test_precision": 1.0,
+    "test_recall": 1.0,
+    "test_specificity": 1.0,
+    "test_mcc": 1.0,
+    "true_positives": 590,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "true_negatives": 29410,
+    "financial_loss_inr": 0.0
+  },
+  "runner_up_model": {
+    "model_name": "XGBoost (Approach B (Cost-Sensitive))",
+    "val_pr_auc": 1.0,
+    "test_pr_auc": 1.0,
+    "test_f1": 1.0
+  }
+}

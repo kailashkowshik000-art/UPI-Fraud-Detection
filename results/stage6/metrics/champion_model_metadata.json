@@ -1,0 +1,77 @@
+{
+  "model_title": "Stage 6 Optimized Champion UPI Fraud Model",
+  "provisional_champion": "Optimized CatBoost (Combined)",
+  "algorithm": "CatBoost",
+  "feature_group": "Combined",
+  "feature_count": 95,
+  "optimization_objective": "Mean Temporal Cross-Validation PR-AUC (Expanding Window)",
+  "provisional_decision_threshold": 0.5,
+  "validation_performance": {
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "f2_score": 1.0,
+    "mcc": 1.0,
+    "specificity": 1.0,
+    "brier_score": 3e-05,
+    "inference_latency_ms_per_txn": 0.0003,
+    "training_time_sec": 4.36
+  },
+  "best_per_category": {
+    "best_application_only": {
+      "model": "Optimized LightGBM (Application-Only)",
+      "val_pr_auc": 0.99833,
+      "val_f1": 0.9531,
+      "latency_ms": 0.0028
+    },
+    "best_combined": {
+      "model": "Optimized XGBoost (Combined)",
+      "val_pr_auc": 1.0,
+      "val_f1": 1.0,
+      "latency_ms": 0.0009
+    },
+    "best_xgboost_params": {
+      "n_estimators": 300,
+      "max_depth": 7,
+      "learning_rate": 0.03927490761510906,
+      "min_child_weight": 5,
+      "subsample": 0.8946877768511011,
+      "colsample_bytree": 0.7446679037847557,
+      "gamma": 1.8044892704087228,
+      "reg_alpha": 0.2525761081647452,
+      "reg_lambda": 5.401414922562878,
+      "scale_pos_weight_mult": 1.0483026420473769
+    },
+    "best_lightgbm_params": {
+      "n_estimators": 300,
+      "learning_rate": 0.03117241584008014,
+      "num_leaves": 16,
+      "max_depth": 9,
+      "min_child_samples": 27,
+      "subsample": 0.9801950531213153,
+      "colsample_bytree": 0.9108948503325973,
+      "reg_alpha": 0.2235725132937356,
+      "reg_lambda": 0.7661628714856092,
+      "scale_pos_weight_mult": 1.1694232604167318
+    },
+    "best_catboost_params": {
+      "iterations": 250,
+      "depth": 4,
+      "learning_rate": 0.10847625983427057,
+      "l2_leaf_reg": 8.222435645723383,
+      "random_strength": 4.765186077938613,
+      "bagging_temperature": 0.7906871250932669,
+      "border_count": 83,
+      "scale_pos_weight_mult": 1.0995086059893395
+    }
+  },
+  "temporal_cv_summary": {
+    "xgboost_mean_temporal_pr_auc": 0.9977639192654215,
+    "lightgbm_mean_temporal_pr_auc": 0.9979383104767336,
+    "catboost_mean_temporal_pr_auc": 0.9982604101703793
+  },
+  "test_set_protection_statement": "MANDATORY: test.csv was strictly excluded from optimization, validation, and threshold selection.",
+  "status": "PROVISIONAL_PENDING_STAGE_8_INDEPENDENT_EVALUATION"
+}

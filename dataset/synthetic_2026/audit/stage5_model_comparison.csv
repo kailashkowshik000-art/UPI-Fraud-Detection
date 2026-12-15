@@ -1,0 +1,11 @@
+model_name,imbalance_approach,val_pr_auc,val_roc_auc,val_f1_tuned,val_optimal_threshold,test_pr_auc,test_roc_auc,test_f1_tuned,test_precision_tuned,test_recall_tuned,test_specificity_tuned,test_financial_cost_inr,training_time_sec
+Random Forest,Approach A (SMOTENC),1.0,1.0,1.0,0.7538,1.0,1.0,1.0,1.0,1.0,1.0,0.0,5.41
+XGBoost,Approach A (SMOTENC),1.0,1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,1.0,0.0,3.45
+LightGBM,Approach B (Cost-Sensitive),1.0,1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,1.0,0.0,1.42
+LightGBM,Approach A (SMOTENC),1.0,1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,1.0,0.0,2.04
+CatBoost,Approach A (SMOTENC),1.0,1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,1.0,0.0,4.83
+Random Forest,Approach B (Cost-Sensitive),1.0,1.0,1.0,0.8413,1.0,1.0,0.9975,1.0,0.9949,1.0,3000.0,2.71
+CatBoost,Approach B (Cost-Sensitive),1.0,1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,1.0,0.0,3.72
+XGBoost,Approach B (Cost-Sensitive),1.0,1.0,1.0,0.95,1.0,1.0,1.0,1.0,1.0,1.0,0.0,2.67
+Logistic Regression,Approach B (Cost-Sensitive),0.9393,0.9977,0.8789,0.95,0.9366,0.9981,0.8878,0.8531,0.9254,0.9968,45880.0,12.73
+Logistic Regression,Approach A (SMOTENC),0.9366,0.9933,0.8871,0.8906,0.925,0.9958,0.8814,0.9456,0.8254,0.999,103560.0,16.39

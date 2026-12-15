@@ -1,0 +1,227 @@
+{
+  "csv_header_check": {
+    "train_col_count": 38,
+    "demo_col_count": 38,
+    "expected_col_count": 38,
+    "train_matches_expected_exactly": true,
+    "demo_matches_expected_exactly": true,
+    "index_or_unnamed_columns_found": [],
+    "train_first_5_cols": [
+      "Transaction_ID",
+      "Transaction_Timestamp",
+      "Sender_ID",
+      "Receiver_ID",
+      "Transaction_Amount_INR"
+    ],
+    "train_row1_first_5": [
+      "UPI000000002",
+      "2026-01-01 16:20:01",
+      "USR01830",
+      "BEN16918",
+      "940.04"
+    ],
+    "demo_first_5_cols": [
+      "Transaction_ID",
+      "Transaction_Timestamp",
+      "Sender_ID",
+      "Receiver_ID",
+      "Transaction_Amount_INR"
+    ],
+    "demo_row1_first_5": [
+      "UPI000000001",
+      "2026-01-01 16:20:00",
+      "USR00306",
+      "BEN03137",
+      "1507.6"
+    ]
+  },
+  "packages": {
+    "sklearn": "1.9.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "imblearn": "0.14.2",
+    "shap": "0.54.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.1"
+  },
+  "causality_check_on_80k": {
+    "receiver_count_monotonic_decreases": 0,
+    "receiver_uniq_senders_monotonic_decreases": 0,
+    "receiver_first_seen_gt_0_in_80k": 2894,
+    "receiver_count_eq_0_rows": 13603,
+    "multi_txn_receivers_static_count": 0,
+    "multi_txn_receivers_varying_count": 14389,
+    "sender_prev_count_decreases": 0,
+    "sample_receiver_traces": {
+      "BEN00180": [
+        {
+          "Transaction_Timestamp": "2026-01-02 23:02:56",
+          "Sender_ID": "USR04873",
+          "Receiver_Transaction_Count": 0,
+          "Receiver_Unique_Senders": 0,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-04 23:11:14",
+          "Sender_ID": "USR02322",
+          "Receiver_Transaction_Count": 1,
+          "Receiver_Unique_Senders": 1,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 1,
+          "Fraud_Type": "Rapid Transaction / Mule Activity"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-05 23:08:36",
+          "Sender_ID": "USR05475",
+          "Receiver_Transaction_Count": 2,
+          "Receiver_Unique_Senders": 2,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-08 23:08:13",
+          "Sender_ID": "USR10184",
+          "Receiver_Transaction_Count": 3,
+          "Receiver_Unique_Senders": 3,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 1,
+          "Fraud_Type": "Rapid Transaction / Mule Activity"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-09 23:12:02",
+          "Sender_ID": "USR04411",
+          "Receiver_Transaction_Count": 4,
+          "Receiver_Unique_Senders": 4,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-12 23:02:14",
+          "Sender_ID": "USR04411",
+          "Receiver_Transaction_Count": 5,
+          "Receiver_Unique_Senders": 5,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        }
+      ],
+      "BEN11206": [
+        {
+          "Transaction_Timestamp": "2026-01-03 23:02:36",
+          "Sender_ID": "USR10176",
+          "Receiver_Transaction_Count": 0,
+          "Receiver_Unique_Senders": 0,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-04 23:07:57",
+          "Sender_ID": "USR04103",
+          "Receiver_Transaction_Count": 1,
+          "Receiver_Unique_Senders": 1,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-06 23:00:17",
+          "Sender_ID": "USR07680",
+          "Receiver_Transaction_Count": 2,
+          "Receiver_Unique_Senders": 2,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-06 23:13:51",
+          "Sender_ID": "USR07680",
+          "Receiver_Transaction_Count": 3,
+          "Receiver_Unique_Senders": 3,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-07 23:08:55",
+          "Sender_ID": "USR08952",
+          "Receiver_Transaction_Count": 4,
+          "Receiver_Unique_Senders": 3,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-07 23:51:16",
+          "Sender_ID": "USR08952",
+          "Receiver_Transaction_Count": 5,
+          "Receiver_Unique_Senders": 4,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        }
+      ],
+      "BEN03820": [
+        {
+          "Transaction_Timestamp": "2026-01-01 23:06:42",
+          "Sender_ID": "USR05586",
+          "Receiver_Transaction_Count": 0,
+          "Receiver_Unique_Senders": 0,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-06 23:54:25",
+          "Sender_ID": "USR06401",
+          "Receiver_Transaction_Count": 2,
+          "Receiver_Unique_Senders": 2,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-07 23:03:03",
+          "Sender_ID": "USR00469",
+          "Receiver_Transaction_Count": 3,
+          "Receiver_Unique_Senders": 3,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-08 23:02:14",
+          "Sender_ID": "USR03865",
+          "Receiver_Transaction_Count": 4,
+          "Receiver_Unique_Senders": 4,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-09 23:02:58",
+          "Sender_ID": "USR00469",
+          "Receiver_Transaction_Count": 5,
+          "Receiver_Unique_Senders": 5,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        },
+        {
+          "Transaction_Timestamp": "2026-01-14 22:09:27",
+          "Sender_ID": "USR00469",
+          "Receiver_Transaction_Count": 6,
+          "Receiver_Unique_Senders": 5,
+          "High_Risk_Receiver": 0,
+          "Fraud_Label": 0,
+          "Fraud_Type": "NULL"
+        }
+      ]
+    }
+  }
+}

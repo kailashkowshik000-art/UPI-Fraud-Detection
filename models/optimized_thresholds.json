@@ -1,0 +1,352 @@
+{
+  "best_thresholds": {
+    "XGBoost (SMOTENC)": {
+      "opt_theta_f1": 0.7100000000000001,
+      "f1": 0.8918918918918919,
+      "precision": 0.9065934065934066,
+      "recall": 0.8776595744680851,
+      "tp": 165,
+      "fp": 17,
+      "tn": 14795,
+      "fn": 23,
+      "opt_theta_f2": 0.42000000000000004,
+      "f2": 0.8975659229208925,
+      "recall_at_f2": 0.9414893617021277,
+      "precision_at_f2": 0.7564102564102564,
+      "opt_theta_cost": 0.060000000000000005,
+      "min_cost_standard": 6180.0,
+      "recall_at_min_cost": 0.9946808510638298
+    },
+    "LightGBM (SMOTENC)": {
+      "opt_theta_f1": 0.66,
+      "f1": 0.891304347826087,
+      "precision": 0.9111111111111111,
+      "recall": 0.8723404255319149,
+      "tp": 164,
+      "fp": 16,
+      "tn": 14796,
+      "fn": 24,
+      "opt_theta_f2": 0.26,
+      "f2": 0.9012219959266802,
+      "recall_at_f2": 0.9414893617021277,
+      "precision_at_f2": 0.7695652173913043,
+      "opt_theta_cost": 0.02,
+      "min_cost_standard": 7340.0,
+      "recall_at_min_cost": 0.9840425531914894
+    },
+    "CatBoost (SMOTENC)": {
+      "opt_theta_f1": 0.8200000000000001,
+      "f1": 0.888888888888889,
+      "precision": 0.9570552147239264,
+      "recall": 0.8297872340425532,
+      "tp": 156,
+      "fp": 7,
+      "tn": 14805,
+      "fn": 32,
+      "opt_theta_f2": 0.47000000000000003,
+      "f2": 0.9001040582726327,
+      "recall_at_f2": 0.9202127659574468,
+      "precision_at_f2": 0.8277511961722488,
+      "opt_theta_cost": 0.16,
+      "min_cost_standard": 6220.0,
+      "recall_at_min_cost": 0.9787234042553191
+    },
+    "XGBoost (Cost-Sensitive)": {
+      "opt_theta_f1": 0.8,
+      "f1": 0.8894878706199462,
+      "precision": 0.9016393442622951,
+      "recall": 0.8776595744680851,
+      "tp": 165,
+      "fp": 18,
+      "tn": 14794,
+      "fn": 23,
+      "opt_theta_f2": 0.23,
+      "f2": 0.8992805755395683,
+      "recall_at_f2": 0.9308510638297872,
+      "precision_at_f2": 0.7918552036199095,
+      "opt_theta_cost": 0.03,
+      "min_cost_standard": 4420.0,
+      "recall_at_min_cost": 0.9893617021276596
+    },
+    "LightGBM (Cost-Sensitive)": {
+      "opt_theta_f1": 0.93,
+      "f1": 0.8997289972899729,
+      "precision": 0.9171270718232044,
+      "recall": 0.8829787234042553,
+      "tp": 166,
+      "fp": 15,
+      "tn": 14797,
+      "fn": 22,
+      "opt_theta_f2": 0.75,
+      "f2": 0.9048603929679422,
+      "recall_at_f2": 0.9308510638297872,
+      "precision_at_f2": 0.813953488372093,
+      "opt_theta_cost": 0.09999999999999999,
+      "min_cost_standard": 3360.0,
+      "recall_at_min_cost": 1.0
+    },
+    "CatBoost (Cost-Sensitive)": {
+      "opt_theta_f1": 0.92,
+      "f1": 0.904494382022472,
+      "precision": 0.9583333333333334,
+      "recall": 0.8563829787234043,
+      "tp": 161,
+      "fp": 7,
+      "tn": 14805,
+      "fn": 27,
+      "opt_theta_f2": 0.81,
+      "f2": 0.8879492600422834,
+      "recall_at_f2": 0.8936170212765957,
+      "precision_at_f2": 0.865979381443299,
+      "opt_theta_cost": 0.08,
+      "min_cost_standard": 4940.0,
+      "recall_at_min_cost": 0.9946808510638298
+    }
+  },
+  "gradient_descent_comparison": {
+    "XGBoost (SMOTENC)": {
+      "grid_theta": 0.7100000000000001,
+      "grid_f1": 0.8918918918918919,
+      "gd_theta": 0.7323647141456604,
+      "gd_f1": 0.8913043478260869
+    },
+    "LightGBM (SMOTENC)": {
+      "grid_theta": 0.66,
+      "grid_f1": 0.891304347826087,
+      "gd_theta": 0.6538880118738344,
+      "gd_f1": 0.8888888888888888
+    },
+    "CatBoost (SMOTENC)": {
+      "grid_theta": 0.8200000000000001,
+      "grid_f1": 0.888888888888889,
+      "gd_theta": 0.5875415395995118,
+      "gd_f1": 0.8825065274151436
+    },
+    "XGBoost (Cost-Sensitive)": {
+      "grid_theta": 0.8,
+      "grid_f1": 0.8894878706199462,
+      "gd_theta": 0.7472501993179321,
+      "gd_f1": 0.8870967741935484
+    },
+    "LightGBM (Cost-Sensitive)": {
+      "grid_theta": 0.93,
+      "grid_f1": 0.8997289972899729,
+      "gd_theta": 0.854868333151343,
+      "gd_f1": 0.8756476683937824
+    },
+    "CatBoost (Cost-Sensitive)": {
+      "grid_theta": 0.92,
+      "grid_f1": 0.904494382022472,
+      "gd_theta": 0.8662573562816207,
+      "gd_f1": 0.8817204301075269
+    }
+  },
+  "cost_optimization_results": {
+    "Balanced (10:1)": {
+      "XGBoost (SMOTENC)": {
+        "opt_theta": 0.42000000000000004,
+        "min_cost": 8350.0,
+        "recall": 0.9414893617021277,
+        "precision": 0.7564102564102564,
+        "fp": 57.0,
+        "fn": 11.0
+      },
+      "LightGBM (SMOTENC)": {
+        "opt_theta": 0.18000000000000002,
+        "min_cost": 7900.0,
+        "recall": 0.9521276595744681,
+        "precision": 0.7246963562753036,
+        "fp": 68.0,
+        "fn": 9.0
+      },
+      "CatBoost (SMOTENC)": {
+        "opt_theta": 0.19,
+        "min_cost": 7300.0,
+        "recall": 0.973404255319149,
+        "precision": 0.6559139784946236,
+        "fp": 96.0,
+        "fn": 5.0
+      },
+      "XGBoost (Cost-Sensitive)": {
+        "opt_theta": 0.03,
+        "min_cost": 7050.0,
+        "recall": 0.9893617021276596,
+        "precision": 0.6058631921824105,
+        "fp": 121.0,
+        "fn": 2.0
+      },
+      "LightGBM (Cost-Sensitive)": {
+        "opt_theta": 0.24000000000000002,
+        "min_cost": 6350.0,
+        "recall": 0.9840425531914894,
+        "precision": 0.6560283687943262,
+        "fp": 97.0,
+        "fn": 3.0
+      },
+      "CatBoost (Cost-Sensitive)": {
+        "opt_theta": 0.29000000000000004,
+        "min_cost": 7350.0,
+        "recall": 0.973404255319149,
+        "precision": 0.6535714285714286,
+        "fp": 97.0,
+        "fn": 5.0
+      }
+    },
+    "Standard Banking (50:1)": {
+      "XGBoost (SMOTENC)": {
+        "opt_theta": 0.060000000000000005,
+        "min_cost": 6180.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.4192825112107623,
+        "fp": 259.0,
+        "fn": 1.0
+      },
+      "LightGBM (SMOTENC)": {
+        "opt_theta": 0.02,
+        "min_cost": 7340.0,
+        "recall": 0.9840425531914894,
+        "precision": 0.4601990049751244,
+        "fp": 217.0,
+        "fn": 3.0
+      },
+      "CatBoost (SMOTENC)": {
+        "opt_theta": 0.16,
+        "min_cost": 6220.0,
+        "recall": 0.9787234042553191,
+        "precision": 0.6237288135593221,
+        "fp": 111.0,
+        "fn": 4.0
+      },
+      "XGBoost (Cost-Sensitive)": {
+        "opt_theta": 0.03,
+        "min_cost": 4420.0,
+        "recall": 0.9893617021276596,
+        "precision": 0.6058631921824105,
+        "fp": 121.0,
+        "fn": 2.0
+      },
+      "LightGBM (Cost-Sensitive)": {
+        "opt_theta": 0.09999999999999999,
+        "min_cost": 3360.0,
+        "recall": 1.0,
+        "precision": 0.5280898876404494,
+        "fp": 168.0,
+        "fn": 0.0
+      },
+      "CatBoost (Cost-Sensitive)": {
+        "opt_theta": 0.08,
+        "min_cost": 4940.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.4869791666666667,
+        "fp": 197.0,
+        "fn": 1.0
+      }
+    },
+    "Aggressive Defense (100:1)": {
+      "XGBoost (SMOTENC)": {
+        "opt_theta": 0.060000000000000005,
+        "min_cost": 5385.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.4192825112107623,
+        "fp": 259.0,
+        "fn": 1.0
+      },
+      "LightGBM (SMOTENC)": {
+        "opt_theta": 0.01,
+        "min_cost": 6270.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.3702970297029703,
+        "fp": 318.0,
+        "fn": 1.0
+      },
+      "CatBoost (SMOTENC)": {
+        "opt_theta": 0.01,
+        "min_cost": 6855.0,
+        "recall": 1.0,
+        "precision": 0.29147286821705426,
+        "fp": 457.0,
+        "fn": 0.0
+      },
+      "XGBoost (Cost-Sensitive)": {
+        "opt_theta": 0.01,
+        "min_cost": 4470.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.4857142857142857,
+        "fp": 198.0,
+        "fn": 1.0
+      },
+      "LightGBM (Cost-Sensitive)": {
+        "opt_theta": 0.09999999999999999,
+        "min_cost": 2520.0,
+        "recall": 1.0,
+        "precision": 0.5280898876404494,
+        "fp": 168.0,
+        "fn": 0.0
+      },
+      "CatBoost (Cost-Sensitive)": {
+        "opt_theta": 0.08,
+        "min_cost": 4455.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.4869791666666667,
+        "fp": 197.0,
+        "fn": 1.0
+      }
+    },
+    "Severe Loss / High Value (200:1)": {
+      "XGBoost (SMOTENC)": {
+        "opt_theta": 0.060000000000000005,
+        "min_cost": 4590.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.4192825112107623,
+        "fp": 259.0,
+        "fn": 1.0
+      },
+      "LightGBM (SMOTENC)": {
+        "opt_theta": 0.01,
+        "min_cost": 5180.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.3702970297029703,
+        "fp": 318.0,
+        "fn": 1.0
+      },
+      "CatBoost (SMOTENC)": {
+        "opt_theta": 0.01,
+        "min_cost": 4570.0,
+        "recall": 1.0,
+        "precision": 0.29147286821705426,
+        "fp": 457.0,
+        "fn": 0.0
+      },
+      "XGBoost (Cost-Sensitive)": {
+        "opt_theta": 0.01,
+        "min_cost": 3980.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.4857142857142857,
+        "fp": 198.0,
+        "fn": 1.0
+      },
+      "LightGBM (Cost-Sensitive)": {
+        "opt_theta": 0.09999999999999999,
+        "min_cost": 1680.0,
+        "recall": 1.0,
+        "precision": 0.5280898876404494,
+        "fp": 168.0,
+        "fn": 0.0
+      },
+      "CatBoost (Cost-Sensitive)": {
+        "opt_theta": 0.08,
+        "min_cost": 3970.0,
+        "recall": 0.9946808510638298,
+        "precision": 0.4869791666666667,
+        "fp": 197.0,
+        "fn": 1.0
+      }
+    }
+  },
+  "recommended_champion": {
+    "model_name": "LightGBM (Cost-Sensitive)",
+    "balanced_threshold_f1": 0.93,
+    "recall_threshold_f2": 0.75,
+    "cost_threshold_standard": 0.09999999999999999
+  }
+}

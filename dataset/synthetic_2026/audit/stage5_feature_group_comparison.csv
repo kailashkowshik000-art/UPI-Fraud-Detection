@@ -1,0 +1,10 @@
+feature_group,feature_count,model_algorithm,val_pr_auc,val_roc_auc,test_pr_auc,test_roc_auc,test_f1_score,test_financial_cost_inr
+Combined Full Features (95 Features),95,LightGBM,1.0,1.0,1.0,1.0,1.0,0.0
+Combined Full Features (95 Features),95,XGBoost,1.0,1.0,1.0,1.0,1.0,0.0
+Combined Full Features (95 Features),95,Logistic Regression,0.9393,0.9977,0.9366,0.9981,0.8878,45880.0
+Application-Level Features (93 Features),93,LightGBM,0.9979,1.0,0.9958,0.9999,0.9719,19280.0
+Application-Level Features (93 Features),93,XGBoost,0.9979,1.0,0.9966,0.9999,0.9749,26060.0
+Application-Level Features (93 Features),93,Logistic Regression,0.8052,0.989,0.7981,0.989,0.75,122900.0
+Network Telemetry Only (2 Features),2,LightGBM,0.9993,1.0,0.9992,1.0,0.9966,80.0
+Network Telemetry Only (2 Features),2,XGBoost,0.9853,0.9998,0.989,0.9998,0.9801,480.0
+Network Telemetry Only (2 Features),2,Logistic Regression,0.8485,0.9904,0.8532,0.9912,0.6853,82000.0

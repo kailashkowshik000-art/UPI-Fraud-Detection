@@ -1,0 +1,154 @@
+{
+  "pipeline_name": "custom_80k_20k",
+  "version": "1.0.0",
+  "description": "Isolated 38-column schema and causal preprocessing configuration for upi_fraud_train_80k.csv and upi_fraud_demo_20k.csv.",
+  "paths": {
+    "train_raw_csv": "dataset/custom_80k_20k/raw/upi_fraud_train_80k.csv",
+    "demo_raw_csv": "dataset/custom_80k_20k/raw/upi_fraud_demo_20k.csv",
+    "processed_dir": "dataset/custom_80k_20k/processed",
+    "audit_dir": "dataset/custom_80k_20k/audit",
+    "models_dir": "models/custom_80k_20k",
+    "reports_dir": "results/custom_80k_20k/reports",
+    "metrics_dir": "results/custom_80k_20k/metrics",
+    "plots_dir": "results/custom_80k_20k/plots",
+    "docs_dir": "docs/custom_80k_20k"
+  },
+  "raw_schema": {
+    "expected_column_count": 38,
+    "expected_columns": [
+      "Transaction_ID",
+      "Transaction_Timestamp",
+      "Sender_ID",
+      "Receiver_ID",
+      "Transaction_Amount_INR",
+      "Transaction_Type",
+      "Transaction_Status",
+      "Sender_State",
+      "Sender_City",
+      "Receiver_State",
+      "Receiver_City",
+      "IP_Address",
+      "Is_New_Location",
+      "Device_ID",
+      "Device_Type",
+      "OS_Type",
+      "Is_New_Device",
+      "Is_VPN_Used",
+      "Authentication_Method",
+      "Failed_PIN_Attempts",
+      "Account_Age_Days",
+      "Previous_Transaction_Count",
+      "Average_Transaction_Amount_INR",
+      "Last_Transaction_Gap_Minutes",
+      "Transactions_Last_1_Hour",
+      "Transactions_Last_24_Hours",
+      "Is_New_Beneficiary",
+      "Amount_Deviation",
+      "Transaction_Velocity",
+      "Distance_From_Previous_Transaction_KM",
+      "Unusual_Transaction_Time",
+      "Receiver_Transaction_Count",
+      "Receiver_Unique_Senders",
+      "High_Risk_Receiver",
+      "Transaction_Channel",
+      "Fraud_Label",
+      "Fraud_Type",
+      "Transaction_Date"
+    ]
+  },
+  "column_roles": {
+    "target": "Fraud_Label",
+    "audit_metadata": [
+      "Fraud_Type"
+    ],
+    "post_transaction_excluded": [
+      "Transaction_Status"
+    ],
+    "identifiers": [
+      "Transaction_ID",
+      "Sender_ID",
+      "Receiver_ID",
+      "Device_ID",
+      "IP_Address"
+    ],
+    "temporal_source": [
+      "Transaction_Timestamp",
+      "Transaction_Date"
+    ],
+    "numerical_pre_auth": [
+      "Transaction_Amount_INR",
+      "Failed_PIN_Attempts",
+      "Account_Age_Days",
+      "Previous_Transaction_Count",
+      "Average_Transaction_Amount_INR",
+      "Last_Transaction_Gap_Minutes",
+      "Transactions_Last_1_Hour",
+      "Transactions_Last_24_Hours",
+      "Amount_Deviation",
+      "Transaction_Velocity",
+      "Distance_From_Previous_Transaction_KM"
+    ],
+    "binary_pre_auth": [
+      "Is_New_Location",
+      "Is_New_Device",
+      "Is_VPN_Used",
+      "Is_New_Beneficiary",
+      "Unusual_Transaction_Time"
+    ],
+    "categorical_pre_auth": [
+      "Transaction_Type",
+      "Sender_State",
+      "Sender_City",
+      "Receiver_State",
+      "Receiver_City",
+      "Device_Type",
+      "OS_Type",
+      "Authentication_Method",
+      "Transaction_Channel"
+    ],
+    "receiver_intel_numerical": [
+      "Receiver_Transaction_Count",
+      "Receiver_Unique_Senders"
+    ],
+    "receiver_intel_binary": [
+      "High_Risk_Receiver"
+    ]
+  },
+  "derived_causal_features": {
+    "timestamp_features": [
+      "hour_of_day",
+      "day_of_week",
+      "is_weekend"
+    ],
+    "sentinel_flags": {
+      "is_first_sender_txn": {
+        "source_column": "Last_Transaction_Gap_Minutes",
+        "sentinel_value": 9999.0,
+        "clipped_gap_replacement": 0.0
+      }
+    }
+  },
+  "feature_tiers": {
+    "tier1_app_behavioral": {
+      "description": "Strict pre-authorization client/behavioral features without receiver-level intelligence or static receiver flags.",
+      "include_receiver_intel": false
+    },
+    "tier2_with_receiver_intel": {
+      "description": "Pre-authorization features including receiver-level aggregates and High_Risk_Receiver indicator (for ablation against tier1).",
+      "include_receiver_intel": true
+    }
+  },
+  "splitting": {
+    "timestamp_column": "Transaction_Timestamp",
+    "date_column": "Transaction_Date",
+    "train_window_days": 60,
+    "val_window_days": 15,
+    "internal_test_window_days": 15,
+    "note": "Chronological 60d/15d/15d partition applied strictly inside upi_fraud_train_80k.csv; upi_fraud_demo_20k.csv remains untouched during fit and tuning."
+  },
+  "preprocessing": {
+    "numeric_scaler": "RobustScaler",
+    "categorical_encoder": "OneHotEncoder",
+    "handle_unknown": "ignore"
+  }
+}

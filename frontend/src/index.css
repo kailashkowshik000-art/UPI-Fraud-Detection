@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+@theme {
+  /* Canonical AML Command Centre Surfaces */
+  --color-canvas: #071321;
+  --color-main-bg: #071321;
+  --color-sidebar: #0B1B2B;
+  --color-surface: #102438;
+  --color-panel: #102438;
+  --color-surface-elevated: #142B40;
+  --color-panel-secondary: #142B40;
+
+  /* Borders */
+  --color-border: #243C52;
+  --color-border-dark: #243C52;
+  --color-border-subtle: #1B3145;
+
+  /* Semantic Brand & Status Palette */
+  --color-teal: #00BFA5;
+  --color-teal-hover: #00A892;
+  --color-teal-muted: rgba(0, 191, 165, 0.15);
+  --color-cyan: #22B8CF;
+  --color-cyan-muted: rgba(34, 184, 207, 0.15);
+  --color-amber: #F0A44B;
+  --color-amber-muted: rgba(240, 164, 75, 0.15);
+  --color-fraud: #EF5350;
+  --color-danger: #EF5350;
+  --color-fraud-muted: rgba(239, 83, 80, 0.15);
+  --color-genuine: #00BFA5;
+  --color-genuine-muted: rgba(0, 191, 165, 0.15);
+
+  /* Text Hierarchy */
+  --color-text-primary: #EAF0F5;
+  --color-main-text: #EAF0F5;
+  --color-text-secondary: #8FA3B8;
+  --color-secondary-text: #8FA3B8;
+  --color-text-muted: #6C849D;
+
+  /* Typography */
+  --font-heading: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Elevation */
+  --shadow-panel: 0 4px 16px rgba(3, 10, 18, 0.32);
+  --shadow-dropdown: 0 12px 28px rgba(3, 10, 18, 0.56);
+  --shadow-modal: 0 24px 56px rgba(3, 10, 18, 0.72);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.015em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* Accessible keyboard focus indicators across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .aml-panel {
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .aml-panel-elevated {
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-elevated);
+  }
+
+  .aml-modal-surface {
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-modal);
+  }
+
+  .aml-dropdown-surface {
+    border-radius: 0.375rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-sidebar);
+    box-shadow: var(--shadow-dropdown);
+  }
+
+  .aml-input {
+    width: 100%;
+    min-height: 2.375rem;
+    border-radius: 0.25rem;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface-elevated);
+    padding: 0.45rem 0.75rem;
+    font-size: 0.75rem;
+    color: var(--color-text-primary);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .aml-input::placeholder {
+    color: rgba(143, 163, 184, 0.65);
+  }
+
+  .aml-input:focus-visible {
+    border-color: var(--color-teal);
+    outline: 2px solid rgba(0, 191, 165, 0.35);
+    outline-offset: 0;
+  }
+
+  .aml-table-head {
+    background-color: var(--color-sidebar);
+    border-bottom: 1px solid var(--color-border);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .aml-table-row {
+    border-bottom: 1px solid var(--color-border-subtle);
+    transition: background-color 120ms ease;
+  }
+
+  .aml-table-row:hover {
+    background-color: rgba(20, 43, 64, 0.72);
+  }
+}
+
+/* Dark Command Centre Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sidebar);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 0.25rem;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-teal);
+}
+
+/* Honor OS Reduced-Motion Accessibility Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

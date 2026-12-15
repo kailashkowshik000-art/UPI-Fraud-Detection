@@ -1,0 +1,11 @@
+slice_group,slice_value,total,fraud_count,detected_tp,missed_fn,recall_pct,fpr_pct
+Fraud_Type,Account Takeover,172,172,167,5,97.09,
+Fraud_Type,Impersonation,98,98,61,37,62.24,
+Fraud_Type,Phishing / Social Engineering,170,170,140,30,82.35,
+Fraud_Type,Rapid Transaction / Mule Activity,156,156,122,34,78.21,
+Fraud_Type,Suspicious Beneficiary,84,84,78,6,92.86,
+is_first_sender_txn,0,13469,680,568,112,83.53,0.45
+is_first_sender_txn,1,6,0,0,0,,0.0
+Authentication_Method,Biometric,2657,147,124,23,84.35,0.64
+Authentication_Method,Device PIN,637,0,0,0,,0.16
+Authentication_Method,UPI PIN,10181,533,444,89,83.3,0.41

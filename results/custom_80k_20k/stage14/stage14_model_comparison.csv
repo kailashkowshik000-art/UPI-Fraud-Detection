@@ -1,0 +1,7 @@
+bundle,tier,strategy,model,feature_count,evaluation_split,threshold,pr_auc,roc_auc,precision,recall,f1_score,specificity,accuracy,balanced_accuracy,brier_score_raw,brier_score_platt,tn,fp,fn,tp,predicted_positive,support_positive,support_negative
+tier1_champion,tier1_app_behavioral,cost_sensitive,catboost,112,stage13_internal_test_15d,0.843092,0.930503,0.989486,0.912052,0.823529,0.865533,0.99578,0.987087,0.909654,0.016105,0.0099,12741,54,120,560,614,680,12795
+tier1_champion,tier1_app_behavioral,cost_sensitive,catboost,112,stage14_demo_20k,0.843092,0.950377,0.990564,0.942122,0.879,0.909467,0.997158,0.99125,0.938079,0.012872,0.006993,18946,54,121,879,933,1000,19000
+tier1_champion,tier1_app_behavioral,cost_sensitive,catboost,112,delta_demo_minus_internal_test,0.843092,0.019874,0.001078,0.03007,0.055471,0.043934,0.001378,0.004163,0.028425,-0.003233,-0.002907,6205,0,1,319,319,320,6205
+tier2_champion,tier2_with_receiver_intel,smotenc,catboost,115,stage13_internal_test_15d,0.564992,0.937363,0.990959,0.9088,0.835294,0.870498,0.995545,0.987458,0.91542,0.010069,0.009446,12738,57,112,568,625,680,12795
+tier2_champion,tier2_with_receiver_intel,smotenc,catboost,115,stage14_demo_20k,0.564992,0.952355,0.991118,0.952226,0.877,0.913066,0.997684,0.99165,0.937342,0.007198,0.006847,18956,44,123,877,921,1000,19000
+tier2_champion,tier2_with_receiver_intel,smotenc,catboost,115,delta_demo_minus_internal_test,0.564992,0.014992,0.000159,0.043426,0.041706,0.042568,0.002139,0.004192,0.021922,-0.002871,-0.002599,6218,-13,11,309,296,320,6205

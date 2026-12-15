@@ -1,0 +1,122 @@
+{
+  "metadata_version": "2.0.0",
+  "dataset_name": "Research-Grade Synthetic UPI Transaction Dataset",
+  "date_generated": "2026-11-13 18:43:07",
+  "generation_duration_seconds": 1810.7,
+  "total_elapsed_seconds": 1831.8,
+  "dataset_filepath": "dataset/synthetic_2026/raw/upi_synthetic_200k.csv",
+  "sha256_checksum": "6645DFE9EDD973D65C47B067FAEC0C70EE7EB8812B010BB2BD4BCDF106963CB6",
+  "file_size_bytes": 73533793,
+  "file_size_mb": 70.13,
+  "dimensions": {
+    "total_rows": 200000,
+    "total_columns": 57,
+    "ml_features_count": 47,
+    "audit_metadata_count": 9,
+    "target_column": "is_fraud"
+  },
+  "volume_breakdown": {
+    "genuine_count": 196000,
+    "fraud_count": 4000,
+    "fraud_rate_pct": 2.0,
+    "imbalance_ratio": "49:1"
+  },
+  "scenario_allocation": {
+    "F01": 500,
+    "F02": 500,
+    "F03": 500,
+    "F04": 500,
+    "F05": 500,
+    "F06": 500,
+    "F07": 500,
+    "F08": 500
+  },
+  "calendar_parameters": {
+    "start_timestamp": "2024-01-01 00:03:26",
+    "end_timestamp": "2024-06-28 23:59:26",
+    "simulation_days": 180,
+    "simulation_hours": 4320,
+    "leap_year": true
+  },
+  "validation_summary": {
+    "all_checks_passed": true,
+    "checks": {
+      "total_rows": {
+        "expected": 200000,
+        "actual": 200000,
+        "passed": true
+      },
+      "total_columns": {
+        "expected": 57,
+        "actual": 57,
+        "passed": true
+      },
+      "fraud_count": {
+        "expected": 4000,
+        "actual": 4000,
+        "passed": true
+      },
+      "genuine_count": {
+        "expected": 196000,
+        "actual": 196000,
+        "passed": true
+      },
+      "scenario_distribution": {
+        "expected_each": 500,
+        "actuals": {
+          "F01": 500,
+          "F02": 500,
+          "F03": 500,
+          "F04": 500,
+          "F05": 500,
+          "F06": 500,
+          "F07": 500,
+          "F08": 500
+        },
+        "passed": true
+      },
+      "schema_validation": {
+        "valid": true,
+        "ml_features_count": 47,
+        "audit_metadata_count": 9,
+        "target_column": "is_fraud",
+        "errors": [],
+        "passed": true
+      },
+      "null_values": {
+        "expected": 0,
+        "actual": 0,
+        "passed": true
+      },
+      "duplicates": {
+        "duplicate_ids": 0,
+        "duplicate_records": 0,
+        "passed": true
+      },
+      "temporal_validation": {
+        "monotonic": true,
+        "timestamp_min": "2024-01-01 00:03:26",
+        "timestamp_max": "2024-06-28 23:59:26",
+        "step_min": 1,
+        "step_max": 4320,
+        "passed": true
+      },
+      "leakage_validation": {
+        "quarantine_passed": true,
+        "metadata_quarantine_passed": true,
+        "univariate_auc_scores": {
+          "amount": 0.7814,
+          "sender_balance_before": 0.5197,
+          "geo_distance_from_home_km": 0.8313,
+          "speed_from_last_txn_kmh": 0.5454,
+          "amount_to_historical_avg_ratio": 0.7092,
+          "balance_utilization_ratio": 0.6631,
+          "txn_count_last_10m": 0.5005
+        },
+        "max_univariate_auc": 0.8313,
+        "target_shuffle_auc": 0.4932,
+        "passed": true
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+algorithm,feature_group,operating_point,optimal_threshold,precision,recall,f1_score,f2_score,financial_loss_inr
+Optimized,Application-Only,Max F1 Threshold,0.93,0.9853,0.9671,0.9761,0.9707,57500.0
+Optimized,Application-Only,Max F2 Threshold,0.61,0.9302,0.9919,0.96,0.9789,16580.0
+Optimized,Application-Only,Min Financial Cost Threshold,0.16,0.8195,0.9988,0.9003,0.957,9620.0
+Optimized,Combined,Max F1 Threshold,0.89,0.9994,1.0,0.9997,0.9999,20.0
+Optimized,Combined,Max F2 Threshold,0.89,0.9994,1.0,0.9997,0.9999,20.0
+Optimized,Combined,Min Financial Cost Threshold,0.89,0.9994,1.0,0.9997,0.9999,20.0
+Optimized,Application-Only,Max F1 Threshold,0.94,0.9871,0.97,0.9785,0.9733,52440.0
+Optimized,Application-Only,Max F2 Threshold,0.8,0.9563,0.9861,0.971,0.98,25560.0
+Optimized,Application-Only,Min Financial Cost Threshold,0.16,0.823,0.9988,0.9025,0.9579,9440.0
+Optimized,Combined,Max F1 Threshold,0.94,0.9994,1.0,0.9997,0.9999,20.0
+Optimized,Combined,Max F2 Threshold,0.94,0.9994,1.0,0.9997,0.9999,20.0
+Optimized,Combined,Min Financial Cost Threshold,0.94,0.9994,1.0,0.9997,0.9999,20.0
+Optimized,Application-Only,Max F1 Threshold,0.94,0.9906,0.9706,0.9805,0.9745,51320.0
+Optimized,Application-Only,Max F2 Threshold,0.79,0.9403,0.9913,0.9651,0.9807,17180.0
+Optimized,Application-Only,Min Financial Cost Threshold,0.52,0.8624,0.9988,0.9256,0.9682,7520.0
+Optimized,Combined,Max F1 Threshold,0.95,0.9988,1.0,0.9994,0.9998,40.0
+Optimized,Combined,Max F2 Threshold,0.95,0.9988,1.0,0.9994,0.9998,40.0
+Optimized,Combined,Min Financial Cost Threshold,0.95,0.9988,1.0,0.9994,0.9998,40.0

@@ -1,0 +1,28 @@
+{
+  "audit_timestamp": "2026-11-15T19:56:56",
+  "original_raw_200k_sha256": "6645DFE9EDD973D65C47B067FAEC0C70EE7EB8812B010BB2BD4BCDF106963CB6",
+  "stage8_independent_34k_sha256": "F3BBB9583CB31CF269524471479F7A43380C436B7A70CD0FF1364031D5DD9D9E",
+  "models_unmodified": {
+    "optimized_lightgbm_app.pkl": "40F57218102A4866EE1C3D73FA717B8FD73AB5373CEA6C65F9016B75311F291B",
+    "optimized_catboost_combined.pkl": "524DBC97783BBFA6356943A9C57D712F4CB874924BB19542FDFC2E9DCE4A2DF1"
+  },
+  "calibrator_fidelity": {
+    "lightgbm_app_platt": {
+      "method": "Platt Scaling (Sigmoid)",
+      "weight_w": 1.2100862822033944,
+      "bias_b": -2.828765464661457,
+      "stage7_threshold_t": 0.16,
+      "effective_margin_threshold_f": 0.967317294041664
+    },
+    "catboost_combined_platt": {
+      "method": "Platt Scaling (Sigmoid)",
+      "weight_w": 1.269858635717108,
+      "bias_b": -2.8518878628720365,
+      "stage7_threshold_t": 0.95,
+      "effective_margin_threshold_f": 4.564544965089917
+    }
+  },
+  "mathematical_additivity_confirmed": true,
+  "prior_milestones_overwritten": false,
+  "zero_test_leakage_verified": true
+}

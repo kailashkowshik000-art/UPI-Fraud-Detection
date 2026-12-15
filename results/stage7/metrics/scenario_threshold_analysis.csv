@@ -1,0 +1,19 @@
+champion_type,model_configuration,applied_threshold,scenario_code,scenario_name,total_cases,detected_cases,missed_cases,detection_rate_pct,mean_predicted_probability,min_predicted_probability,max_predicted_probability
+Application-Only Champion,Optimized LightGBM (Application-Only),0.16,F01,Account Takeover,75,75,0,100.0,0.999777,0.997399,0.999868
+Application-Only Champion,Optimized LightGBM (Application-Only),0.16,F02,UPI Phishing,60,60,0,100.0,0.998551,0.949349,0.999857
+Application-Only Champion,Optimized LightGBM (Application-Only),0.16,F03,Rapid Smurfing,85,84,1,98.82,0.943164,0.109598,0.999671
+Application-Only Champion,Optimized LightGBM (Application-Only),0.16,F04,Amount Anomaly,82,82,0,100.0,0.997635,0.982155,0.999619
+Application-Only Champion,Optimized LightGBM (Application-Only),0.16,F05,New Receiver,85,85,0,100.0,0.999816,0.999742,0.999859
+Application-Only Champion,Optimized LightGBM (Application-Only),0.16,F06,Device Botnet,85,85,0,100.0,0.999837,0.999742,0.999868
+Application-Only Champion,Optimized LightGBM (Application-Only),0.16,F07,Geo Velocity,68,68,0,100.0,0.999843,0.999806,0.999868
+Application-Only Champion,Optimized LightGBM (Application-Only),0.16,F08,Mule Accounts,62,62,0,100.0,0.999587,0.997392,0.999854
+Application-Only Champion,Optimized LightGBM (Application-Only),0.16,GENUINE,Legitimate Transactions (Specificity),29398,29285,113,99.62,0.002613,1e-06,0.990145
+Overall Research Champion,Optimized CatBoost (Combined),0.95,F01,Account Takeover,75,75,0,100.0,0.99992,0.999705,0.999969
+Overall Research Champion,Optimized CatBoost (Combined),0.95,F02,UPI Phishing,60,60,0,100.0,0.999932,0.999725,0.99999
+Overall Research Champion,Optimized CatBoost (Combined),0.95,F03,Rapid Smurfing,85,85,0,100.0,0.999917,0.999715,0.999983
+Overall Research Champion,Optimized CatBoost (Combined),0.95,F04,Amount Anomaly,82,82,0,100.0,0.999284,0.998263,0.999626
+Overall Research Champion,Optimized CatBoost (Combined),0.95,F05,New Receiver,85,85,0,100.0,0.999963,0.999844,0.999983
+Overall Research Champion,Optimized CatBoost (Combined),0.95,F06,Device Botnet,85,85,0,100.0,0.999978,0.999939,0.999993
+Overall Research Champion,Optimized CatBoost (Combined),0.95,F07,Geo Velocity,68,68,0,100.0,0.999735,0.998966,0.999932
+Overall Research Champion,Optimized CatBoost (Combined),0.95,F08,Mule Accounts,62,62,0,100.0,0.999975,0.999931,0.999986
+Overall Research Champion,Optimized CatBoost (Combined),0.95,GENUINE,Legitimate Transactions (Specificity),29398,29398,0,100.0,0.000199,0.0,0.399713

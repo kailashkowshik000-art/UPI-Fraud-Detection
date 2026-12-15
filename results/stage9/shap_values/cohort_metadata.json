@@ -1,0 +1,24 @@
+{
+  "cohort_size": 3400,
+  "fraud_count": 680,
+  "genuine_count": 2720,
+  "scenarios_represented": {
+    "F01": 85,
+    "F02": 85,
+    "F03": 85,
+    "F04": 85,
+    "F05": 85,
+    "F06": 85,
+    "F07": 85,
+    "F08": 85,
+    "GENUINE": 2720
+  },
+  "models_computed": [
+    "Optimized LightGBM (Application-Only)",
+    "Optimized CatBoost (Combined)",
+    "Optimized XGBoost (Application-Only)",
+    "Optimized CatBoost (Application-Only)",
+    "Optimized XGBoost (Combined)",
+    "Optimized LightGBM (Combined)"
+  ]
+}

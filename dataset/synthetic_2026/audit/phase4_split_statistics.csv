@@ -1,0 +1,4 @@
+split_name,start_timestamp,end_timestamp,step_range,total_records,genuine_records,fraud_records,fraud_prevalence_pct,imbalance_ratio,F01_count,F02_count,F03_count,F04_count,F05_count,F06_count,F07_count,F08_count
+Train,2024-01-01 00:03:26,2024-05-06 02:28:47,1 - 3027,140000,137192,2808,2.0057,48.86 : 1,346,365,335,344,338,349,359,372
+Validation,2024-05-06 02:29:23,2024-06-02 00:54:23,3027 - 3673,30000,29398,602,2.0067,48.83 : 1,75,60,85,82,85,85,68,62
+Test,2024-06-02 00:56:14,2024-06-28 23:59:26,3673 - 4320,30000,29410,590,1.9667,49.85 : 1,79,75,80,74,77,66,73,66

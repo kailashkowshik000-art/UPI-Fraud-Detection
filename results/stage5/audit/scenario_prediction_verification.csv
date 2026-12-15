@@ -1,0 +1,10 @@
+scenario_code,scenario_name,ground_truth_cases,predicted_positives,true_positives,false_negatives,false_positives,detection_recall_pct,precision_pct,prob_min,prob_max,prob_mean,prob_median,detection_driver
+F01,Account Takeover,79,79,79,0,0,100.0,100.0,0.999997,0.999997,0.999997,0.999997,Multi-feature combination of transaction_id and behavioral rules.
+F02,UPI Phishing,75,75,75,0,0,100.0,100.0,0.999997,0.999997,0.999997,0.999997,Multi-feature combination of transaction_id and behavioral rules.
+F03,Rapid Smurfing,80,80,80,0,0,100.0,100.0,0.999997,0.999997,0.999997,0.999997,Multi-feature combination of transaction_id and behavioral rules.
+F04,Amount Anomaly,74,74,74,0,0,100.0,100.0,0.999989,0.999998,0.999996,0.999997,Multi-feature combination of transaction_id and behavioral rules.
+F05,New Receiver,77,77,77,0,0,100.0,100.0,0.999997,0.999997,0.999997,0.999997,Multi-feature combination of transaction_id and behavioral rules.
+F06,Device Botnet,66,66,66,0,0,100.0,100.0,0.999997,0.999997,0.999997,0.999997,Multi-feature combination of transaction_id and behavioral rules.
+F07,Geo Velocity,73,73,73,0,0,100.0,100.0,0.999997,0.999997,0.999997,0.999997,Multi-feature combination of transaction_id and behavioral rules.
+F08,Mule Accounts,66,66,66,0,0,100.0,100.0,0.999997,0.999997,0.999997,0.999997,Multi-feature combination of transaction_id and behavioral rules.
+GENUINE,Legitimate Consumer Transactions,29410,0,0,0,0,100.0,100.0,0.0,0.000898,0.0,0.0,Normal transactional baseline without adversarial flags.

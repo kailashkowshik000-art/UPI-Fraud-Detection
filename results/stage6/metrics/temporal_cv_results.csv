@@ -1,0 +1,10 @@
+algorithm,feature_group,trial_number,fold_id,fold_name,train_size,val_size,fold_pr_auc,mean_temporal_pr_auc,std_temporal_pr_auc,mean_temporal_roc_auc,cv_time_sec
+XGBoost,Application-Level,14,1,Days 0-50 to 50-75,56000,28000,0.99733,0.99776,0.00041,0.99995,10.73
+XGBoost,Application-Level,14,2,Days 0-75 to 75-100,84000,28000,0.99764,0.99776,0.00041,0.99995,10.73
+XGBoost,Application-Level,14,3,Days 0-100 to 100-126,112000,28000,0.99832,0.99776,0.00041,0.99995,10.73
+LightGBM,Application-Level,10,1,Days 0-50 to 50-75,56000,28000,0.99747,0.99794,0.00035,0.99995,5.37
+LightGBM,Application-Level,10,2,Days 0-75 to 75-100,84000,28000,0.99803,0.99794,0.00035,0.99995,5.37
+LightGBM,Application-Level,10,3,Days 0-100 to 100-126,112000,28000,0.99831,0.99794,0.00035,0.99995,5.37
+CatBoost,Application-Level,27,1,Days 0-50 to 50-75,56000,28000,0.99824,0.99826,0.0001,0.99996,11.91
+CatBoost,Application-Level,27,2,Days 0-75 to 75-100,84000,28000,0.9984,0.99826,0.0001,0.99996,11.91
+CatBoost,Application-Level,27,3,Days 0-100 to 100-126,112000,28000,0.99815,0.99826,0.0001,0.99996,11.91

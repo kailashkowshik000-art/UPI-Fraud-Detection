@@ -1,0 +1,155 @@
+{
+  "F01": {
+    "sample_count": 85,
+    "app_champion_top_drivers": [
+      "receiver_age_days (6.362)",
+      "geo_distance_from_home_km (4.589)",
+      "speed_from_last_txn_kmh (3.595)",
+      "is_unusual_location (1.749)",
+      "channel_QR_CODE (1.314)"
+    ],
+    "combined_champion_top_drivers": [
+      "receiver_inflow_to_outflow_ratio_24h (8.644)",
+      "geo_distance_from_last_txn_km (1.136)",
+      "amount (0.980)",
+      "geo_distance_from_home_km (0.678)",
+      "speed_from_last_txn_kmh (0.658)"
+    ]
+  },
+  "F02": {
+    "sample_count": 85,
+    "app_champion_top_drivers": [
+      "receiver_age_days (12.170)",
+      "speed_from_last_txn_kmh (1.774)",
+      "geo_distance_from_last_txn_km (1.419)",
+      "channel_QR_CODE (0.817)",
+      "is_nocturnal_transaction (0.607)"
+    ],
+    "combined_champion_top_drivers": [
+      "receiver_inflow_to_outflow_ratio_24h (9.584)",
+      "geo_distance_from_last_txn_km (1.328)",
+      "receiver_distinct_senders_last_24h (0.910)",
+      "geo_distance_from_home_km (0.615)",
+      "amount (0.417)"
+    ]
+  },
+  "F03": {
+    "sample_count": 85,
+    "app_champion_top_drivers": [
+      "geo_distance_from_last_txn_km (3.286)",
+      "speed_from_last_txn_kmh (2.984)",
+      "channel_APP_PAY (1.314)",
+      "channel_QR_CODE (1.282)",
+      "amount (1.084)"
+    ],
+    "combined_champion_top_drivers": [
+      "receiver_inflow_to_outflow_ratio_24h (9.567)",
+      "receiver_distinct_senders_last_24h (1.437)",
+      "geo_distance_from_last_txn_km (0.641)",
+      "geo_distance_from_home_km (0.399)",
+      "amount (0.247)"
+    ]
+  },
+  "F04": {
+    "sample_count": 85,
+    "app_champion_top_drivers": [
+      "geo_distance_from_last_txn_km (4.098)",
+      "speed_from_last_txn_kmh (2.622)",
+      "amount (2.449)",
+      "geo_distance_from_home_km (1.550)",
+      "channel_QR_CODE (1.402)"
+    ],
+    "combined_champion_top_drivers": [
+      "amount (3.638)",
+      "geo_distance_from_last_txn_km (2.164)",
+      "receiver_distinct_senders_last_24h (1.127)",
+      "receiver_inflow_to_outflow_ratio_24h (0.926)",
+      "geo_distance_from_home_km (0.536)"
+    ]
+  },
+  "F05": {
+    "sample_count": 85,
+    "app_champion_top_drivers": [
+      "receiver_age_days (12.028)",
+      "geo_distance_from_last_txn_km (1.579)",
+      "speed_from_last_txn_kmh (1.357)",
+      "channel_QR_CODE (1.232)",
+      "geo_distance_from_home_km (1.040)"
+    ],
+    "combined_champion_top_drivers": [
+      "receiver_inflow_to_outflow_ratio_24h (9.994)",
+      "geo_distance_from_last_txn_km (1.300)",
+      "receiver_distinct_senders_last_24h (0.926)",
+      "geo_distance_from_home_km (0.577)",
+      "amount (0.320)"
+    ]
+  },
+  "F06": {
+    "sample_count": 85,
+    "app_champion_top_drivers": [
+      "geo_distance_from_home_km (5.583)",
+      "is_unusual_location (4.876)",
+      "speed_from_last_txn_kmh (4.598)",
+      "channel_QR_CODE (1.421)",
+      "geo_distance_from_last_txn_km (0.562)"
+    ],
+    "combined_champion_top_drivers": [
+      "receiver_inflow_to_outflow_ratio_24h (9.285)",
+      "receiver_distinct_senders_last_24h (1.263)",
+      "geo_distance_from_last_txn_km (1.009)",
+      "is_unusual_location (0.794)",
+      "geo_distance_from_home_km (0.616)"
+    ]
+  },
+  "F07": {
+    "sample_count": 85,
+    "app_champion_top_drivers": [
+      "geo_distance_from_home_km (5.494)",
+      "is_unusual_location (5.029)",
+      "speed_from_last_txn_kmh (4.555)",
+      "channel_QR_CODE (1.542)",
+      "geo_distance_from_last_txn_km (0.748)"
+    ],
+    "combined_champion_top_drivers": [
+      "receiver_inflow_to_outflow_ratio_24h (5.987)",
+      "speed_from_last_txn_kmh (1.702)",
+      "is_unusual_location (1.208)",
+      "geo_distance_from_home_km (0.761)",
+      "geo_distance_from_last_txn_km (0.477)"
+    ]
+  },
+  "F08": {
+    "sample_count": 85,
+    "app_champion_top_drivers": [
+      "receiver_age_days (8.289)",
+      "geo_distance_from_last_txn_km (2.151)",
+      "speed_from_last_txn_kmh (1.719)",
+      "geo_distance_from_home_km (1.554)",
+      "channel_QR_CODE (1.309)"
+    ],
+    "combined_champion_top_drivers": [
+      "receiver_inflow_to_outflow_ratio_24h (8.604)",
+      "receiver_distinct_senders_last_24h (1.621)",
+      "geo_distance_from_last_txn_km (1.300)",
+      "geo_distance_from_home_km (0.498)",
+      "amount (0.373)"
+    ]
+  },
+  "GENUINE": {
+    "sample_count": 2720,
+    "app_champion_top_drivers": [
+      "speed_from_last_txn_kmh (0.953)",
+      "geo_distance_from_last_txn_km (0.838)",
+      "is_nocturnal_transaction (0.830)",
+      "geo_distance_from_home_km (0.666)",
+      "channel_QR_CODE (0.494)"
+    ],
+    "combined_champion_top_drivers": [
+      "receiver_inflow_to_outflow_ratio_24h (8.331)",
+      "geo_distance_from_last_txn_km (1.159)",
+      "receiver_distinct_senders_last_24h (1.028)",
+      "amount (0.777)",
+      "geo_distance_from_home_km (0.514)"
+    ]
+  }
+}

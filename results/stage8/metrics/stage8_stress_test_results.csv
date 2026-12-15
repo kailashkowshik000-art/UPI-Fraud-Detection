@@ -1,0 +1,10 @@
+stress_test_name,transformation_rationale,app_champion_recall,app_champion_precision,app_champion_f1,app_champion_loss_inr,comb_champion_recall,comb_champion_precision,comb_champion_f1,comb_champion_loss_inr,app_f1_retention_pct,comb_f1_retention_pct
+1. Transaction Amount Shift,Shift transaction amounts upward by 1.8x (simulating inflation and high-ticket surge),0.9971,0.7584,0.8615,6320.0,1.0,1.0,1.0,0.0,95.46,100.06
+2. Velocity Storm Spike,"Double 10m, 1h, 24h rolling velocity counters (simulating festive sale/Diwali surge)",1.0,0.7861,0.8803,3700.0,1.0,1.0,1.0,0.0,97.54,100.06
+3. Unseen / New User Surge,"Simulate 100% first-interaction, zero-history user cohort",1.0,0.7448,0.8537,4660.0,1.0,1.0,1.0,0.0,94.6,100.06
+4. New Receiver Behavior,Simulate rapid newly registered receiver VPAs (<10 days old),1.0,0.02,0.0392,666400.0,1.0,1.0,1.0,0.0,4.35,100.06
+5. Platform & Device Upgrade,Simulate 100% updated OS and modern carriers without outdated apps,1.0,0.7861,0.8803,3700.0,1.0,1.0,1.0,0.0,97.54,100.06
+6. Domestic Travel Season,Shift home distance by +250km (vacation/business travel without speed anomaly),1.0,0.1864,0.3142,59360.0,1.0,0.9985,0.9993,20.0,34.82,99.99
+7. High Fraud Prevalence (5%),Resample dataset to simulate severe coordinated attack surge (5.0% fraud prevalence),1.0,0.8912,0.9425,1660.0,1.0,1.0,1.0,0.0,104.43,100.06
+8. Adversarial Amount Evasion,"Fraudsters structure amounts into sub-₹1,000 tickets to evade high-amount triggers",0.9765,0.7821,0.8685,19700.0,0.875,1.0,0.9333,85000.0,96.24,93.39
+9. Multi-Vector Blended Attack,Blended attack: ATO session push with micro-smurfing amounts from VPN to aged accounts,0.7882,0.7434,0.7652,147700.0,0.875,1.0,0.9333,85000.0,84.78,93.39

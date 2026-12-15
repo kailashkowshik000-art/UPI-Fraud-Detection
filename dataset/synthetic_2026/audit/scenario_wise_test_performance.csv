@@ -1,0 +1,10 @@
+scenario_code,scenario_name,test_examples,lr_detected_count,lr_false_negatives,lr_recall_pct,lr_mean_predicted_prob,dt_detected_count,dt_false_negatives,dt_recall_pct,dt_mean_predicted_prob
+F01,Account Takeover (ATO),79,79,0,100.0,0.9999,79,0,100.0,0.9962
+F02,UPI Phishing / Deceptive Collects,75,74,1,98.67,0.9421,75,0,100.0,0.9962
+F03,Rapid Transactions (Smurfing),80,68,12,85.0,0.775,80,0,100.0,0.6836
+F04,Transaction Amount Anomaly,74,72,2,97.3,0.8973,74,0,100.0,0.6839
+F05,New Receiver Fraud,77,77,0,100.0,0.9821,77,0,100.0,0.9962
+F06,Device Fraud (Emulators/Bots),66,66,0,100.0,1.0,66,0,100.0,0.9999
+F07,Geographic Anomaly (Velocity Storm),73,73,0,100.0,1.0,73,0,100.0,1.0
+F08,Money Mule Sweeps & Layering,66,66,0,100.0,0.9908,66,0,100.0,0.9962
+GENUINE,Legitimate Consumer Transactions (Specificity),29410,26812,2598,91.17,0.1366,26947,2463,91.63,0.0569

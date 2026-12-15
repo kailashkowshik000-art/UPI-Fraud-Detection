@@ -1,0 +1,53 @@
+======================================================================
+PHASE 2 & 3: PRE-AUTHORIZATION PREPROCESSING AUDIT & COMPLETION REPORT
+======================================================================
+
+1. DATASET SPLIT & TEMPORAL BOUNDARIES (70/15/15 Chronological)
+   Train (SMOTENC)  : 89,784 records | Fraud: 20,719 (23.08%)
+   Train (Original) : 70,000 records | Fraud: 935 (1.336%)
+   Validation       : 15,000 records | Fraud: 188 (1.253%)
+   Test             : 15,000 records | Fraud: 177 (1.180%)
+
+2. TRAINING REGIMES (MUTUALLY EXCLUSIVE)
+   Approach A: SMOTENC Resampling
+     - File: processed_train_smotenc.csv
+     - Weighting: scale_pos_weight = 1.0 (Uniform)
+     - Categorical handling: Nominal majority voting (sum(type_*) == 1)
+
+   Approach B: Cost-Sensitive Learning
+     - File: processed_train_orig.csv
+     - Weighting: scale_pos_weight = 73.8663
+     - Balanced class weights: {0: 0.5067689857380728, 1: 37.4331550802139}
+
+3. PRIMARY PRE-AUTHORIZATION FEATURE SET (14 Features)
+    1. step
+    2. amount
+    3. oldbalanceOrg
+    4. txn_count_sender
+    5. avg_amount_sender
+    6. balance_ratio_org
+    7. amount_to_avg_ratio
+    8. hour_of_day
+    9. is_new_sender
+   10. type_CASH_IN
+   11. type_CASH_OUT
+   12. type_DEBIT
+   13. type_PAYMENT
+   14. type_TRANSFER
+
+4. EXCLUDED FEATURES (POST-TRANSACTION / INTERBANK-BLIND)
+    1. balance_change_org
+    2. balance_change_dest
+    3. amount_balance_diff
+    4. account_drained
+    5. oldbalanceDest
+    6. newbalanceOrig
+    7. newbalanceDest
+
+5. SAFE PRE-AUTHORIZATION FEATURES ADDED
+    1. amount_to_avg_ratio
+    2. hour_of_day
+    3. is_new_sender
+
+6. TEMPORAL INTEGRITY PROOF: ALL VERIFICATION CHECKS PASSED
+======================================================================

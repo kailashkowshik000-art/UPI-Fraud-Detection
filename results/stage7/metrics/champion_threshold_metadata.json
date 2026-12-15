@@ -1,0 +1,52 @@
+{
+  "stage": 7,
+  "title": "Stage 7 Decision Threshold Optimization & Probability Calibration Metadata",
+  "application_champion": {
+    "champion_title": "Application Deployment Champion Decision Configuration",
+    "model_name": "Optimized LightGBM (Application-Only)",
+    "feature_group": "Application-Only (93 features)",
+    "selected_optimal_threshold": 0.16,
+    "threshold_selection_criterion": "Minimum Financial Decision Cost on Out-of-Fold Cross-Validation",
+    "financial_assumptions": {
+      "false_negative_cost_inr": 1000,
+      "false_positive_cost_inr": 20
+    },
+    "calibrator_method": "Platt Scaling (Sigmoid)",
+    "calibrator_artifact": "calibrator_optimized_lightgbm_application_only_platt.pkl",
+    "validation_performance_at_optimal_threshold": {
+      "precision": 0.823,
+      "recall": 0.9988,
+      "f1_score": 0.9025,
+      "f2_score": 0.9579,
+      "financial_loss_inr": 9440.0,
+      "brier_score_calibrated": 0.000653,
+      "expected_calibration_error": 0.00046
+    },
+    "operating_context": "Client PSP mobile application (PhonePe / Google Pay / Paytm) where clearing house inflow/outflow telemetry is unavailable."
+  },
+  "combined_champion": {
+    "champion_title": "Overall Research Champion Decision Configuration",
+    "model_name": "Optimized CatBoost (Combined)",
+    "feature_group": "Combined Full Features (95 features)",
+    "selected_optimal_threshold": 0.95,
+    "threshold_selection_criterion": "Minimum Financial Decision Cost on Out-of-Fold Cross-Validation",
+    "financial_assumptions": {
+      "false_negative_cost_inr": 1000,
+      "false_positive_cost_inr": 20
+    },
+    "calibrator_method": "Platt Scaling (Sigmoid)",
+    "calibrator_artifact": "calibrator_optimized_catboost_combined_platt.pkl",
+    "validation_performance_at_optimal_threshold": {
+      "precision": 0.9988,
+      "recall": 1.0,
+      "f1_score": 0.9994,
+      "f2_score": 0.9998,
+      "financial_loss_inr": 40.0,
+      "brier_score_calibrated": 0.0,
+      "expected_calibration_error": 2e-05
+    },
+    "operating_context": "Central clearing house / switch level (NPCI) with access to cross-bank balance inflow/outflow velocity."
+  },
+  "methodology": "3-Fold Expanding-Window Out-of-Fold Temporal Cross-Validation (N=84,000)",
+  "test_set_protection_verified": true
+}

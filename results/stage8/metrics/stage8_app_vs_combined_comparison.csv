@@ -1,0 +1,4 @@
+algorithm,app_features_count,combined_features_count,app_pr_auc,combined_pr_auc,pr_auc_gain,app_recall,combined_recall,app_precision,combined_precision,app_f1_score,combined_f1_score,app_financial_loss_inr,combined_financial_loss_inr,financial_loss_delta_inr
+Optimized XGBoost,93,95,0.998117,1.0,0.001883,0.9956,1.0,0.8827,1.0,0.9357,1.0,4800.0,0.0,4800.0
+Optimized LightGBM,93,95,0.998273,1.0,0.001727,1.0,1.0,0.7861,1.0,0.8803,1.0,3700.0,0.0,3700.0
+Optimized CatBoost,93,95,0.997677,1.0,0.002323,0.9956,1.0,0.8246,1.0,0.9021,1.0,5880.0,0.0,5880.0

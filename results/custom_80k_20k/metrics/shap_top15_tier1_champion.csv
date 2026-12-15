@@ -1,0 +1,16 @@
+feature,mean_abs_shap
+num__Amount_Deviation,2.74581657999384
+num__Transaction_Amount_INR,2.2508259773951917
+bin__Is_New_Beneficiary,1.4625411452916475
+num__Failed_PIN_Attempts,1.4112236596651853
+num__Average_Transaction_Amount_INR,0.3783341110197904
+num__Last_Transaction_Gap_Minutes,0.17807331474498647
+cat__Authentication_Method_Device PIN,0.1718035485446315
+bin__Is_VPN_Used,0.14720378453073832
+num__Distance_From_Previous_Transaction_KM,0.1406591653102257
+num__day_of_week,0.12512060713096237
+num__Previous_Transaction_Count,0.12022874079516127
+bin__Is_New_Location,0.10516650681059221
+cat__Device_Type_Android,0.10233240514512236
+num__Account_Age_Days,0.0976672645220885
+cat__Receiver_City_Kozhikode,0.0543364264890543

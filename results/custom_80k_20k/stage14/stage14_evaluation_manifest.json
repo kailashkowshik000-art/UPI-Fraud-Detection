@@ -1,0 +1,571 @@
+{
+  "stage": "stage14_final_demo_evaluation",
+  "timestamp": "2026-12-02T22:42:31",
+  "evaluation_nature": "unseen-transaction, in-distribution evaluation (NOT unseen-user generalisation or real-world external validation)",
+  "dataset": {
+    "path": "dataset/custom_80k_20k/raw/upi_fraud_demo_20k.csv",
+    "rows": 20000,
+    "fraud_count": 1000,
+    "genuine_count": 19000,
+    "fraud_rate_pct": 5.0,
+    "sha256_before": "df19098fc54e17ee94c025a0a23e5a3d49d3c27888217b5250069e00674a0ece",
+    "sha256_after": "df19098fc54e17ee94c025a0a23e5a3d49d3c27888217b5250069e00674a0ece",
+    "bytes": 4799067
+  },
+  "sender_overlap_with_train_80k": {
+    "demo_unique_senders": 9765,
+    "overlap_unique_senders": 9743,
+    "overlap_unique_pct": 99.7747,
+    "demo_rows_with_seen_sender": 19958,
+    "demo_rows_with_unseen_sender": 42,
+    "demo_rows_seen_sender_pct": 99.79
+  },
+  "champions_evaluated": [
+    {
+      "bundle_name": "tier1_champion",
+      "run_key": "tier1_app_behavioral__cost_sensitive__catboost",
+      "tier": "tier1_app_behavioral",
+      "strategy": "cost_sensitive",
+      "model_name": "catboost",
+      "feature_count": 112,
+      "artifact_sha256": {
+        "model.joblib": "e5a0c2f0e57c605391d4977ee87ac3c47dba794a1f4a52c40998e5c65a472bcb",
+        "preprocessor.joblib": "b1a37fd73b2694f685d8f10b4d1e6bb57821583705acee3a24d89c0c38fa079f",
+        "platt_calibrator.joblib": "4609831779f6ce70b53d1135a23cece253bef725abc0ffb72f6652037e9112f0",
+        "metadata.json": "05e408840bff5b43ae64f868db8adcae2e7cb902a457afa74e071e5d0eb044a7"
+      },
+      "stage13_internal_test": {
+        "threshold": 0.843092,
+        "pr_auc": 0.930503,
+        "roc_auc": 0.989486,
+        "precision": 0.912052,
+        "recall": 0.823529,
+        "f1_score": 0.865533,
+        "specificity": 0.99578,
+        "accuracy": 0.987087,
+        "balanced_accuracy": 0.909654,
+        "brier_score_raw": 0.016105,
+        "brier_score_platt": 0.0099,
+        "tn": 12741,
+        "fp": 54,
+        "fn": 120,
+        "tp": 560,
+        "predicted_positive": 614,
+        "support_positive": 680,
+        "support_negative": 12795
+      },
+      "stage14_demo_20k": {
+        "threshold": 0.843092,
+        "pr_auc": 0.950377,
+        "roc_auc": 0.990564,
+        "precision": 0.942122,
+        "recall": 0.879,
+        "f1_score": 0.909467,
+        "specificity": 0.997158,
+        "accuracy": 0.99125,
+        "balanced_accuracy": 0.938079,
+        "brier_score_raw": 0.012872,
+        "brier_score_platt": 0.006993,
+        "tn": 18946,
+        "fp": 54,
+        "fn": 121,
+        "tp": 879,
+        "predicted_positive": 933,
+        "support_positive": 1000,
+        "support_negative": 19000
+      },
+      "calibration": {
+        "ece_raw": 0.025274,
+        "ece_platt": 0.001311,
+        "bins_raw": [
+          {
+            "bin": "[0.0, 0.1]",
+            "count": 17603,
+            "mean_pred": 0.009446,
+            "frac_pos": 0.002102
+          },
+          {
+            "bin": "[0.1, 0.2]",
+            "count": 713,
+            "mean_pred": 0.142046,
+            "frac_pos": 0.01683
+          },
+          {
+            "bin": "[0.2, 0.3]",
+            "count": 272,
+            "mean_pred": 0.243168,
+            "frac_pos": 0.040441
+          },
+          {
+            "bin": "[0.3, 0.4]",
+            "count": 154,
+            "mean_pred": 0.345947,
+            "frac_pos": 0.045455
+          },
+          {
+            "bin": "[0.4, 0.5]",
+            "count": 99,
+            "mean_pred": 0.4453,
+            "frac_pos": 0.080808
+          },
+          {
+            "bin": "[0.5, 0.6]",
+            "count": 73,
+            "mean_pred": 0.547034,
+            "frac_pos": 0.068493
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "count": 57,
+            "mean_pred": 0.653841,
+            "frac_pos": 0.210526
+          },
+          {
+            "bin": "[0.7, 0.8]",
+            "count": 65,
+            "mean_pred": 0.753733,
+            "frac_pos": 0.230769
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "count": 67,
+            "mean_pred": 0.848752,
+            "frac_pos": 0.432836
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 897,
+            "mean_pred": 0.993718,
+            "frac_pos": 0.963211
+          }
+        ],
+        "bins_platt": [
+          {
+            "bin": "[0.0, 0.1]",
+            "count": 18794,
+            "mean_pred": 0.003408,
+            "frac_pos": 0.003778
+          },
+          {
+            "bin": "[0.1, 0.2]",
+            "count": 144,
+            "mean_pred": 0.139536,
+            "frac_pos": 0.097222
+          },
+          {
+            "bin": "[0.2, 0.3]",
+            "count": 61,
+            "mean_pred": 0.245762,
+            "frac_pos": 0.213115
+          },
+          {
+            "bin": "[0.3, 0.4]",
+            "count": 55,
+            "mean_pred": 0.346483,
+            "frac_pos": 0.290909
+          },
+          {
+            "bin": "[0.4, 0.5]",
+            "count": 35,
+            "mean_pred": 0.447352,
+            "frac_pos": 0.485714
+          },
+          {
+            "bin": "[0.5, 0.6]",
+            "count": 27,
+            "mean_pred": 0.552439,
+            "frac_pos": 0.444444
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "count": 20,
+            "mean_pred": 0.645403,
+            "frac_pos": 0.5
+          },
+          {
+            "bin": "[0.7, 0.8]",
+            "count": 23,
+            "mean_pred": 0.751105,
+            "frac_pos": 0.73913
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "count": 37,
+            "mean_pred": 0.865436,
+            "frac_pos": 0.864865
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 804,
+            "mean_pred": 0.991713,
+            "frac_pos": 0.992537
+          }
+        ]
+      },
+      "diagnostic_slices": {
+        "is_first_sender_txn_1": {
+          "rows": 2372,
+          "fraud_count": 129,
+          "pr_auc": 0.965882,
+          "roc_auc": 0.99222,
+          "precision": 0.952,
+          "recall": 0.922481,
+          "f1": 0.937008,
+          "tn": 2237,
+          "fp": 6,
+          "fn": 10,
+          "tp": 119
+        },
+        "is_first_sender_txn_0": {
+          "rows": 17628,
+          "fraud_count": 871,
+          "pr_auc": 0.947453,
+          "roc_auc": 0.990395,
+          "precision": 0.940594,
+          "recall": 0.87256,
+          "f1": 0.905301,
+          "tn": 16709,
+          "fp": 48,
+          "fn": 111,
+          "tp": 760
+        },
+        "sender_seen_in_train80k": {
+          "rows": 19958,
+          "fraud_count": 997,
+          "pr_auc": 0.950187,
+          "roc_auc": 0.99053,
+          "precision": 0.941935,
+          "recall": 0.878636,
+          "f1": 0.909185,
+          "tn": 18907,
+          "fp": 54,
+          "fn": 121,
+          "tp": 876
+        },
+        "sender_unseen_in_train80k": {
+          "rows": 42,
+          "fraud_count": 3,
+          "pr_auc": 1.0,
+          "roc_auc": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tn": 39,
+          "fp": 0,
+          "fn": 0,
+          "tp": 3
+        }
+      },
+      "error_profile": {
+        "fp_count": 54,
+        "fp_by_transaction_type": {
+          "P2P": 28,
+          "P2M": 17,
+          "Bill Payment": 5,
+          "Recharge": 4
+        },
+        "fp_by_auth_method": {
+          "UPI PIN": 40,
+          "Biometric": 13,
+          "Device PIN": 1
+        },
+        "fp_high_risk_receiver_count": 4,
+        "fp_new_beneficiary_count": 47,
+        "fp_new_device_count": 2,
+        "fp_vpn_count": 3,
+        "fp_first_txn_count": 6,
+        "fp_median_amount_inr": 7518.16,
+        "fp_median_amount_deviation": 2.1883,
+        "fn_count": 121,
+        "fn_by_fraud_type": {
+          "Impersonation": 51,
+          "Rapid Transaction / Mule Activity": 42,
+          "Phishing / Social Engineering": 17,
+          "Suspicious Beneficiary": 10,
+          "Account Takeover": 1
+        },
+        "fn_by_auth_method": {
+          "UPI PIN": 94,
+          "Biometric": 27
+        },
+        "fn_high_risk_receiver_count": 16,
+        "fn_first_txn_count": 10,
+        "fn_median_amount_inr": 5160.04,
+        "fn_median_amount_deviation": 0.6856
+      }
+    },
+    {
+      "bundle_name": "tier2_champion",
+      "run_key": "tier2_with_receiver_intel__smotenc__catboost",
+      "tier": "tier2_with_receiver_intel",
+      "strategy": "smotenc",
+      "model_name": "catboost",
+      "feature_count": 115,
+      "artifact_sha256": {
+        "model.joblib": "f84cdc28496a04271e715c337fe23e0b6b621c1ece664d52c5816e4bd4e1dff8",
+        "preprocessor.joblib": "ab4991a3e4d6f8ce19f54d86ed9d812e26ce647f39b4d895d01eee7aea8d6fab",
+        "platt_calibrator.joblib": "a135f578c6c86b3ae4608e5f35deea56c7a1600fc2cb2f4d408126282bf8e170",
+        "metadata.json": "f36caf33ad8dd9fb7dd22efd8a71c27330a8bebc09a9ffdfc48da0e4470bf803"
+      },
+      "stage13_internal_test": {
+        "threshold": 0.564992,
+        "pr_auc": 0.937363,
+        "roc_auc": 0.990959,
+        "precision": 0.9088,
+        "recall": 0.835294,
+        "f1_score": 0.870498,
+        "specificity": 0.995545,
+        "accuracy": 0.987458,
+        "balanced_accuracy": 0.91542,
+        "brier_score_raw": 0.010069,
+        "brier_score_platt": 0.009446,
+        "tn": 12738,
+        "fp": 57,
+        "fn": 112,
+        "tp": 568,
+        "predicted_positive": 625,
+        "support_positive": 680,
+        "support_negative": 12795
+      },
+      "stage14_demo_20k": {
+        "threshold": 0.564992,
+        "pr_auc": 0.952355,
+        "roc_auc": 0.991118,
+        "precision": 0.952226,
+        "recall": 0.877,
+        "f1_score": 0.913066,
+        "specificity": 0.997684,
+        "accuracy": 0.99165,
+        "balanced_accuracy": 0.937342,
+        "brier_score_raw": 0.007198,
+        "brier_score_platt": 0.006847,
+        "tn": 18956,
+        "fp": 44,
+        "fn": 123,
+        "tp": 877,
+        "predicted_positive": 921,
+        "support_positive": 1000,
+        "support_negative": 19000
+      },
+      "calibration": {
+        "ece_raw": 0.004093,
+        "ece_platt": 0.001796,
+        "bins_raw": [
+          {
+            "bin": "[0.0, 0.1]",
+            "count": 18632,
+            "mean_pred": 0.004614,
+            "frac_pos": 0.003328
+          },
+          {
+            "bin": "[0.1, 0.2]",
+            "count": 225,
+            "mean_pred": 0.13975,
+            "frac_pos": 0.062222
+          },
+          {
+            "bin": "[0.2, 0.3]",
+            "count": 97,
+            "mean_pred": 0.246506,
+            "frac_pos": 0.14433
+          },
+          {
+            "bin": "[0.3, 0.4]",
+            "count": 59,
+            "mean_pred": 0.346368,
+            "frac_pos": 0.237288
+          },
+          {
+            "bin": "[0.4, 0.5]",
+            "count": 43,
+            "mean_pred": 0.45312,
+            "frac_pos": 0.255814
+          },
+          {
+            "bin": "[0.5, 0.6]",
+            "count": 29,
+            "mean_pred": 0.539244,
+            "frac_pos": 0.275862
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "count": 36,
+            "mean_pred": 0.643231,
+            "frac_pos": 0.5
+          },
+          {
+            "bin": "[0.7, 0.8]",
+            "count": 24,
+            "mean_pred": 0.758486,
+            "frac_pos": 0.708333
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "count": 40,
+            "mean_pred": 0.856406,
+            "frac_pos": 0.825
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 815,
+            "mean_pred": 0.993092,
+            "frac_pos": 0.992638
+          }
+        ],
+        "bins_platt": [
+          {
+            "bin": "[0.0, 0.1]",
+            "count": 18807,
+            "mean_pred": 0.002864,
+            "frac_pos": 0.003722
+          },
+          {
+            "bin": "[0.1, 0.2]",
+            "count": 150,
+            "mean_pred": 0.13997,
+            "frac_pos": 0.14
+          },
+          {
+            "bin": "[0.2, 0.3]",
+            "count": 61,
+            "mean_pred": 0.240141,
+            "frac_pos": 0.245902
+          },
+          {
+            "bin": "[0.3, 0.4]",
+            "count": 50,
+            "mean_pred": 0.347742,
+            "frac_pos": 0.22
+          },
+          {
+            "bin": "[0.4, 0.5]",
+            "count": 26,
+            "mean_pred": 0.453662,
+            "frac_pos": 0.307692
+          },
+          {
+            "bin": "[0.5, 0.6]",
+            "count": 28,
+            "mean_pred": 0.544051,
+            "frac_pos": 0.607143
+          },
+          {
+            "bin": "[0.6, 0.7]",
+            "count": 17,
+            "mean_pred": 0.65953,
+            "frac_pos": 0.705882
+          },
+          {
+            "bin": "[0.7, 0.8]",
+            "count": 22,
+            "mean_pred": 0.742392,
+            "frac_pos": 0.863636
+          },
+          {
+            "bin": "[0.8, 0.9]",
+            "count": 46,
+            "mean_pred": 0.853575,
+            "frac_pos": 0.804348
+          },
+          {
+            "bin": "[0.9, 1.0]",
+            "count": 793,
+            "mean_pred": 0.99399,
+            "frac_pos": 0.996217
+          }
+        ]
+      },
+      "diagnostic_slices": {
+        "is_first_sender_txn_1": {
+          "rows": 2372,
+          "fraud_count": 129,
+          "pr_auc": 0.963334,
+          "roc_auc": 0.990378,
+          "precision": 0.967213,
+          "recall": 0.914729,
+          "f1": 0.940239,
+          "tn": 2239,
+          "fp": 4,
+          "fn": 11,
+          "tp": 118
+        },
+        "is_first_sender_txn_0": {
+          "rows": 17628,
+          "fraud_count": 871,
+          "pr_auc": 0.950287,
+          "roc_auc": 0.991469,
+          "precision": 0.949937,
+          "recall": 0.871412,
+          "f1": 0.908982,
+          "tn": 16717,
+          "fp": 40,
+          "fn": 112,
+          "tp": 759
+        },
+        "sender_seen_in_train80k": {
+          "rows": 19958,
+          "fraud_count": 997,
+          "pr_auc": 0.952164,
+          "roc_auc": 0.991086,
+          "precision": 0.95207,
+          "recall": 0.87663,
+          "f1": 0.912794,
+          "tn": 18917,
+          "fp": 44,
+          "fn": 123,
+          "tp": 874
+        },
+        "sender_unseen_in_train80k": {
+          "rows": 42,
+          "fraud_count": 3,
+          "pr_auc": 1.0,
+          "roc_auc": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "tn": 39,
+          "fp": 0,
+          "fn": 0,
+          "tp": 3
+        }
+      },
+      "error_profile": {
+        "fp_count": 44,
+        "fp_by_transaction_type": {
+          "P2P": 29,
+          "P2M": 9,
+          "Bill Payment": 5,
+          "Recharge": 1
+        },
+        "fp_by_auth_method": {
+          "UPI PIN": 36,
+          "Biometric": 7,
+          "Device PIN": 1
+        },
+        "fp_high_risk_receiver_count": 5,
+        "fp_new_beneficiary_count": 41,
+        "fp_new_device_count": 1,
+        "fp_vpn_count": 5,
+        "fp_first_txn_count": 4,
+        "fp_median_amount_inr": 7464.68,
+        "fp_median_amount_deviation": 1.4663,
+        "fn_count": 123,
+        "fn_by_fraud_type": {
+          "Impersonation": 51,
+          "Rapid Transaction / Mule Activity": 38,
+          "Phishing / Social Engineering": 22,
+          "Suspicious Beneficiary": 10,
+          "Account Takeover": 2
+        },
+        "fn_by_auth_method": {
+          "UPI PIN": 93,
+          "Biometric": 30
+        },
+        "fn_high_risk_receiver_count": 15,
+        "fn_first_txn_count": 11,
+        "fn_median_amount_inr": 5413.19,
+        "fn_median_amount_deviation": 0.7161
+      }
+    }
+  ]
+}

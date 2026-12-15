@@ -1,0 +1,19 @@
+model_configuration,algorithm,feature_group,calibration_method,validation_brier_score,validation_log_loss,validation_ece,brier_improvement_pct
+Optimized XGBoost (Application-Only),Optimized,Application-Only,Uncalibrated,0.001391,0.00489,0.00243,0.0
+Optimized XGBoost (Application-Only),Optimized,Application-Only,Platt Scaling (Sigmoid),0.000663,0.00229,0.00037,52.32
+Optimized XGBoost (Application-Only),Optimized,Application-Only,Isotonic Regression,0.000667,0.0031,0.00017,52.07
+Optimized XGBoost (Combined),Optimized,Combined,Uncalibrated,8e-06,0.00011,0.00011,0.0
+Optimized XGBoost (Combined),Optimized,Combined,Platt Scaling (Sigmoid),1e-06,2e-05,2e-05,83.73
+Optimized XGBoost (Combined),Optimized,Combined,Isotonic Regression,0.0,0.0,0.0,100.0
+Optimized LightGBM (Application-Only),Optimized,Application-Only,Uncalibrated,0.001499,0.00508,0.00239,0.0
+Optimized LightGBM (Application-Only),Optimized,Application-Only,Platt Scaling (Sigmoid),0.000653,0.00221,0.00046,56.45
+Optimized LightGBM (Application-Only),Optimized,Application-Only,Isotonic Regression,0.000615,0.00306,0.00029,58.95
+Optimized LightGBM (Combined),Optimized,Combined,Uncalibrated,3e-05,0.00011,4e-05,0.0
+Optimized LightGBM (Combined),Optimized,Combined,Platt Scaling (Sigmoid),3e-05,0.00011,4e-05,0.88
+Optimized LightGBM (Combined),Optimized,Combined,Isotonic Regression,0.0,0.0,0.0,100.0
+Optimized CatBoost (Application-Only),Optimized,Application-Only,Uncalibrated,0.002173,0.00786,0.00428,0.0
+Optimized CatBoost (Application-Only),Optimized,Application-Only,Platt Scaling (Sigmoid),0.000784,0.00254,0.0006,63.92
+Optimized CatBoost (Application-Only),Optimized,Application-Only,Isotonic Regression,0.000805,0.00467,0.00048,62.96
+Optimized CatBoost (Combined),Optimized,Combined,Uncalibrated,3.1e-05,0.00022,0.0002,0.0
+Optimized CatBoost (Combined),Optimized,Combined,Platt Scaling (Sigmoid),0.0,2e-05,2e-05,99.51
+Optimized CatBoost (Combined),Optimized,Combined,Isotonic Regression,0.0,0.0,0.0,100.0

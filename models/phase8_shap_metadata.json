@@ -1,0 +1,148 @@
+{
+  "base_value_lgb": -11.212248996535019,
+  "base_value_cat": -4.1326338431828535,
+  "top15_features_lgb": [
+    {
+      "feature": "balance_ratio_org",
+      "mean_abs_shap": 0.7772638745750016
+    },
+    {
+      "feature": "standard_z_amount",
+      "mean_abs_shap": 0.7755161828622886
+    },
+    {
+      "feature": "standard_z_balance_ratio_org",
+      "mean_abs_shap": 0.6042778863713009
+    },
+    {
+      "feature": "svd_comp_1",
+      "mean_abs_shap": 0.5006770365948398
+    },
+    {
+      "feature": "type_CASH_OUT",
+      "mean_abs_shap": 0.4441692171417599
+    },
+    {
+      "feature": "svd_comp_2",
+      "mean_abs_shap": 0.4075169356063703
+    },
+    {
+      "feature": "amount",
+      "mean_abs_shap": 0.3759005478614357
+    },
+    {
+      "feature": "amount_to_avg_ratio",
+      "mean_abs_shap": 0.35786844308032983
+    },
+    {
+      "feature": "svd_comp_3",
+      "mean_abs_shap": 0.31091884514751295
+    },
+    {
+      "feature": "oldbalanceOrg",
+      "mean_abs_shap": 0.2746283339723745
+    },
+    {
+      "feature": "hour_of_day",
+      "mean_abs_shap": 0.25515625730900365
+    },
+    {
+      "feature": "robust_z_amount",
+      "mean_abs_shap": 0.2484694685451485
+    },
+    {
+      "feature": "step",
+      "mean_abs_shap": 0.23394275248329705
+    },
+    {
+      "feature": "svd_deviation_score",
+      "mean_abs_shap": 0.17511444562485604
+    },
+    {
+      "feature": "avg_amount_sender",
+      "mean_abs_shap": 0.1575310484271181
+    }
+  ],
+  "top15_features_cat": [
+    {
+      "feature": "balance_ratio_org",
+      "mean_abs_shap": 2.0436529749710908
+    },
+    {
+      "feature": "robust_z_balance_ratio_org",
+      "mean_abs_shap": 1.8903730019108724
+    },
+    {
+      "feature": "is_anomaly_balance_ratio_org_35",
+      "mean_abs_shap": 1.3043479399940086
+    },
+    {
+      "feature": "standard_z_balance_ratio_org",
+      "mean_abs_shap": 1.0564516408596674
+    },
+    {
+      "feature": "amount",
+      "mean_abs_shap": 0.9838210851142218
+    },
+    {
+      "feature": "standard_z_amount",
+      "mean_abs_shap": 0.925900144373424
+    },
+    {
+      "feature": "is_anomaly_amount_30",
+      "mean_abs_shap": 0.7218971049098937
+    },
+    {
+      "feature": "step",
+      "mean_abs_shap": 0.7217942333103212
+    },
+    {
+      "feature": "robust_z_amount",
+      "mean_abs_shap": 0.673091186405821
+    },
+    {
+      "feature": "anomaly_score_count",
+      "mean_abs_shap": 0.5622229642566745
+    },
+    {
+      "feature": "robust_z_oldbalanceOrg",
+      "mean_abs_shap": 0.5140942657138999
+    },
+    {
+      "feature": "standard_z_oldbalanceOrg",
+      "mean_abs_shap": 0.4605827754548568
+    },
+    {
+      "feature": "type_CASH_OUT",
+      "mean_abs_shap": 0.4318950481087502
+    },
+    {
+      "feature": "oldbalanceOrg",
+      "mean_abs_shap": 0.4313408222267907
+    },
+    {
+      "feature": "svd_comp_1",
+      "mean_abs_shap": 0.31263754866418964
+    }
+  ],
+  "spearman_rank_correlation": 0.5684735306053306,
+  "jaccard_top10_similarity": 0.25,
+  "sample_explanations": {
+    "True Positive (Detected Fraud)": {
+      "id": "TXN_TEST_00053",
+      "prob": 0.9981677646542748
+    },
+    "False Negative (Missed Fraud)": {
+      "id": "TXN_TEST_00092",
+      "prob": 0.36192653001235
+    },
+    "True Negative (Clean Genuine)": {
+      "id": "TXN_TEST_00000",
+      "prob": 9.243672085726444e-06
+    },
+    "False Positive (False Alarm)": {
+      "id": "TXN_TEST_00355",
+      "prob": 0.9573477944884353
+    }
+  }
+}

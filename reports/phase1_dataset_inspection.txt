@@ -1,0 +1,114 @@
+======================================================================
+PHASE 1: DATASET INSPECTION REPORT
+UPI Fraud Detection Project
+======================================================================
+
+Dataset Shape: 89,784 rows × 42 columns
+Memory Usage: 28.77 MB
+
+COLUMNS:
+    1. step                           float64         Nulls: 0        Unique: 20187
+    2. amount                         float64         Nulls: 0        Unique: 80672
+    3. oldbalanceOrg                  float64         Nulls: 0        Unique: 88819
+    4. txn_count_sender               float64         Nulls: 0        Unique: 17212
+    5. avg_amount_sender              float64         Nulls: 0        Unique: 83475
+    6. balance_ratio_org              float64         Nulls: 0        Unique: 37884
+    7. amount_to_avg_ratio            float64         Nulls: 0        Unique: 50902
+    8. hour_of_day                    float64         Nulls: 0        Unique: 18910
+    9. is_new_sender                  int64           Nulls: 0        Unique: 2
+   10. type_CASH_IN                   int64           Nulls: 0        Unique: 2
+   11. type_CASH_OUT                  int64           Nulls: 0        Unique: 2
+   12. type_DEBIT                     int64           Nulls: 0        Unique: 2
+   13. type_PAYMENT                   int64           Nulls: 0        Unique: 2
+   14. type_TRANSFER                  int64           Nulls: 0        Unique: 2
+   15. standard_z_amount              float64         Nulls: 0        Unique: 25770
+   16. robust_z_amount                float64         Nulls: 0        Unique: 50701
+   17. is_anomaly_amount_30           int64           Nulls: 0        Unique: 2
+   18. is_anomaly_amount_35           int64           Nulls: 0        Unique: 2
+   19. standard_z_oldbalanceOrg       float64         Nulls: 0        Unique: 33119
+   20. robust_z_oldbalanceOrg         float64         Nulls: 0        Unique: 53678
+   21. is_anomaly_oldbalanceOrg_30    int64           Nulls: 0        Unique: 2
+   22. is_anomaly_oldbalanceOrg_35    int64           Nulls: 0        Unique: 2
+   23. standard_z_balance_ratio_org   float64         Nulls: 0        Unique: 26636
+   24. robust_z_balance_ratio_org     float64         Nulls: 0        Unique: 37884
+   25. is_anomaly_balance_ratio_org_30 int64           Nulls: 0        Unique: 2
+   26. is_anomaly_balance_ratio_org_35 int64           Nulls: 0        Unique: 2
+   27. standard_z_amount_to_avg_ratio float64         Nulls: 0        Unique: 18494
+   28. robust_z_amount_to_avg_ratio   float64         Nulls: 0        Unique: 50902
+   29. is_anomaly_amount_to_avg_ratio_30 int64           Nulls: 0        Unique: 2
+   30. is_anomaly_amount_to_avg_ratio_35 int64           Nulls: 0        Unique: 2
+   31. standard_z_avg_amount_sender   float64         Nulls: 0        Unique: 31104
+   32. robust_z_avg_amount_sender     float64         Nulls: 0        Unique: 50609
+   33. is_anomaly_avg_amount_sender_30 int64           Nulls: 0        Unique: 2
+   34. is_anomaly_avg_amount_sender_35 int64           Nulls: 0        Unique: 2
+   35. is_anomaly_composite_30        int64           Nulls: 0        Unique: 2
+   36. is_anomaly_composite_35        int64           Nulls: 0        Unique: 2
+   37. anomaly_score_count            int64           Nulls: 0        Unique: 6
+   38. svd_comp_1                     float64         Nulls: 0        Unique: 54896
+   39. svd_comp_2                     float64         Nulls: 0        Unique: 49826
+   40. svd_comp_3                     float64         Nulls: 0        Unique: 51903
+   41. svd_deviation_score            float64         Nulls: 0        Unique: 41803
+   42. isFraud                        int64           Nulls: 0        Unique: 2
+
+Fraud Label Column: isFraud
+  Genuine: 69,065
+  Fraudulent: 20,719
+  Imbalance Ratio: 3.3:1
+
+Missing Values: 0
+Duplicate Records: 0
+
+Key Columns Identified:
+  amount: amount
+  timestamp: step
+  numerical: ['step', 'amount', 'oldbalanceOrg', 'txn_count_sender', 'avg_amount_sender', 'balance_ratio_org', 'amount_to_avg_ratio', 'hour_of_day', 'is_new_sender', 'type_CASH_IN', 'type_CASH_OUT', 'type_DEBIT', 'type_PAYMENT', 'type_TRANSFER', 'standard_z_amount', 'robust_z_amount', 'is_anomaly_amount_30', 'is_anomaly_amount_35', 'standard_z_oldbalanceOrg', 'robust_z_oldbalanceOrg', 'is_anomaly_oldbalanceOrg_30', 'is_anomaly_oldbalanceOrg_35', 'standard_z_balance_ratio_org', 'robust_z_balance_ratio_org', 'is_anomaly_balance_ratio_org_30', 'is_anomaly_balance_ratio_org_35', 'standard_z_amount_to_avg_ratio', 'robust_z_amount_to_avg_ratio', 'is_anomaly_amount_to_avg_ratio_30', 'is_anomaly_amount_to_avg_ratio_35', 'standard_z_avg_amount_sender', 'robust_z_avg_amount_sender', 'is_anomaly_avg_amount_sender_30', 'is_anomaly_avg_amount_sender_35', 'is_anomaly_composite_30', 'is_anomaly_composite_35', 'anomaly_score_count', 'svd_comp_1', 'svd_comp_2', 'svd_comp_3', 'svd_deviation_score', 'isFraud']
+
+
+NUMERICAL STATISTICS:
+                                     count         mean           std       min       25%       50%       75%            max
+step                               89784.0     0.001838      0.563284 -1.000000 -0.474903  0.007857  0.474903       1.003861
+amount                             89784.0    15.133498     42.356943 -0.419835 -0.202793  0.297988  4.598515     249.671762
+oldbalanceOrg                      89784.0     2.332731      5.833402 -0.414398 -0.222309  0.177541  1.713031     163.526030
+txn_count_sender                   89784.0     0.034698      0.690151 -1.000000 -0.571429  0.000000  0.571429       2.857143
+avg_amount_sender                  89784.0     1.420998      4.660541 -0.639126 -0.324244  0.118839  1.027043     150.132744
+balance_ratio_org                  89784.0     2.115373     17.186253 -0.233043 -0.147778  0.281522  1.464838    2498.350202
+amount_to_avg_ratio                89784.0   894.921578  10910.974988 -0.223075 -0.137774  0.157770  2.701722  239872.994638
+hour_of_day                        89784.0     0.036066      0.552937 -0.916667 -0.416667  0.001995  0.500000       1.000000
+is_new_sender                      89784.0     0.067484      0.250860  0.000000  0.000000  0.000000  0.000000       1.000000
+type_CASH_IN                       89784.0     0.038994      0.193581  0.000000  0.000000  0.000000  0.000000       1.000000
+type_CASH_OUT                      89784.0     0.205248      0.403885  0.000000  0.000000  0.000000  0.000000       1.000000
+type_DEBIT                         89784.0     0.083601      0.276790  0.000000  0.000000  0.000000  0.000000       1.000000
+type_PAYMENT                       89784.0     0.309342      0.462225  0.000000  0.000000  0.000000  1.000000       1.000000
+type_TRANSFER                      89784.0     0.290408      0.453953  0.000000  0.000000  0.000000  1.000000       1.000000
+standard_z_amount                  89784.0     1.160600      3.734483 -0.210700 -0.191600 -0.147400  0.231800      21.839100
+robust_z_amount                    89784.0    31.102009     87.050992 -0.862800 -0.416800  0.612400  9.450800     513.119500
+is_anomaly_amount_30               89784.0     0.360855      0.480251  0.000000  0.000000  0.000000  1.000000       1.000000
+is_anomaly_amount_35               89784.0     0.351132      0.477327  0.000000  0.000000  0.000000  1.000000       1.000000
+standard_z_oldbalanceOrg           89784.0     0.408026      1.667352 -0.377200 -0.322300 -0.208000  0.230925      46.481600
+robust_z_oldbalanceOrg             89784.0     4.788531     11.974562 -0.850700 -0.456325  0.364450  3.516450     335.679300
+is_anomaly_oldbalanceOrg_30        89784.0     0.270059      0.443993  0.000000  0.000000  0.000000  1.000000       1.000000
+is_anomaly_oldbalanceOrg_35        89784.0     0.249855      0.432931  0.000000  0.000000  0.000000  0.000000       1.000000
+standard_z_balance_ratio_org       89784.0    -0.009323      0.883159 -0.130000 -0.125600 -0.103600 -0.042755     128.266000
+robust_z_balance_ratio_org         89784.0     6.657074     54.085096 -0.733400 -0.465100  0.886000  4.609838    7862.301900
+is_anomaly_balance_ratio_org_30    89784.0     0.403524      0.490607  0.000000  0.000000  0.000000  1.000000       1.000000
+is_anomaly_balance_ratio_org_35    89784.0     0.391061      0.487991  0.000000  0.000000  0.000000  1.000000       1.000000
+standard_z_amount_to_avg_ratio     89784.0     0.259715      3.823085 -0.053900 -0.053900 -0.053800 -0.052900      83.995000
+robust_z_amount_to_avg_ratio       89784.0  3016.726083  36780.231528 -0.752000 -0.464400  0.531838  9.107319  808597.241700
+is_anomaly_amount_to_avg_ratio_30  89784.0     0.350129      0.477013  0.000000  0.000000  0.000000  1.000000       1.000000
+is_anomaly_amount_to_avg_ratio_35  89784.0     0.337265      0.472779  0.000000  0.000000  0.000000  1.000000       1.000000
+standard_z_avg_amount_sender       89784.0     0.207959      1.362403 -0.394300 -0.302200 -0.172700  0.092800      43.680400
+robust_z_avg_amount_sender         89784.0     2.234812      7.329667 -1.005200 -0.509925  0.186900  1.615254     236.114800
+is_anomaly_avg_amount_sender_30    89784.0     0.165319      0.371470  0.000000  0.000000  0.000000  0.000000       1.000000
+is_anomaly_avg_amount_sender_35    89784.0     0.146296      0.353404  0.000000  0.000000  0.000000  0.000000       1.000000
+is_anomaly_composite_30            89784.0     0.638432      0.480457  0.000000  0.000000  1.000000  1.000000       1.000000
+is_anomaly_composite_35            89784.0     0.610933      0.487541  0.000000  0.000000  1.000000  1.000000       1.000000
+anomaly_score_count                89784.0     1.536031      1.561319  0.000000  0.000000  1.000000  3.000000       5.000000
+svd_comp_1                         89784.0     3.215865      1.871765  0.000000  1.857189  3.161962  4.522900      10.244300
+svd_comp_2                         89784.0     0.215412      1.678833 -3.266400 -0.754800 -0.068100  0.603821      28.045100
+svd_comp_3                         89784.0     0.191406      1.429059 -4.808500 -0.586239  0.000000  0.811122      22.818000
+svd_deviation_score                89784.0     1.683125      0.977323  0.000000  1.117700  1.573700  2.153625      25.677600
+isFraud                            89784.0     0.230765      0.421325  0.000000  0.000000  0.000000  0.000000       1.000000
+
+======================================================================
+END OF PHASE 1 REPORT
+======================================================================

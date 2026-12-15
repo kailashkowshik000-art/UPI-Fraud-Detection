@@ -1,0 +1,3 @@
+error_category,count,mean_amount,median_amount,new_device_pct,unusual_location_pct,mean_prob,top_categories,primary_driver
+False Positives (Customer Friction),0,0,0,0,0,0,None,"High-value legitimate purchases, new hardware logins, and travel location anomalies triggering heuristic alarms."
+False Negatives (Missed Fraud Loss),0,0,0,0,0,0,None,"Sub-threshold amounts, familiar devices (e.g. social engineering PIN phishing), or low-burst smurfing."

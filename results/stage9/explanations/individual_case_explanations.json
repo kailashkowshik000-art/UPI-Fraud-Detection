@@ -1,0 +1,266 @@
+{
+  "True Positive (Detected Fraud)": {
+    "transaction_id": "TXN00200106",
+    "dataset_index": 105,
+    "actual_label": "FRAUD",
+    "fraud_scenario": "F04",
+    "app_champion": {
+      "model_name": "Optimized LightGBM (Application-Only)",
+      "raw_probability": 0.9995830549257104,
+      "calibrated_probability": 0.9986255060612284,
+      "decision_threshold": 0.16,
+      "classification": "FRAUD",
+      "margin_score": 7.782139029153207,
+      "base_value": -10.182839122039333,
+      "effective_margin_threshold": 0.967317294041664,
+      "top_positive_features": [
+        {
+          "feature": "geo_distance_from_last_txn_km",
+          "attribution": 3.8533556201531973
+        },
+        {
+          "feature": "hour_of_day",
+          "attribution": 2.4367892851572774
+        },
+        {
+          "feature": "speed_from_last_txn_kmh",
+          "attribution": 2.4168839283915324
+        },
+        {
+          "feature": "amount",
+          "attribution": 2.031966097773791
+        }
+      ],
+      "top_negative_features": [
+        {
+          "feature": "receiver_age_days",
+          "attribution": -0.07487574772896408
+        },
+        {
+          "feature": "ip_reputation_score",
+          "attribution": -0.04787606429785781
+        },
+        {
+          "feature": "transaction_type_TRANSFER",
+          "attribution": -0.03294590711290209
+        },
+        {
+          "feature": "is_unusual_location",
+          "attribution": -0.024806262250254663
+        }
+      ]
+    },
+    "combined_champion": {
+      "model_name": "Optimized CatBoost (Combined)",
+      "raw_probability": 0.999542833752038,
+      "calibrated_probability": 0.9990065500145482,
+      "decision_threshold": 0.95,
+      "classification": "FRAUD",
+      "margin_score": 7.690006181343838,
+      "base_value": -0.9244932326920204,
+      "effective_margin_threshold": 4.564544965089917,
+      "network_features": {
+        "receiver_inflow_to_outflow_ratio_24h": 0.8733526165425531,
+        "receiver_distinct_senders_last_24h": 1.0773513736123606
+      }
+    }
+  },
+  "False Negative (Missed Fraud)": {
+    "transaction_id": "TXN00203930",
+    "dataset_index": 3929,
+    "actual_label": "FRAUD",
+    "fraud_scenario": "F03",
+    "app_champion": {
+      "model_name": "Optimized LightGBM (Application-Only)",
+      "raw_probability": 0.5568071869373944,
+      "calibrated_probability": 0.0722515589135017,
+      "decision_threshold": 0.16,
+      "classification": "GENUINE",
+      "margin_score": 0.22821409722362596,
+      "base_value": -10.182839122039333,
+      "effective_margin_threshold": 0.967317294041664,
+      "top_positive_features": [
+        {
+          "feature": "speed_from_last_txn_kmh",
+          "attribution": 2.869365393908424
+        },
+        {
+          "feature": "geo_distance_from_last_txn_km",
+          "attribution": 2.635709374749009
+        },
+        {
+          "feature": "balance_utilization_ratio",
+          "attribution": 2.0737390895318004
+        },
+        {
+          "feature": "channel_APP_PAY",
+          "attribution": 0.9321632880771362
+        }
+      ],
+      "top_negative_features": [
+        {
+          "feature": "geo_distance_from_home_km",
+          "attribution": -0.7572675431653662
+        },
+        {
+          "feature": "amount_to_historical_max_ratio",
+          "attribution": -0.4470001074823983
+        },
+        {
+          "feature": "amount",
+          "attribution": -0.3357726332321274
+        },
+        {
+          "feature": "hour_of_day",
+          "attribution": -0.16434003926387222
+        }
+      ]
+    },
+    "combined_champion": {
+      "model_name": "Optimized CatBoost (Combined)",
+      "raw_probability": 0.9999349938582276,
+      "calibrated_probability": 0.9999165160998126,
+      "decision_threshold": 0.95,
+      "classification": "FRAUD",
+      "margin_score": 9.640963795470547,
+      "base_value": -0.9244932326920204,
+      "effective_margin_threshold": 4.564544965089917,
+      "network_features": {
+        "receiver_inflow_to_outflow_ratio_24h": 9.255119667763612,
+        "receiver_distinct_senders_last_24h": 1.6439000143781357
+      }
+    }
+  },
+  "False Positive (Flagged Legitimate)": {
+    "transaction_id": "TXN00201374",
+    "dataset_index": 1373,
+    "actual_label": "GENUINE",
+    "fraud_scenario": "NONE",
+    "app_champion": {
+      "model_name": "Optimized LightGBM (Application-Only)",
+      "raw_probability": 0.8427818785473975,
+      "calibrated_probability": 0.310680245691953,
+      "decision_threshold": 0.16,
+      "classification": "FRAUD",
+      "margin_score": 1.679074030445296,
+      "base_value": -10.182839122039333,
+      "effective_margin_threshold": 0.967317294041664,
+      "top_positive_features": [
+        {
+          "feature": "speed_from_last_txn_kmh",
+          "attribution": 3.0760244200818336
+        },
+        {
+          "feature": "geo_distance_from_last_txn_km",
+          "attribution": 2.9422916728031674
+        },
+        {
+          "feature": "channel_APP_PAY",
+          "attribution": 1.2196398270567679
+        },
+        {
+          "feature": "channel_QR_CODE",
+          "attribution": 1.0149177877413469
+        }
+      ],
+      "top_negative_features": [
+        {
+          "feature": "balance_utilization_ratio",
+          "attribution": -0.27988030836909283
+        },
+        {
+          "feature": "receiver_bank_ICICI",
+          "attribution": -0.039607357942054576
+        },
+        {
+          "feature": "sender_account_age_days",
+          "attribution": -0.02494706109251223
+        },
+        {
+          "feature": "is_unusual_location",
+          "attribution": -0.02374162772568224
+        }
+      ]
+    },
+    "combined_champion": {
+      "model_name": "Optimized CatBoost (Combined)",
+      "raw_probability": 3.260250398140336e-06,
+      "calibrated_probability": 6.223676045608626e-09,
+      "decision_threshold": 0.95,
+      "classification": "GENUINE",
+      "margin_score": -12.633703296034124,
+      "base_value": -0.9244932326920204,
+      "effective_margin_threshold": 4.564544965089917,
+      "network_features": {
+        "receiver_inflow_to_outflow_ratio_24h": -9.03840524530407,
+        "receiver_distinct_senders_last_24h": -1.1531998373451486
+      }
+    }
+  },
+  "True Negative (Cleared Legitimate)": {
+    "transaction_id": "TXN00200001",
+    "dataset_index": 0,
+    "actual_label": "GENUINE",
+    "fraud_scenario": "NONE",
+    "app_champion": {
+      "model_name": "Optimized LightGBM (Application-Only)",
+      "raw_probability": 4.600468856962316e-05,
+      "calibrated_probability": 3.3352094517320333e-07,
+      "decision_threshold": 0.16,
+      "classification": "GENUINE",
+      "margin_score": -9.986721235495807,
+      "base_value": -10.182839122039333,
+      "effective_margin_threshold": 0.967317294041664,
+      "top_positive_features": [
+        {
+          "feature": "hour_of_day",
+          "attribution": 1.7550910711444498
+        },
+        {
+          "feature": "geo_distance_from_last_txn_km",
+          "attribution": 1.2889303597977222
+        },
+        {
+          "feature": "speed_from_last_txn_kmh",
+          "attribution": 1.142642227872358
+        },
+        {
+          "feature": "receiver_bank_YES_BANK",
+          "attribution": 0.5097538310951447
+        }
+      ],
+      "top_negative_features": [
+        {
+          "feature": "is_nocturnal_transaction",
+          "attribution": -2.493040495917292
+        },
+        {
+          "feature": "geo_distance_from_home_km",
+          "attribution": -1.263528995765684
+        },
+        {
+          "feature": "channel_APP_PAY",
+          "attribution": -0.4124042263897606
+        },
+        {
+          "feature": "channel_QR_CODE",
+          "attribution": -0.38899695823312386
+        }
+      ]
+    },
+    "combined_champion": {
+      "model_name": "Optimized CatBoost (Combined)",
+      "raw_probability": 2.0865959143281807e-05,
+      "calibrated_probability": 6.573560877578597e-08,
+      "decision_threshold": 0.95,
+      "classification": "GENUINE",
+      "margin_score": -10.777370609795826,
+      "base_value": -0.9244932326920204,
+      "effective_margin_threshold": 4.564544965089917,
+      "network_features": {
+        "receiver_inflow_to_outflow_ratio_24h": -8.852021323407895,
+        "receiver_distinct_senders_last_24h": -0.9903951887979785
+      }
+    }
+  }
+}

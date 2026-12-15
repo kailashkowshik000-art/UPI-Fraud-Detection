@@ -1,0 +1,13 @@
+bundle,tier,strategy,model,fraud_scenario,total_rows,tp,fn,fp,tn,recall,fpr,mean_prob_raw,mean_prob_platt
+tier1_champion,tier1_app_behavioral,cost_sensitive,catboost,Account Takeover,263,262,1,0,0,0.996198,,0.996791,0.985629
+tier1_champion,tier1_app_behavioral,cost_sensitive,catboost,Impersonation,167,116,51,0,0,0.694611,,0.803866,0.699881
+tier1_champion,tier1_app_behavioral,cost_sensitive,catboost,Phishing / Social Engineering,264,247,17,0,0,0.935606,,0.958424,0.91373
+tier1_champion,tier1_app_behavioral,cost_sensitive,catboost,Rapid Transaction / Mule Activity,194,152,42,0,0,0.783505,,0.84642,0.770681
+tier1_champion,tier1_app_behavioral,cost_sensitive,catboost,Suspicious Beneficiary,112,102,10,0,0,0.910714,,0.936466,0.880606
+tier1_champion,tier1_app_behavioral,cost_sensitive,catboost,Genuine (Fraud_Type=NULL; FP source),19000,0,0,54,18946,,0.002842,0.030893,0.007518
+tier2_champion,tier2_with_receiver_intel,smotenc,catboost,Account Takeover,263,261,2,0,0,0.992395,,0.984855,0.980054
+tier2_champion,tier2_with_receiver_intel,smotenc,catboost,Impersonation,167,116,51,0,0,0.694611,,0.720065,0.695246
+tier2_champion,tier2_with_receiver_intel,smotenc,catboost,Phishing / Social Engineering,264,242,22,0,0,0.916667,,0.915314,0.903804
+tier2_champion,tier2_with_receiver_intel,smotenc,catboost,Rapid Transaction / Mule Activity,194,156,38,0,0,0.804124,,0.800248,0.778767
+tier2_champion,tier2_with_receiver_intel,smotenc,catboost,Suspicious Beneficiary,112,102,10,0,0,0.910714,,0.910077,0.896718
+tier2_champion,tier2_with_receiver_intel,smotenc,catboost,Genuine (Fraud_Type=NULL; FP source),19000,0,0,44,18956,,0.002316,0.010725,0.006579

@@ -1,0 +1,11 @@
+scenario_code,scenario_name,total_count,pct_of_fraud,pct_of_total,train_count,val_count,test_count
+NONE,Genuine Legitimate Transactions,196000,0.0,98.0,137192,29398,29410
+F01,Account Takeover (ATO),500,12.5,0.25,346,75,79
+F02,UPI Phishing / Deceptive Collect Requests,500,12.5,0.25,365,60,75
+F03,Rapid Transactions (Smurfing / Velocity Storm),500,12.5,0.25,335,85,80
+F04,Transaction Amount Anomaly,500,12.5,0.25,344,82,74
+F05,New Receiver Fraud,500,12.5,0.25,338,85,77
+F06,Device-Based Fraud (Emulators & Bot Farms),500,12.5,0.25,349,85,66
+F07,Geographic Anomaly (Impossible Travel Velocity),500,12.5,0.25,359,68,73
+F08,Money Mule Account Activity (Layering & Cash-out),500,12.5,0.25,372,62,66
+TOTAL,Full Population Aggregate,200000,100.0,100.0,140000,30000,30000

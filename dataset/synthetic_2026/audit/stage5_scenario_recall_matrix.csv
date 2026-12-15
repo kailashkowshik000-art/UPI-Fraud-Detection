@@ -1,0 +1,91 @@
+model,imbalance_approach,scenario_code,scenario_name,test_cases,detected_count,false_negatives,recall_pct,mean_predicted_prob
+Logistic Regression,Approach A (SMOTENC),F01,Account Takeover,79,78,1,98.73,0.9956
+Logistic Regression,Approach A (SMOTENC),F02,UPI Phishing,75,67,8,89.33,0.9568
+Logistic Regression,Approach A (SMOTENC),F03,Rapid Smurfing,80,78,2,97.5,0.9827
+Logistic Regression,Approach A (SMOTENC),F04,Amount Anomaly,74,15,59,20.27,0.5132
+Logistic Regression,Approach A (SMOTENC),F05,New Receiver,77,44,33,57.14,0.763
+Logistic Regression,Approach A (SMOTENC),F06,Device Botnet,66,66,0,100.0,1.0
+Logistic Regression,Approach A (SMOTENC),F07,Geo Velocity,73,73,0,100.0,1.0
+Logistic Regression,Approach A (SMOTENC),F08,Mule Accounts,66,66,0,100.0,1.0
+Logistic Regression,Approach A (SMOTENC),GENUINE,Legitimate Transactions (Specificity),29410,29382,28,99.9,0.0126
+Random Forest,Approach A (SMOTENC),F01,Account Takeover,79,79,0,100.0,0.9891
+Random Forest,Approach A (SMOTENC),F02,UPI Phishing,75,75,0,100.0,0.9855
+Random Forest,Approach A (SMOTENC),F03,Rapid Smurfing,80,80,0,100.0,0.9588
+Random Forest,Approach A (SMOTENC),F04,Amount Anomaly,74,74,0,100.0,0.8955
+Random Forest,Approach A (SMOTENC),F05,New Receiver,77,77,0,100.0,0.9913
+Random Forest,Approach A (SMOTENC),F06,Device Botnet,66,66,0,100.0,0.9973
+Random Forest,Approach A (SMOTENC),F07,Geo Velocity,73,73,0,100.0,0.9971
+Random Forest,Approach A (SMOTENC),F08,Mule Accounts,66,66,0,100.0,0.9928
+Random Forest,Approach A (SMOTENC),GENUINE,Legitimate Transactions (Specificity),29410,29410,0,100.0,0.0034
+XGBoost,Approach A (SMOTENC),F01,Account Takeover,79,79,0,100.0,1.0
+XGBoost,Approach A (SMOTENC),F02,UPI Phishing,75,75,0,100.0,1.0
+XGBoost,Approach A (SMOTENC),F03,Rapid Smurfing,80,80,0,100.0,1.0
+XGBoost,Approach A (SMOTENC),F04,Amount Anomaly,74,74,0,100.0,0.9997
+XGBoost,Approach A (SMOTENC),F05,New Receiver,77,77,0,100.0,1.0
+XGBoost,Approach A (SMOTENC),F06,Device Botnet,66,66,0,100.0,1.0
+XGBoost,Approach A (SMOTENC),F07,Geo Velocity,73,73,0,100.0,1.0
+XGBoost,Approach A (SMOTENC),F08,Mule Accounts,66,66,0,100.0,1.0
+XGBoost,Approach A (SMOTENC),GENUINE,Legitimate Transactions (Specificity),29410,29410,0,100.0,0.0
+LightGBM,Approach A (SMOTENC),F01,Account Takeover,79,79,0,100.0,1.0
+LightGBM,Approach A (SMOTENC),F02,UPI Phishing,75,75,0,100.0,1.0
+LightGBM,Approach A (SMOTENC),F03,Rapid Smurfing,80,80,0,100.0,1.0
+LightGBM,Approach A (SMOTENC),F04,Amount Anomaly,74,74,0,100.0,1.0
+LightGBM,Approach A (SMOTENC),F05,New Receiver,77,77,0,100.0,1.0
+LightGBM,Approach A (SMOTENC),F06,Device Botnet,66,66,0,100.0,1.0
+LightGBM,Approach A (SMOTENC),F07,Geo Velocity,73,73,0,100.0,1.0
+LightGBM,Approach A (SMOTENC),F08,Mule Accounts,66,66,0,100.0,1.0
+LightGBM,Approach A (SMOTENC),GENUINE,Legitimate Transactions (Specificity),29410,29410,0,100.0,0.0
+CatBoost,Approach A (SMOTENC),F01,Account Takeover,79,79,0,100.0,0.9999
+CatBoost,Approach A (SMOTENC),F02,UPI Phishing,75,75,0,100.0,0.9999
+CatBoost,Approach A (SMOTENC),F03,Rapid Smurfing,80,80,0,100.0,0.9999
+CatBoost,Approach A (SMOTENC),F04,Amount Anomaly,74,74,0,100.0,0.9996
+CatBoost,Approach A (SMOTENC),F05,New Receiver,77,77,0,100.0,0.9999
+CatBoost,Approach A (SMOTENC),F06,Device Botnet,66,66,0,100.0,0.9999
+CatBoost,Approach A (SMOTENC),F07,Geo Velocity,73,73,0,100.0,0.9999
+CatBoost,Approach A (SMOTENC),F08,Mule Accounts,66,66,0,100.0,1.0
+CatBoost,Approach A (SMOTENC),GENUINE,Legitimate Transactions (Specificity),29410,29410,0,100.0,0.0001
+Logistic Regression,Approach B (Cost-Sensitive),F01,Account Takeover,79,79,0,100.0,1.0
+Logistic Regression,Approach B (Cost-Sensitive),F02,UPI Phishing,75,71,4,94.67,0.9894
+Logistic Regression,Approach B (Cost-Sensitive),F03,Rapid Smurfing,80,79,1,98.75,0.9875
+Logistic Regression,Approach B (Cost-Sensitive),F04,Amount Anomaly,74,40,34,54.05,0.8151
+Logistic Regression,Approach B (Cost-Sensitive),F05,New Receiver,77,72,5,93.51,0.9813
+Logistic Regression,Approach B (Cost-Sensitive),F06,Device Botnet,66,66,0,100.0,1.0
+Logistic Regression,Approach B (Cost-Sensitive),F07,Geo Velocity,73,73,0,100.0,1.0
+Logistic Regression,Approach B (Cost-Sensitive),F08,Mule Accounts,66,66,0,100.0,1.0
+Logistic Regression,Approach B (Cost-Sensitive),GENUINE,Legitimate Transactions (Specificity),29410,29316,94,99.68,0.0304
+Random Forest,Approach B (Cost-Sensitive),F01,Account Takeover,79,78,1,98.73,0.9781
+Random Forest,Approach B (Cost-Sensitive),F02,UPI Phishing,75,75,0,100.0,0.9807
+Random Forest,Approach B (Cost-Sensitive),F03,Rapid Smurfing,80,80,0,100.0,0.9497
+Random Forest,Approach B (Cost-Sensitive),F04,Amount Anomaly,74,72,2,97.3,0.9363
+Random Forest,Approach B (Cost-Sensitive),F05,New Receiver,77,77,0,100.0,0.9884
+Random Forest,Approach B (Cost-Sensitive),F06,Device Botnet,66,66,0,100.0,0.9965
+Random Forest,Approach B (Cost-Sensitive),F07,Geo Velocity,73,73,0,100.0,0.9915
+Random Forest,Approach B (Cost-Sensitive),F08,Mule Accounts,66,66,0,100.0,0.9818
+Random Forest,Approach B (Cost-Sensitive),GENUINE,Legitimate Transactions (Specificity),29410,29410,0,100.0,0.0056
+XGBoost,Approach B (Cost-Sensitive),F01,Account Takeover,79,79,0,100.0,1.0
+XGBoost,Approach B (Cost-Sensitive),F02,UPI Phishing,75,75,0,100.0,1.0
+XGBoost,Approach B (Cost-Sensitive),F03,Rapid Smurfing,80,80,0,100.0,1.0
+XGBoost,Approach B (Cost-Sensitive),F04,Amount Anomaly,74,74,0,100.0,0.9999
+XGBoost,Approach B (Cost-Sensitive),F05,New Receiver,77,77,0,100.0,1.0
+XGBoost,Approach B (Cost-Sensitive),F06,Device Botnet,66,66,0,100.0,1.0
+XGBoost,Approach B (Cost-Sensitive),F07,Geo Velocity,73,73,0,100.0,1.0
+XGBoost,Approach B (Cost-Sensitive),F08,Mule Accounts,66,66,0,100.0,1.0
+XGBoost,Approach B (Cost-Sensitive),GENUINE,Legitimate Transactions (Specificity),29410,29410,0,100.0,0.0
+LightGBM,Approach B (Cost-Sensitive),F01,Account Takeover,79,79,0,100.0,1.0
+LightGBM,Approach B (Cost-Sensitive),F02,UPI Phishing,75,75,0,100.0,1.0
+LightGBM,Approach B (Cost-Sensitive),F03,Rapid Smurfing,80,80,0,100.0,1.0
+LightGBM,Approach B (Cost-Sensitive),F04,Amount Anomaly,74,74,0,100.0,1.0
+LightGBM,Approach B (Cost-Sensitive),F05,New Receiver,77,77,0,100.0,1.0
+LightGBM,Approach B (Cost-Sensitive),F06,Device Botnet,66,66,0,100.0,1.0
+LightGBM,Approach B (Cost-Sensitive),F07,Geo Velocity,73,73,0,100.0,1.0
+LightGBM,Approach B (Cost-Sensitive),F08,Mule Accounts,66,66,0,100.0,1.0
+LightGBM,Approach B (Cost-Sensitive),GENUINE,Legitimate Transactions (Specificity),29410,29410,0,100.0,0.0
+CatBoost,Approach B (Cost-Sensitive),F01,Account Takeover,79,79,0,100.0,0.9999
+CatBoost,Approach B (Cost-Sensitive),F02,UPI Phishing,75,75,0,100.0,1.0
+CatBoost,Approach B (Cost-Sensitive),F03,Rapid Smurfing,80,80,0,100.0,1.0
+CatBoost,Approach B (Cost-Sensitive),F04,Amount Anomaly,74,74,0,100.0,0.9994
+CatBoost,Approach B (Cost-Sensitive),F05,New Receiver,77,77,0,100.0,1.0
+CatBoost,Approach B (Cost-Sensitive),F06,Device Botnet,66,66,0,100.0,1.0
+CatBoost,Approach B (Cost-Sensitive),F07,Geo Velocity,73,73,0,100.0,1.0
+CatBoost,Approach B (Cost-Sensitive),F08,Mule Accounts,66,66,0,100.0,1.0
+CatBoost,Approach B (Cost-Sensitive),GENUINE,Legitimate Transactions (Specificity),29410,29410,0,100.0,0.0001

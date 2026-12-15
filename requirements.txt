@@ -1,0 +1,57 @@
+# ==========================================
+# UPI Fraud Detection - Project Dependencies
+# ==========================================
+
+# Data Processing
+pandas>=3.0.0
+numpy>=2.0.0
+
+# Data Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Machine Learning
+scikit-learn>=1.9.0
+xgboost>=3.0.0
+lightgbm>=4.0.0
+catboost>=1.2.0
+
+# Imbalanced Learning
+imbalanced-learn>=0.14.0
+
+# Hyperparameter Optimization
+optuna>=4.0.0
+
+# Explainable AI
+shap>=0.50.0
+
+# Scientific Computing
+scipy>=1.11.0
+joblib>=1.3.0
+
+# ==========================================
+# Backend - FastAPI
+# ==========================================
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
+python-dotenv>=1.0.0
+
+# Database
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+psycopg[binary]>=3.2.0
+
+# Authentication and Validation
+argon2-cffi>=23.1.0
+email-validator>=2.2.0
+
+# File Upload Support
+python-multipart>=0.0.20
+
+# ==========================================
+# Testing
+# ==========================================
+
+pytest>=8.0.0

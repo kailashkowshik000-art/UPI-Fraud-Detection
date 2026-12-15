@@ -1,0 +1,41 @@
+{
+  "dataset_name": "upi_synthetic_stage8_34k.csv",
+  "generated_timestamp": "2026-11-15 19:13:46",
+  "random_seed": 2026,
+  "timeline": {
+    "period": "Days 181 to 210 (30 Days)",
+    "start_timestamp": "2024-06-29 00:00:55",
+    "end_timestamp": "2024-07-28 23:58:07",
+    "total_hours": 720,
+    "step_range": [
+      4321,
+      5040
+    ]
+  },
+  "sample_counts": {
+    "total": 34000,
+    "genuine": 33320,
+    "fraud": 680,
+    "fraud_prevalence_pct": 2.0
+  },
+  "scenario_distribution": {
+    "F01": 85,
+    "F02": 85,
+    "F03": 85,
+    "F04": 85,
+    "F05": 85,
+    "F06": 85,
+    "F07": 85,
+    "F08": 85
+  },
+  "schema": {
+    "total_columns": 57,
+    "ml_features": 47,
+    "target": "is_fraud",
+    "metadata_columns": 9
+  },
+  "file_integrity": {
+    "file_size_bytes": 13000413,
+    "sha256_checksum": "F3BBB9583CB31CF269524471479F7A43380C436B7A70CD0FF1364031D5DD9D9E"
+  }
+}
