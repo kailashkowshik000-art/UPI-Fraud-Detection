@@ -42,6 +42,7 @@ class FraudAlertModel(Base):
         nullable=True,
         index=True,
     )
+    batch_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=lambda: datetime.now(timezone.utc),

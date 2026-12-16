@@ -32,6 +32,10 @@ class TransactionModel(Base):
         nullable=True,
         index=True,
     )
+    batch_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
+    workspace_id: Mapped[str] = mapped_column(String(64), default="private", nullable=False, index=True)
+    visibility: Mapped[str] = mapped_column(String(32), default="PRIVATE", nullable=False, index=True)
+    shared_with_user_ids: Mapped[Optional[List[int]]] = mapped_column(JSON, nullable=True)
     raw_feature_snapshot: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

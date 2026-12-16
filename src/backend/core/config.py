@@ -166,6 +166,17 @@ class Settings(BaseModel):
     RISK_LEVEL_LOW_MAX: float = 0.05
     RISK_LEVEL_CRITICAL_MIN: float = 0.80
 
+    # Model Disagreement Investigation Priority Thresholds (configurable)
+    DISAGREEMENT_HIGH_CONFIDENCE_THRESHOLD: float = float(
+        os.getenv("DISAGREEMENT_HIGH_CONFIDENCE_THRESHOLD", "0.80")
+    )
+    DISAGREEMENT_MODERATE_CONFIDENCE_THRESHOLD: float = float(
+        os.getenv("DISAGREEMENT_MODERATE_CONFIDENCE_THRESHOLD", "0.40")
+    )
+    DISAGREEMENT_NEAR_THRESHOLD_MARGIN: float = float(
+        os.getenv("DISAGREEMENT_NEAR_THRESHOLD_MARGIN", "0.10")
+    )
+
     # Registry of verified models
     AVAILABLE_MODELS: Dict[str, Dict[str, Any]] = {
         "optimized_lightgbm_app": {

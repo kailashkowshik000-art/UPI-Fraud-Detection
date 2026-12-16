@@ -42,6 +42,14 @@ class PredictionModel(Base):
         nullable=True,
         index=True,
     )
+    analysis_user_id: Mapped[Optional[int]] = mapped_column(
+        BigInteger,
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    batch_id: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
+    workspace_id: Mapped[str] = mapped_column(String(64), default="private", nullable=False, index=True)
     explanation_json: Mapped[Optional[Dict[str, Any]]] = mapped_column(JSON, nullable=True)
 
     # Relationships

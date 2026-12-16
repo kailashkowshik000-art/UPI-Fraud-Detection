@@ -16,6 +16,7 @@ from src.backend.core.logging_config import logger
 from src.backend.schemas.transaction import TransactionPayload
 from src.backend.schemas.prediction import SinglePredictionResponse, BatchPredictionResponse
 from src.backend.db.models.transaction import TransactionModel
+from src.backend.db.models.batch_run import BatchAnalysisRunModel
 from src.backend.db.models.prediction import PredictionModel
 from src.backend.db.models.fraud_alert import FraudAlertModel
 from src.backend.db.models.system_log import SystemLogModel
@@ -188,14 +189,17 @@ class PersistenceService:
         db: Session,
         transaction_ids: List[str],
         owner_user_id: Optional[int],
+        allow_shared_demo: bool = True,
     ) -> None:
         """
-        Validates that every existing transaction with the given IDs is owned by the
-        authenticated user.
+        Validates that every existing transaction with the given IDs is accessible to the
+        authenticated user:
+          - Owned by `owner_user_id`
+          - Explicitly in the shared demonstration workspace (`visibility == 'SHARED_DEMO'` or `workspace_id == 'shared_demo'`)
+          - Explicitly shared with `owner_user_id` (`visibility == 'SHARED'` and `owner_user_id in shared_with_user_ids`)
 
-        Raises HTTP 403 if any existing transaction is owned by a different user or
-        has NULL ownership while an authenticated owner is present. Missing IDs are
-        not errors — they will be created with the authenticated user as owner.
+        Raises HTTP 403 if any existing private transaction is owned by a different user or
+        has NULL ownership while an authenticated owner is present.
         """
         if owner_user_id is None or not transaction_ids:
             return
@@ -205,7 +209,16 @@ class PersistenceService:
             .all()
         )
         for txn in existing_txns:
-            if txn.owner_user_id != owner_user_id:
+            is_demo = allow_shared_demo and (
+                getattr(txn, "visibility", "PRIVATE") == "SHARED_DEMO"
+                or getattr(txn, "workspace_id", "private") == "shared_demo"
+            )
+            shared_list = getattr(txn, "shared_with_user_ids", None) or []
+            is_shared_to_user = (
+                getattr(txn, "visibility", "PRIVATE") == "SHARED"
+                and owner_user_id in shared_list
+            )
+            if txn.owner_user_id != owner_user_id and not is_demo and not is_shared_to_user:
                 raise HTTPException(
                     status_code=403,
                     detail=f"Transaction '{txn.transaction_id}' is owned by another user account.",
@@ -214,90 +227,120 @@ class PersistenceService:
     def persist_batch_predictions(
         self,
         db: Session,
-        payloads: List[TransactionPayload],
+        payloads: List[Any],
         batch_resp: BatchPredictionResponse,
         owner_user_id: Optional[int] = None,
-    ) -> None:
+        workspace_id: str = "private",
+        visibility: str = "PRIVATE",
+        filename: Optional[str] = None,
+        extra_snapshots: Optional[List[Dict[str, Any]]] = None,
+        mapping_summary: Optional[Dict[str, Any]] = None,
+    ) -> str:
         """
-        Bulk-persists a batch of transactions and predictions within a single database transaction.
-        Enforces transaction ownership: rejects the entire batch with HTTP 403 if any submitted
-        transaction ID is already owned by another user (or has NULL ownership). Handles existing
-        transaction IDs owned by the authenticated user, auto-generates IDs for missing ones, and
-        persists transactions, predictions, alerts, and audit logs atomically.
+        Bulk-persists a batch run, transactions, per-user predictions, and alerts atomically.
+        Supports both TransactionPayload objects and canonical dict records.
         """
         try:
-            # 1. Resolve transaction IDs: auto-generate missing ones
+            batch_id = f"BATCH_{uuid.uuid4().hex[:12].upper()}"
+            batch_resp.batch_id = batch_id
+            batch_resp.workspace_id = workspace_id
+            batch_resp.visibility = visibility
+
+            norm_visibility = (visibility or "PRIVATE").upper()
+            norm_workspace = (workspace_id or "private").strip() or "private"
+            if norm_workspace == "shared_demo":
+                norm_visibility = "SHARED_DEMO"
+
+            def _get_val(obj: Any, key: str, default: Any = None) -> Any:
+                if isinstance(obj, dict):
+                    return obj.get(key, default)
+                return getattr(obj, key, default)
+
+            def _set_tid(obj: Any, tid: str) -> None:
+                if isinstance(obj, dict):
+                    obj["transaction_id"] = tid
+                else:
+                    obj.transaction_id = tid
+
+            def _to_snapshot(obj: Any, tid: str, extra: Optional[Dict[str, Any]]) -> Dict[str, Any]:
+                if isinstance(obj, dict):
+                    snap = {k: v for k, v in obj.items() if v is not None}
+                else:
+                    snap = obj.model_dump(mode="json", exclude_none=True)
+                snap["transaction_id"] = tid
+                if extra:
+                    snap["_extra_csv_columns"] = extra
+                return snap
+
+            # 1. Resolve transaction IDs: generate unique batch-scoped IDs when omitted
             submitted_ids = []
             for i, p in enumerate(payloads):
-                if not p.transaction_id:
-                    p.transaction_id = f"TXN_BATCH_{uuid.uuid4().hex[:10].upper()}_{i}"
-                batch_resp.predictions[i].transaction_id = p.transaction_id
-                submitted_ids.append(p.transaction_id)
+                tid = _get_val(p, "transaction_id")
+                if not tid:
+                    prefix = "DEMO_BATCH" if norm_visibility == "SHARED_DEMO" else "TXN_BATCH"
+                    tid = f"{prefix}_{batch_id[6:14]}_{i + 1:04d}"
+                    _set_tid(p, tid)
+                batch_resp.predictions[i].transaction_id = tid
+                submitted_ids.append(tid)
 
-            # 2. Validate ownership of all submitted transaction IDs (defensive check).
-            #    Rejects the entire batch with HTTP 403 if any existing transaction is
-            #    owned by another user or has NULL ownership. Nothing is written yet.
+            # 2. Validate ownership / shared-demo / shared access
             self.validate_transaction_ownership(
                 db=db,
                 transaction_ids=submitted_ids,
                 owner_user_id=owner_user_id,
             )
 
-            existing_txns = db.query(
-                TransactionModel.transaction_id,
-                TransactionModel.owner_user_id,
-            ).filter(
-                TransactionModel.transaction_id.in_(submitted_ids)
-            ).all()
+            existing_txns = (
+                db.query(
+                    TransactionModel.transaction_id,
+                    TransactionModel.owner_user_id,
+                    TransactionModel.visibility,
+                    TransactionModel.workspace_id,
+                )
+                .filter(TransactionModel.transaction_id.in_(submitted_ids))
+                .all()
+            )
             existing_owner_map = {t[0]: t[1] for t in existing_txns}
-
-            # 3. Detect duplicate transaction IDs within the payload itself
-            seen_payload_ids = {}
-            for i, p in enumerate(payloads):
-                tid = p.transaction_id
-                if tid in seen_payload_ids:
-                    logger.warning(
-                        f"Duplicate transaction_id '{tid}' in batch payload at indices "
-                        f"{seen_payload_ids[tid]} and {i}; keeping first occurrence."
-                    )
-                seen_payload_ids[tid] = i
-
             existing_id_set = set(existing_owner_map.keys())
 
-            # 2. Bulk insert new transactions with raw feature snapshots
-            #    - Skip IDs that belong to other users (already replaced with new IDs)
-            #    - Include current-user IDs (will update snapshot) and new IDs
+            # 3. Bulk insert only genuinely new transactions (never overwrite existing demo/shared txns)
             new_txns = []
-            for p in payloads:
-                if p.transaction_id not in existing_id_set:
+            seen_new_ids = set()
+            for i, p in enumerate(payloads):
+                tid = _get_val(p, "transaction_id")
+                if tid not in existing_id_set and tid not in seen_new_ids:
+                    seen_new_ids.add(tid)
+                    extra = extra_snapshots[i] if extra_snapshots and i < len(extra_snapshots) else None
                     new_txns.append(
                         TransactionModel(
-                            transaction_id=p.transaction_id,
-                            transaction_timestamp=self._parse_timestamp(p.timestamp),
-                            transaction_amount=float(p.amount),
-                            sender_id=p.sender_id,
-                            receiver_id=p.receiver_id,
-                            transaction_channel=p.channel,
-                            transaction_type=p.transaction_type,
-                            sender_bank=p.sender_bank,
-                            receiver_bank=p.receiver_bank,
+                            transaction_id=tid,
+                            transaction_timestamp=self._parse_timestamp(_get_val(p, "timestamp")),
+                            transaction_amount=float(_get_val(p, "amount")),
+                            sender_id=_get_val(p, "sender_id"),
+                            receiver_id=_get_val(p, "receiver_id"),
+                            transaction_channel=_get_val(p, "channel"),
+                            transaction_type=_get_val(p, "transaction_type"),
+                            sender_bank=_get_val(p, "sender_bank"),
+                            receiver_bank=_get_val(p, "receiver_bank"),
                             transaction_status="COMPLETED",
                             owner_user_id=owner_user_id,
-                            raw_feature_snapshot=self._build_raw_snapshot(p, p.transaction_id),
+                            batch_id=batch_id,
+                            workspace_id=norm_workspace,
+                            visibility=norm_visibility,
+                            raw_feature_snapshot=_to_snapshot(p, tid, extra),
                         )
                     )
             if new_txns:
                 db.add_all(new_txns)
                 db.flush()
 
-            # 3. Add prediction records with SHAP explanation snapshots
+            # 4. Add per-user prediction records with analysis_user_id and batch_id
             predictions_to_add = []
             for pred_item in batch_resp.predictions:
-                # Use owner_user_id if provided, otherwise follow ownership chain
                 resolved_owner = (
                     owner_user_id
                     if owner_user_id is not None
-                    else (existing_owner_map.get(pred_item.transaction_id) if pred_item.transaction_id in existing_owner_map else None)
+                    else existing_owner_map.get(pred_item.transaction_id)
                 )
                 pred_model = PredictionModel(
                     transaction_id=pred_item.transaction_id,
@@ -310,6 +353,9 @@ class PersistenceService:
                     risk_level=pred_item.risk_level,
                     inference_duration_ms=pred_item.inference_time_ms,
                     owner_user_id=resolved_owner,
+                    analysis_user_id=owner_user_id,
+                    batch_id=batch_id,
+                    workspace_id=norm_workspace,
                     explanation_json=self._build_explanation_snapshot(pred_item),
                 )
                 predictions_to_add.append(pred_model)
@@ -317,7 +363,7 @@ class PersistenceService:
 
             db.flush()
 
-            # 4. Add alerts for flagged transactions in batch
+            # 5. Add alerts scoped to the analyzing user and batch
             alerts_to_add = []
             for pred_item, pred_orm in zip(batch_resp.predictions, predictions_to_add):
                 if pred_item.predicted_class == 1 or pred_item.risk_level in ("HIGH", "CRITICAL"):
@@ -331,17 +377,41 @@ class PersistenceService:
                             f"risk {pred_item.calibrated_probability:.4f} >= threshold {pred_item.operating_threshold:.2f}."
                         ),
                         owner_user_id=pred_orm.owner_user_id,
+                        batch_id=batch_id,
                     )
                     alerts_to_add.append(alert)
 
             if alerts_to_add:
                 db.add_all(alerts_to_add)
 
-            # 5. Record batch execution audit
+            # 6. Persist BatchAnalysisRunModel when authenticated owner is present
+            if owner_user_id is not None:
+                m_sum = mapping_summary or {}
+                batch_run = BatchAnalysisRunModel(
+                    batch_id=batch_id,
+                    owner_user_id=owner_user_id,
+                    workspace_id=norm_workspace,
+                    visibility=norm_visibility,
+                    filename=filename,
+                    model_used=batch_resp.model_id,
+                    total_rows=m_sum.get("total_rows_detected", len(payloads)),
+                    valid_rows=m_sum.get("valid_rows_count", len(payloads)),
+                    invalid_rows=m_sum.get("invalid_rows_count", 0),
+                    fraud_count=batch_resp.summary.predicted_fraud_count,
+                    genuine_count=batch_resp.summary.predicted_genuine_count,
+                    high_risk_count=batch_resp.summary.high_risk_count,
+                    critical_risk_count=batch_resp.summary.critical_risk_count,
+                    processing_duration_ms=batch_resp.total_batch_latency_ms,
+                    mapping_summary_json=mapping_summary,
+                )
+                db.add(batch_run)
+
+            # 7. Record batch execution audit
             batch_log = SystemLogModel(
                 event_type="BATCH_EVALUATED",
                 event_description=(
-                    f"Batch of {len(payloads)} transactions evaluated by {batch_resp.model_id}. "
+                    f"Batch {batch_id} ({norm_workspace}/{norm_visibility}) of {len(payloads)} transactions "
+                    f"evaluated by user={owner_user_id} using {batch_resp.model_id}. "
                     f"Predicted fraud: {batch_resp.summary.predicted_fraud_count}, "
                     f"prevalence: {batch_resp.summary.fraud_prevalence_pct:.2f}%"
                 ),
@@ -351,9 +421,10 @@ class PersistenceService:
 
             db.commit()
             logger.info(
-                f"Batch persistence committed: N={len(payloads)}, "
+                f"Batch persistence committed: batch_id={batch_id}, N={len(payloads)}, "
                 f"alerts={len(alerts_to_add)}"
             )
+            return batch_id
 
         except HTTPException:
             db.rollback()

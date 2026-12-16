@@ -1,4 +1,5 @@
-import React, { useMemo, useRef, useState } from 'react';
+import axios from 'axios';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   AlertTriangle,
@@ -10,14 +11,15 @@ import {
   Search,
   Upload,
 } from 'lucide-react';
-import { extractErrorMessage } from '../services/api';
+import { apiClient, extractErrorMessage } from '../services/api';
 import { predictionService } from '../services/predictionService';
 import type {
+  BatchComparisonResponse,
   BatchPredictionResponse,
+  CsvInspectionResponse,
   SinglePredictionResponse,
-  TransactionPayload,
 } from '../types/api';
-import { escapeCsvCell, parseCsvText, type CsvRowIssue } from '../utils/csvParser';
+import { escapeCsvCell } from '../utils/csvParser';
 import { Badge, RiskBadge } from '../components/common/Badge';
 import { Button } from '../components/common/Button';
 import { DataTable, type DataTableColumn } from '../components/common/DataTable';
@@ -29,66 +31,7 @@ import { SkeletonMetricCard, SkeletonTable } from '../components/common/Skeleton
 import { StatCard } from '../components/common/StatCard';
 import { useToast } from '../components/common/ToastProvider';
 import { HumanExplanationCard } from '../components/explain/HumanExplanationCard';
-
-const REQUIRED_ML_HEADERS = [
-  'step',
-  'amount',
-  'hour_of_day',
-  'day_of_week',
-  'channel',
-  'transaction_type',
-  'is_weekend',
-  'sender_state',
-  'device_app_version_outdated',
-  'is_device_rooted',
-  'is_vpn_or_proxy',
-  'sender_account_age_days',
-  'sender_balance_before',
-  'ip_reputation_score',
-  'geo_distance_from_home_km',
-  'geo_distance_from_last_txn_km',
-  'speed_from_last_txn_kmh',
-  'sender_historical_txn_count',
-  'sender_historical_avg_amount',
-  'sender_historical_std_amount',
-  'sender_historical_max_amount',
-  'amount_to_historical_avg_ratio',
-  'amount_to_historical_max_ratio',
-  'balance_utilization_ratio',
-  'txn_count_last_10m',
-  'txn_amount_sum_last_10m',
-  'txn_count_last_1h',
-  'txn_amount_sum_last_1h',
-  'txn_count_last_24h',
-  'txn_amount_sum_last_24h',
-  'receiver_age_days',
-  'device_distinct_users_count',
-  'receiver_is_merchant',
-  'is_interbank',
-  'is_emulator',
-  'is_unusual_location',
-  'is_first_interaction_with_receiver',
-  'is_nocturnal_transaction',
-  'is_new_device_for_user',
-  'merchant_category',
-  'sender_bank',
-  'receiver_bank',
-  'device_os',
-  'network_type',
-  'sim_card_carrier',
-  'receiver_inflow_to_outflow_ratio_24h',
-  'receiver_distinct_senders_last_24h',
-] as const;
-
-const NUMERIC_REQUIRED_FIELDS = [
-  'step',
-  'amount',
-  'hour_of_day',
-  'day_of_week',
-  'sender_account_age_days',
-  'sender_balance_before',
-  'ip_reputation_score',
-] as const;
+import { ModelDisagreementWorkspace } from '../components/batch/ModelDisagreementWorkspace';
 
 const MAX_BATCH_BACKEND_ROWS = 1000;
 const MAX_BATCH_FILE_BYTES = 25 * 1024 * 1024;
@@ -107,23 +50,18 @@ export const BatchAnalysis: React.FC = () => {
   const [modelId, setModelId] = useState<'optimized_lightgbm_app' | 'optimized_catboost_combined'>(
     'optimized_lightgbm_app'
   );
+  const [workspaceId, setWorkspaceId] = useState<'private' | 'shared_demo'>('private');
   const [file, setFile] = useState<File | null>(null);
-  const [parsedRows, setParsedRows] = useState<Record<string, string | number>[]>([]);
-  const [totalFileRows, setTotalFileRows] = useState<number>(0);
-  const [missingHeaders, setMissingHeaders] = useState<string[]>([]);
-  const [rowIssues, setRowIssues] = useState<CsvRowIssue[]>([]);
-  const [exceededLimitCount, setExceededLimitCount] = useState<number>(0);
-  const [txIdValidation, setTxIdValidation] = useState<{
-    duplicates: string[];
-    csvRowIds: string[];
-    sameUserExisting: boolean;
-    crossUserExisting: boolean;
-  }>({ duplicates: [], csvRowIds: [], sameUserExisting: false, crossUserExisting: false });
+  const [inspection, setInspection] = useState<CsvInspectionResponse | null>(null);
+  const [inspecting, setInspecting] = useState<boolean>(false);
 
   const [loading, setLoading] = useState<boolean>(false);
+  const [comparing, setComparing] = useState<boolean>(false);
   const [statusLabel, setStatusLabel] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [batchResults, setBatchResults] = useState<BatchPredictionResponse | null>(null);
+  const [comparisonResults, setComparisonResults] = useState<BatchComparisonResponse | null>(null);
+  const [disagreementRefreshSignal, setDisagreementRefreshSignal] = useState<number>(0);
   const [expandedRowIdx, setExpandedRowIdx] = useState<number | null>(null);
 
   // Result Filters & Pagination
@@ -133,34 +71,59 @@ export const BatchAnalysis: React.FC = () => {
   const [txFilter, setTxFilter] = useState<string>('');
   const [resultPage, setResultPage] = useState<number>(1);
 
-  const handleDownloadTemplate = () => {
-    const sampleRows = [
-      '142,2400.0,14,3,QR_CODE,PAYMENT,0,MAHARASHTRA,0,0,0,850,45000.0,0.05,4.5,1.2,1.0,45,1850.0,600.0,8500.0,1.29,0.28,0.05,0,0.0,1,2400.0,3,6200.0,1200,1,1,1,0,0,0,0,0,GROCERY,HDFC,ICICI,ANDROID,4G,JIO,1.05,4',
-      '312,87500.0,3,6,APP_PAY,COLLECT_REQUEST,1,KARNATAKA,1,1,1,180,92000.0,0.94,185.0,240.0,420.0,12,4200.0,1500.0,15000.0,20.83,5.83,0.95,4,87500.0,5,98000.0,8,145000.0,15,3,0,1,1,1,1,1,1,P2P_TRANSFER,SBI,YES_BANK,ANDROID,5G,AIRTEL,14.8,28',
-      '88,450.0,18,1,QR_CODE,PAYMENT,0,TAMIL_NADU,0,0,0,1200,18500.0,0.04,2.1,0.5,0.5,95,650.0,250.0,3200.0,0.69,0.14,0.02,0,0.0,1,450.0,3,1200.0,1800,1,1,1,0,0,0,0,0,DINING,AXIS,KOTAK,IOS,WIFI,VI,0.98,2',
-    ];
-    const csvContent = [REQUIRED_ML_HEADERS.join(','), ...sampleRows].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', 'upi_batch_template.csv');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
-    toast.info('Downloaded 47-feature UPI batch CSV template.');
+  const runCsvInspection = async (targetFile: File, targetModelId: string) => {
+    setInspecting(true);
+    setError(null);
+    setStatusLabel(`Inspecting ${targetFile.name} columns, aliases, and derived features...`);
+    try {
+      const report = await predictionService.inspectBatchCsv(targetFile, targetModelId);
+      setInspection(report);
+      setStatusLabel(null);
+      if (report.can_score) {
+        toast.info(
+          `Detected ${report.total_columns_detected} columns (${report.mapped_count} mapped, ${report.derived_count} derived). Ready to score ${report.valid_rows_count} row(s).`
+        );
+      } else {
+        toast.warning('CSV inspection found missing essential source fields or zero valid rows.');
+      }
+    } catch (err: unknown) {
+      const msg = extractErrorMessage(err);
+      setInspection(null);
+      setError(msg);
+      setStatusLabel(null);
+      toast.error(msg);
+    } finally {
+      setInspecting(false);
+    }
   };
 
-  const resetParsedState = () => {
-    setParsedRows([]);
-    setTotalFileRows(0);
-    setMissingHeaders([]);
-    setRowIssues([]);
-    setExceededLimitCount(0);
-    setBatchResults(null);
-    setExpandedRowIdx(null);
-    setResultPage(1);
+  useEffect(() => {
+    if (file) {
+      void runCsvInspection(file, modelId);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [modelId]);
+
+  const handleDownloadTemplate = async () => {
+    try {
+      const response = await apiClient.get<string>('/predict/batch/template', {
+        params: { model_id: modelId },
+        responseType: 'text' as const,
+      });
+      const blob = new Blob([response.data], { type: 'text/csv;charset=utf-8;' });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `upi_batch_template_${modelId}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      toast.info(`Downloaded flexible CSV template for ${modelId}.`);
+    } catch (err: unknown) {
+      const msg = extractErrorMessage(err);
+      toast.error(msg);
+    }
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -186,116 +149,17 @@ export const BatchAnalysis: React.FC = () => {
     }
 
     setFile(uploadedFile);
-    setError(null);
-    resetParsedState();
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const text = String(event.target?.result || '');
-      const parsed = parseCsvText(text);
-
-      if (parsed.syntaxError) {
-        setError(parsed.syntaxError);
-        toast.error('CSV parsing error detected.');
-        return;
-      }
-
-      const headerSet = new Set(parsed.headers);
-      const missing = REQUIRED_ML_HEADERS.filter((req) => !headerSet.has(req));
-      setMissingHeaders(missing);
-
-      const collectedIssues: CsvRowIssue[] = [...parsed.issues];
-      const validRows: Record<string, string | number>[] = [];
-
-      parsed.rows.forEach((rowObj, i) => {
-        const rowNumber = i + 1;
-        const rowErrors: string[] = [];
-
-        if (missing.length === 0) {
-          NUMERIC_REQUIRED_FIELDS.forEach((field) => {
-            const v = rowObj[field];
-            if (v === '' || typeof v !== 'number' || !Number.isFinite(v)) {
-              rowErrors.push(`invalid numeric '${field}'`);
-            }
-          });
-          if (typeof rowObj.amount === 'number' && rowObj.amount <= 0) {
-            rowErrors.push(`amount must be > 0`);
-          }
-        }
-
-        const hasStructuralIssue = parsed.issues.some((iss) => iss.rowNumber === rowNumber);
-        const txLabel = rowObj.transaction_id || rowObj.Transaction_ID;
-        if (rowErrors.length > 0) {
-          collectedIssues.push({
-            rowNumber,
-            reason: `${txLabel ? `[${txLabel}] ` : ''}${rowErrors.join('; ')}`,
-          });
-        } else if (!hasStructuralIssue) {
-          validRows.push(rowObj);
-        }
-      });
-
-      // 1b. Detect transaction ID patterns within parsed rows
-      const csvRowIds: string[] = [];
-      const txIdSeen = new Set<string>();
-      const txIdDuplicates: string[] = [];
-
-      parsedRows.forEach((row, i) => {
-        const txFromRow = row.transaction_id || row.Transaction_ID;
-        if (txFromRow) {
-          const txStr = String(txFromRow);
-          csvRowIds.push(txStr);
-          if (txIdSeen.has(txStr)) {
-            if (!txIdDuplicates.includes(txStr)) {
-              txIdDuplicates.push(txStr);
-            }
-          } else {
-            txIdSeen.add(txStr);
-          }
-        }
-      });
-
-      setTxIdValidation({
-        duplicates: txIdDuplicates,
-        csvRowIds,
-        sameUserExisting: false, // will be assessed server-side
-        crossUserExisting: false, // will be assessed server-side
-      });
-
-      setTotalFileRows(parsed.rawRowCount);
-      setRowIssues(collectedIssues);
-
-      if (missing.length > 0) {
-        setError(
-          `Schema mismatch: missing ${missing.length} required ML feature column(s) (${missing
-            .slice(0, 5)
-            .join(', ')}${missing.length > 5 ? ', ...' : ''}).`
-        );
-        return;
-      }
-
-      if (validRows.length > MAX_BATCH_BACKEND_ROWS) {
-        setExceededLimitCount(validRows.length - MAX_BATCH_BACKEND_ROWS);
-        setParsedRows(validRows.slice(0, MAX_BATCH_BACKEND_ROWS));
-      } else {
-        setParsedRows(validRows);
-      }
-
-      if (validRows.length === 0) {
-        setError('No valid rows remain after schema and field validation.');
-      } else {
-        toast.info(
-          `Validated ${Math.min(validRows.length, MAX_BATCH_BACKEND_ROWS)} row(s) cleanly with RFC 4180 CSV parser.`
-        );
-      }
-    };
-    reader.readAsText(uploadedFile);
+    setBatchResults(null);
+    setComparisonResults(null);
+    setExpandedRowIdx(null);
+    setResultPage(1);
+    void runCsvInspection(uploadedFile, modelId);
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const handleRunBatch = async () => {
-    if (parsedRows.length === 0 || missingHeaders.length > 0) {
-      setError('Upload a valid CSV conforming to the 47-feature raw schema before running.');
+    if (!file || !inspection || !inspection.can_score) {
+      setError('Upload a CSV with all essential source fields satisfied before scoring.');
       return;
     }
 
@@ -303,42 +167,72 @@ export const BatchAnalysis: React.FC = () => {
     setError(null);
     setExpandedRowIdx(null);
     setResultPage(1);
-    setStatusLabel(`Submitting ${parsedRows.length} validated transaction payloads to ${modelId}...`);
+    setStatusLabel(
+      `Scoring ${inspection.valid_rows_count} valid transaction(s) with ${modelId} in ${
+        workspaceId === 'shared_demo' ? 'Shared Demo Workspace' : 'Private Workspace'
+      }...`
+    );
 
     try {
-      const sanitizedTransactions = parsedRows.map((r, i) => ({
-        ...r,
-        transaction_id: r.transaction_id
-          ? String(r.transaction_id)
-          : r.Transaction_ID
-            ? String(r.Transaction_ID)
-            : `BATCH_TXN_${String(i + 1).padStart(4, '0')}`,
-      }));
-
-      const res = await predictionService.predictBatch({
-        transactions: sanitizedTransactions as unknown as TransactionPayload[],
-        model_id: modelId,
-      });
-
+      const res = await predictionService.uploadBatchCsv(file, modelId, workspaceId);
       setBatchResults(res);
       setStatusLabel(null);
       toast.success(
         `Scored ${res.summary.total_transactions} transactions (${res.summary.predicted_fraud_count} flagged fraud in ${res.total_batch_latency_ms.toFixed(1)} ms).`
       );
     } catch (err: unknown) {
-      const msg = extractErrorMessage(err);
+      let msg = extractErrorMessage(err);
+      if (axios.isAxiosError(err) && err.response?.status === 404) {
+        msg =
+          'Model comparison endpoint (/api/v1/predict/batch/compare) returned 404 Not Found. Restart the backend API server to load the updated route.';
+      }
       setError(msg);
       setStatusLabel(null);
-      toast.error(msg);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleCompareModels = async () => {
+    if (!file) {
+      setError('Upload a CSV file before running a cross-model comparison.');
+      return;
+    }
+    setComparing(true);
+    setError(null);
+    setStatusLabel('Comparing LightGBM (App-Only, 93f, t*=0.16) vs. CatBoost (Combined, 95f, t*=0.95)...');
+    try {
+      const res = await predictionService.compareBatchCsv(
+        file,
+        'optimized_lightgbm_app',
+        'optimized_catboost_combined',
+        workspaceId
+      );
+      setComparisonResults(res);
+      setDisagreementRefreshSignal((n) => n + 1);
+      setStatusLabel(null);
+      toast.success(
+        `Compared ${res.total_transactions} transactions: ${res.agreement_pct.toFixed(1)}% agreement (${res.disagreement_count} disagreement(s)).`
+      );
+    } catch (err: unknown) {
+      let msg = extractErrorMessage(err);
+      if (axios.isAxiosError(err) && err.response?.status === 404) {
+        msg =
+          'Model comparison endpoint (/api/v1/predict/batch/compare) returned 404 Not Found. Restart the backend API server to load the updated route.';
+      }
+      setError(msg);
+      setStatusLabel(null);
+    } finally {
+      setComparing(false);
     }
   };
 
   const handleExportResults = () => {
     if (!batchResults) return;
     const headerRow = [
+      'batch_id',
       'transaction_id',
+      'model_id',
       'predicted_class',
       'predicted_label',
       'calibrated_probability',
@@ -356,7 +250,9 @@ export const BatchAnalysis: React.FC = () => {
         p.explanation_summary ||
         '';
       return [
+        batchResults.batch_id || '',
         p.transaction_id || '',
+        p.model_id,
         p.predicted_class,
         p.predicted_label,
         p.calibrated_probability,
@@ -520,95 +416,29 @@ export const BatchAnalysis: React.FC = () => {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Section 09 // High-Throughput Batch Engine"
+        eyebrow="Section 09 // Flexible Batch Intelligence Engine"
         title="Batch Transaction Auditing"
-        description="RFC 4180 CSV parser & vectorized scoring workspace supporting up to 1,000 UPI payloads per batch with strict schema validation, Platt calibration, and PostgreSQL persistence."
+        description="Intelligent CSV ingestion supporting variable column counts, alias normalization, automatic feature engineering, and isolated per-user or shared demonstration scoring."
         actions={
           <Button
             variant="secondary"
             size="sm"
             leftIcon={<Download className="w-3.5 h-3.5 text-teal" aria-hidden="true" />}
-            onClick={handleDownloadTemplate}
+            onClick={() => void handleDownloadTemplate()}
           >
-            Download 47-Feature CSV Template
+            Download Flexible CSV Template
           </Button>
         }
       />
 
       {error && <ErrorBanner message={error} onDismiss={() => setError(null)} />}
 
-      {/* Transaction ID Validation Diagnostics */}
-      {(txIdValidation.duplicates.length > 0 || txIdValidation.csvRowIds.length > 0) && (
-        <div className="rounded-sm border border-purple/40 bg-purple/10 p-4 space-y-2 text-xs">
-          <div className="flex items-center gap-2 font-mono font-semibold text-purple">
-            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Transaction ID Diagnostics</span>
-          </div>
-          {txIdValidation.duplicates.length > 0 && (
-            <div className="space-y-1">
-              <p className="text-text-secondary font-mono text-[11px]">
-                Duplicate transaction ID(s) detected within uploaded CSV:
-              </p>
-              <ul className="list-disc list-inside font-mono text-[10px] text-text-primary max-h-28 overflow-y-auto">
-                {txIdValidation.duplicates.map((id) => (
-                  <li key={id}>
-                    "{id}"
-                  </li>
-                ))}
-              </ul>
-              <p className="text-text-secondary text-[10px] mt-1">
-                Duplicate IDs may cause conflicts during batch scoring. Consider using unique IDs per transaction.
-              </p>
-            </div>
-          )}
-          {txIdValidation.csvRowIds.length > 0 && txIdValidation.duplicates.length === 0 && (
-            <p className="text-text-secondary font-mono text-[10px]">
-              No duplicate transaction IDs found in CSV. {txIdValidation.csvRowIds.length} row(s) have transaction IDs.
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* Row Validation / Limit Diagnostics */}
-      {(rowIssues.length > 0 || exceededLimitCount > 0) && (
-        <div className="rounded-sm border border-amber/40 bg-amber/10 p-4 space-y-2 text-xs">
-          <div className="flex items-center gap-2 font-mono font-semibold text-amber">
-            <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>CSV Validation Diagnostics (Invalid Rows Highlighted, Never Silently Discarded)</span>
-          </div>
-          {exceededLimitCount > 0 && (
-            <p className="text-text-primary leading-relaxed">
-              Backend batch endpoint enforces a <strong>{MAX_BATCH_BACKEND_ROWS}-row limit</strong> per request.{' '}
-              <strong>{parsedRows.length}</strong> valid rows are queued for scoring;{' '}
-              <strong>{exceededLimitCount}</strong> excess rows remain excluded until split into a second CSV.
-            </p>
-          )}
-          {rowIssues.length > 0 && (
-            <div className="space-y-1">
-              <p className="text-text-secondary">
-                {rowIssues.length} row(s) reported structural or numeric issues:
-              </p>
-              <ul className="list-disc list-inside font-mono text-[11px] text-text-primary max-h-28 overflow-y-auto">
-                {rowIssues.slice(0, 12).map((iss, i) => (
-                  <li key={`${iss.rowNumber}-${i}`}>
-                    Row {iss.rowNumber}: {iss.reason}
-                  </li>
-                ))}
-                {rowIssues.length > 12 && (
-                  <li>...and {rowIssues.length - 12} additional malformed row(s).</li>
-                )}
-              </ul>
-            </div>
-          )}
-        </div>
-      )}
-
       {/* Upload Workspace & Model Config */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <SectionCard
           className="lg:col-span-4"
           eyebrow="Step 1"
-          title="Select Machine Learning Engine"
+          title="Engine & Workspace Scope"
         >
           <div className="space-y-3">
             <label
@@ -661,16 +491,35 @@ export const BatchAnalysis: React.FC = () => {
               </p>
             </label>
 
-            <p className="text-[10px] font-mono text-text-secondary pt-2 border-t border-border-subtle leading-relaxed">
-              Every scored transaction is atomically persisted to your PostgreSQL audit registry and fraud alert queue.
-            </p>
+            <div className="pt-2 border-t border-border-subtle space-y-1.5">
+              <label
+                htmlFor="batch-workspace-select"
+                className="block text-[11px] font-mono uppercase tracking-wider text-text-secondary"
+              >
+                Ownership &amp; Workspace Mode
+              </label>
+              <select
+                id="batch-workspace-select"
+                value={workspaceId}
+                onChange={(e) => setWorkspaceId(e.target.value as 'private' | 'shared_demo')}
+                className="aml-input w-full font-mono text-xs"
+              >
+                <option value="private">Private Workspace (Owner-Isolated)</option>
+                <option value="shared_demo">Shared Demo Workspace (Cross-User Safe)</option>
+              </select>
+              <p className="text-[10px] font-mono text-text-secondary leading-relaxed">
+                {workspaceId === 'shared_demo'
+                  ? 'Shared demo transactions can be independently scored by multiple analysts without overwriting each other.'
+                  : 'Private transactions are strictly isolated to your user account.'}
+              </p>
+            </div>
           </div>
         </SectionCard>
 
         <SectionCard
           className="lg:col-span-8"
           eyebrow="Step 2"
-          title="RFC 4180 CSV Upload & Schema Validation"
+          title="Flexible CSV Upload & Feature Mapping"
         >
           <div className="space-y-4">
             <button
@@ -691,34 +540,146 @@ export const BatchAnalysis: React.FC = () => {
                 {file ? file.name : 'Select or drop CSV transaction dataset'}
               </p>
               <p className="text-[11px] font-mono text-text-secondary mt-1">
-                Up to {MAX_BATCH_BACKEND_ROWS.toLocaleString()} rows per batch · RFC 4180 quoted/multiline CSV compliant · 47 raw features
+                Supports variable column counts, aliases &amp; extra columns · Up to {MAX_BATCH_BACKEND_ROWS.toLocaleString()} rows per batch
               </p>
             </button>
 
-            {file && (
-              <div className="pt-2 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="space-y-0.5 text-xs font-mono">
-                  <span className="text-teal flex items-center gap-1.5 font-medium">
-                    <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    Validated {parsedRows.length} of {totalFileRows} parsed row(s)
+            {inspection && (
+              <div className="rounded-sm border border-border bg-surface-elevated p-4 space-y-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-mono font-semibold text-text-primary">
+                    {inspection.can_score ? (
+                      <CheckCircle2 className="w-4 h-4 text-teal shrink-0" aria-hidden="true" />
+                    ) : (
+                      <AlertTriangle className="w-4 h-4 text-amber shrink-0" aria-hidden="true" />
+                    )}
+                    <span>CSV Processing Summary</span>
+                  </div>
+                  <span className="font-mono text-[11px] text-text-secondary">
+                    Model: <strong className="text-text-primary">{inspection.model_id}</strong> ·{' '}
+                    Status:{' '}
+                    <strong className={inspection.can_score ? 'text-teal' : 'text-amber'}>
+                      {inspection.can_score ? 'READY TO SCORE' : 'NEEDS INPUT'}
+                    </strong>
                   </span>
-                  {rowIssues.length > 0 && (
-                    <span className="text-amber text-[11px] block">
-                      {rowIssues.length} invalid/mismatched row(s) excluded and flagged above
-                    </span>
-                  )}
                 </div>
 
-                <Button
-                  variant="primary"
-                  size="md"
-                  loading={loading}
-                  loadingText="Scoring Batch..."
-                  disabled={parsedRows.length === 0 || missingHeaders.length > 0}
-                  onClick={handleRunBatch}
-                >
-                  Score {parsedRows.length} Transactions
-                </Button>
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 font-mono text-[11px]">
+                  <div className="p-2 rounded-sm bg-sidebar border border-border-subtle">
+                    <div className="text-text-secondary text-[10px]">Rows</div>
+                    <div className="text-text-primary font-semibold">{inspection.total_rows_detected}</div>
+                  </div>
+                  <div className="p-2 rounded-sm bg-sidebar border border-border-subtle">
+                    <div className="text-text-secondary text-[10px]">Columns</div>
+                    <div className="text-text-primary font-semibold">{inspection.total_columns_detected}</div>
+                  </div>
+                  <div className="p-2 rounded-sm bg-sidebar border border-border-subtle">
+                    <div className="text-text-secondary text-[10px]">Valid / Invalid</div>
+                    <div className="text-text-primary font-semibold">
+                      <span className="text-teal">{inspection.valid_rows_count}</span> /{' '}
+                      <span className={inspection.invalid_rows_count > 0 ? 'text-amber' : 'text-text-secondary'}>
+                        {inspection.invalid_rows_count}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-2 rounded-sm bg-sidebar border border-border-subtle">
+                    <div className="text-text-secondary text-[10px]">Mapped</div>
+                    <div className="text-teal font-semibold">{inspection.mapped_count}</div>
+                  </div>
+                  <div className="p-2 rounded-sm bg-sidebar border border-border-subtle">
+                    <div className="text-text-secondary text-[10px]">Derived</div>
+                    <div className="text-cyan font-semibold">{inspection.derived_count}</div>
+                  </div>
+                  <div className="p-2 rounded-sm bg-sidebar border border-border-subtle">
+                    <div className="text-text-secondary text-[10px]">Ignored Extra</div>
+                    <div className="text-text-secondary font-semibold">{inspection.ignored_count}</div>
+                  </div>
+                  <div className="p-2 rounded-sm bg-sidebar border border-border-subtle">
+                    <div className="text-text-secondary text-[10px]">Missing Essential</div>
+                    <div className={inspection.missing_count > 0 ? 'text-danger font-semibold' : 'text-teal font-semibold'}>
+                      {inspection.missing_count}
+                    </div>
+                  </div>
+                </div>
+
+                <ul className="space-y-1 text-[11px] font-mono text-text-secondary">
+                  {inspection.status_messages.map((msg, i) => (
+                    <li key={i}>• {msg}</li>
+                  ))}
+                </ul>
+
+                {inspection.derived_features.length > 0 && (
+                  <div className="text-[11px] font-mono text-cyan">
+                    Auto-derived features: {inspection.derived_features.join(', ')}
+                  </div>
+                )}
+
+                {inspection.ignored_columns.length > 0 && (
+                  <div className="text-[11px] font-mono text-text-secondary">
+                    Ignored extra columns (preserved in audit snapshot): {inspection.ignored_columns.join(', ')}
+                  </div>
+                )}
+
+                {inspection.missing_essential_fields.length > 0 && (
+                  <div className="p-3 rounded-sm border border-amber/40 bg-amber/10 space-y-1">
+                    <div className="font-mono font-semibold text-amber text-[11px]">
+                      Missing Essential Source Information:
+                    </div>
+                    <ul className="list-disc list-inside text-[11px] font-mono text-text-primary max-h-32 overflow-y-auto">
+                      {inspection.missing_essential_fields.map((m) => (
+                        <li key={m.field}>
+                          <strong>{m.field}</strong>: {m.reason} ({m.resolution})
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {inspection.duplicate_transaction_ids.length > 0 && (
+                  <div className="p-2.5 rounded-sm border border-purple/40 bg-purple/10 text-[11px] font-mono text-purple">
+                    Duplicate transaction IDs detected in CSV: {inspection.duplicate_transaction_ids.join(', ')}
+                  </div>
+                )}
+
+                {inspection.row_issues.length > 0 && (
+                  <div className="p-2.5 rounded-sm border border-amber/40 bg-amber/10 text-[11px] font-mono text-amber max-h-28 overflow-y-auto">
+                    {inspection.row_issues.slice(0, 8).map((iss, idx) => (
+                      <div key={idx}>
+                        Row {iss.row_number}: {iss.reason}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {file && inspection && (
+              <div className="pt-2 border-t border-border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="text-xs font-mono text-text-secondary">
+                  File: <span className="text-text-primary">{inspection.filename || file.name}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button
+                    variant="secondary"
+                    size="md"
+                    loading={comparing}
+                    loadingText="Comparing..."
+                    disabled={inspecting || loading}
+                    onClick={() => void handleCompareModels()}
+                  >
+                    Compare Both Models
+                  </Button>
+                  <Button
+                    variant="primary"
+                    size="md"
+                    loading={loading || inspecting}
+                    loadingText={inspecting ? 'Inspecting CSV...' : 'Scoring Batch...'}
+                    disabled={!inspection.can_score || inspecting || comparing}
+                    onClick={() => void handleRunBatch()}
+                  >
+                    Score {inspection.valid_rows_count} Transactions
+                  </Button>
+                </div>
               </div>
             )}
 
@@ -750,35 +711,41 @@ export const BatchAnalysis: React.FC = () => {
       {/* Results Section */}
       {!loading && batchResults && (
         <div className="space-y-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
             <StatCard
-              title="Total Scored"
+              title="Total Analysed"
               value={batchResults.summary.total_transactions.toLocaleString()}
-              subtitle={`Threshold t* = ${batchResults.summary.operating_threshold.toFixed(2)}`}
+              subtitle={batchResults.batch_id || `t* = ${batchResults.summary.operating_threshold.toFixed(2)}`}
               accent="teal"
             />
             <StatCard
-              title="Flagged Fraud"
+              title="Fraudulent"
               value={`${batchResults.summary.predicted_fraud_count} (${batchResults.summary.fraud_prevalence_pct.toFixed(1)}%)`}
               subtitle="Threshold exceeded"
               accent="red"
             />
             <StatCard
-              title="Genuine Cleared"
+              title="Genuine"
               value={batchResults.summary.predicted_genuine_count.toLocaleString()}
               subtitle="Below operating t*"
               accent="teal"
             />
             <StatCard
-              title="High / Critical Risk"
-              value={batchResults.summary.high_or_critical_risk_count.toLocaleString()}
-              subtitle={`Avg p_cal: ${(batchResults.summary.average_calibrated_probability * 100).toFixed(2)}%`}
+              title="High Risk"
+              value={(batchResults.summary.high_risk_count ?? 0).toLocaleString()}
+              subtitle="Elevated risk tier"
               accent="amber"
             />
             <StatCard
-              title="Batch Latency"
+              title="Critical Risk"
+              value={(batchResults.summary.critical_risk_count ?? 0).toLocaleString()}
+              subtitle={`p_cal >= 80%`}
+              accent="red"
+            />
+            <StatCard
+              title="Duration & Model"
               value={`${batchResults.total_batch_latency_ms.toFixed(1)} ms`}
-              subtitle="Vectorized throughput"
+              subtitle={batchResults.model_id}
               accent="cyan"
             />
           </div>
@@ -872,6 +839,101 @@ export const BatchAnalysis: React.FC = () => {
           </SectionCard>
         </div>
       )}
+
+      {/* Cross-Model Comparison Results */}
+      {!comparing && comparisonResults && (
+        <SectionCard
+          eyebrow="Cross-Model Diagnostic Comparison"
+          title={`LightGBM App-Only vs. CatBoost Combined (${comparisonResults.total_transactions} transactions)`}
+        >
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <StatCard
+                title="Model Agreement"
+                value={`${comparisonResults.agreement_pct.toFixed(1)}%`}
+                subtitle={`${comparisonResults.agreement_count} of ${comparisonResults.total_transactions} match`}
+                accent="teal"
+              />
+              <StatCard
+                title="Disagreements"
+                value={comparisonResults.disagreement_count.toLocaleString()}
+                subtitle={`LGB-only: ${comparisonResults.primary_only_fraud_count} · CB-only: ${comparisonResults.secondary_only_fraud_count}`}
+                accent="amber"
+              />
+              <StatCard
+                title="LightGBM (App-Only)"
+                value={`${comparisonResults.primary_model.fraud_count} Fraud / ${comparisonResults.primary_model.genuine_count} Genuine`}
+                subtitle={`t*=${comparisonResults.primary_model.operating_threshold.toFixed(4)} · Avg p=${(comparisonResults.primary_model.average_probability * 100).toFixed(2)}%`}
+                accent="cyan"
+              />
+              <StatCard
+                title="CatBoost (Combined)"
+                value={`${comparisonResults.secondary_model.fraud_count} Fraud / ${comparisonResults.secondary_model.genuine_count} Genuine`}
+                subtitle={`t*=${comparisonResults.secondary_model.operating_threshold.toFixed(4)} · Avg p=${(comparisonResults.secondary_model.average_probability * 100).toFixed(2)}%`}
+                accent="red"
+              />
+            </div>
+
+            <div className="overflow-x-auto border border-border rounded-sm">
+              <table className="w-full text-left border-collapse text-xs font-mono">
+                <thead className="bg-surface-elevated text-text-secondary border-b border-border">
+                  <tr>
+                    <th className="px-3 py-2">Transaction ID</th>
+                    {comparisonResults.has_ground_truth && <th className="px-3 py-2">Actual</th>}
+                    <th className="px-3 py-2">LightGBM Prob</th>
+                    <th className="px-3 py-2">LightGBM Pred</th>
+                    <th className="px-3 py-2">CatBoost Prob</th>
+                    <th className="px-3 py-2">CatBoost Pred</th>
+                    <th className="px-3 py-2">Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border-subtle">
+                  {comparisonResults.rows.slice(0, 50).map((row) => (
+                    <tr key={row.transaction_id} className={row.disagreement ? 'bg-amber/10' : ''}>
+                      <td className="px-3 py-2 text-text-primary">{row.transaction_id}</td>
+                      {comparisonResults.has_ground_truth && (
+                        <td className="px-3 py-2">
+                          <Badge
+                            variant={row.actual_label === 1 ? 'FRAUD' : 'GENUINE'}
+                            label={row.actual_label === 1 ? 'FRAUD' : 'GENUINE'}
+                          />
+                        </td>
+                      )}
+                      <td className="px-3 py-2 tabular-nums">{(row.primary_probability * 100).toFixed(2)}%</td>
+                      <td className="px-3 py-2">
+                        <Badge
+                          variant={row.primary_prediction === 'FRAUD' ? 'FRAUD' : 'GENUINE'}
+                          label={row.primary_prediction}
+                        />
+                      </td>
+                      <td className="px-3 py-2 tabular-nums">{(row.secondary_probability * 100).toFixed(2)}%</td>
+                      <td className="px-3 py-2">
+                        <Badge
+                          variant={row.secondary_prediction === 'FRAUD' ? 'FRAUD' : 'GENUINE'}
+                          label={row.secondary_prediction}
+                        />
+                      </td>
+                      <td className="px-3 py-2">
+                        {row.disagreement ? (
+                          <span className="text-amber font-semibold">DISAGREE</span>
+                        ) : (
+                          <span className="text-teal">AGREE</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </SectionCard>
+      )}
+
+      {/* Model Disagreement Investigation Workspace */}
+      <ModelDisagreementWorkspace
+        activeBatchId={comparisonResults?.batch_id}
+        refreshSignal={disagreementRefreshSignal}
+      />
     </div>
   );
 };

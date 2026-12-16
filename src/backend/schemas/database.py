@@ -22,6 +22,10 @@ class TransactionResponseItem(BaseModel):
     sender_bank: Optional[str] = None
     receiver_bank: Optional[str] = None
     transaction_status: str
+    batch_id: Optional[str] = None
+    workspace_id: str = "private"
+    visibility: str = "PRIVATE"
+    shared_with_user_ids: Optional[List[int]] = None
     raw_feature_snapshot: Optional[Dict[str, Any]] = None
     created_at: datetime
 
@@ -45,6 +49,9 @@ class PredictionResponseItem(BaseModel):
     risk_level: str
     prediction_timestamp: datetime
     inference_duration_ms: float
+    analysis_user_id: Optional[int] = None
+    batch_id: Optional[str] = None
+    workspace_id: str = "private"
     explanation_json: Optional[Dict[str, Any]] = None
 
     model_config = {"from_attributes": True}
@@ -96,6 +103,32 @@ class AlertStatusUpdate(BaseModel):
         description="Updated status: OPEN, UNDER_REVIEW, RESOLVED, or FALSE_POSITIVE"
     )
     notes: Optional[str] = Field(None, description="Optional investigative audit notes")
+
+
+class TransactionShareRequest(BaseModel):
+    user_ids: List[int] = Field(..., description="User IDs granted read access to this transaction")
+    visibility: str = Field("SHARED", description="'SHARED' or 'PRIVATE'")
+
+
+class BatchRunSummaryItem(BaseModel):
+    batch_id: str
+    owner_user_id: int
+    workspace_id: str
+    visibility: str
+    filename: Optional[str] = None
+    model_used: str
+    total_rows: int
+    valid_rows: int
+    invalid_rows: int
+    fraud_count: int
+    genuine_count: int
+    high_risk_count: int
+    critical_risk_count: int
+    processing_duration_ms: float
+    mapping_summary_json: Optional[Dict[str, Any]] = None
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
 
 
 class AnalyticsSummaryResponse(BaseModel):

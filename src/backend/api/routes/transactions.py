@@ -5,6 +5,7 @@ api/routes/transactions.py — Relational Transaction Query Endpoints
 
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from src.backend.db.dependencies import get_db
@@ -13,12 +14,14 @@ from src.backend.middleware.auth import (
     AuthenticatedContext,
     is_admin_principal,
     principal_owner_id,
+    require_analyst_or_admin,
     require_viewer_or_above,
 )
 from src.backend.schemas.database import (
     TransactionListResponse,
     TransactionDetailResponse,
     TransactionResponseItem,
+    TransactionShareRequest,
     PredictionResponseItem,
     AlertResponseItem
 )
@@ -37,6 +40,7 @@ def list_transactions(
     transaction_status: Optional[str] = Query(None),
     min_amount: Optional[float] = Query(None, ge=0.0),
     max_amount: Optional[float] = Query(None, ge=0.0),
+    include_shared_demo: bool = Query(False, description="Include shared_demo workspace transactions"),
     principal: AuthenticatedContext = Depends(require_viewer_or_above),
     db: Session = Depends(get_db)
 ) -> TransactionListResponse:
@@ -46,10 +50,13 @@ def list_transactions(
         owner_id = principal_owner_id(principal)
         if owner_id is None:
             raise HTTPException(status_code=403, detail="User ownership context required.")
-        query = query.filter(
-            TransactionModel.owner_user_id.is_not(None),
+        allowed_clauses = [
             TransactionModel.owner_user_id == owner_id,
-        )
+            TransactionModel.visibility == "SHARED",
+        ]
+        if include_shared_demo:
+            allowed_clauses.append(TransactionModel.visibility == "SHARED_DEMO")
+        query = query.filter(or_(*allowed_clauses))
 
     if sender_id:
         query = query.filter(TransactionModel.sender_id == sender_id)
@@ -62,8 +69,23 @@ def list_transactions(
     if max_amount is not None:
         query = query.filter(TransactionModel.transaction_amount <= max_amount)
 
-    total = query.count()
-    records = query.order_by(TransactionModel.id.desc()).offset(offset).limit(limit).all()
+    if is_admin_principal(principal):
+        total = query.count()
+        records = query.order_by(TransactionModel.id.desc()).offset(offset).limit(limit).all()
+    else:
+        owner_id = principal_owner_id(principal)
+        all_candidates = query.order_by(TransactionModel.id.desc()).all()
+        permitted = [
+            r for r in all_candidates
+            if r.owner_user_id == owner_id
+            or (include_shared_demo and getattr(r, "visibility", "PRIVATE") == "SHARED_DEMO")
+            or (
+                getattr(r, "visibility", "PRIVATE") == "SHARED"
+                and owner_id in (getattr(r, "shared_with_user_ids", None) or [])
+            )
+        ]
+        total = len(permitted)
+        records = permitted[offset:offset + limit]
 
     return TransactionListResponse(
         total=total,
@@ -87,7 +109,10 @@ def get_transaction_details(
             detail=f"Transaction with id '{transaction_id}' not found."
         )
     owner_id = principal_owner_id(principal)
-    if not is_admin_principal(principal) and (
+    is_shared_demo = getattr(txn, "visibility", "PRIVATE") == "SHARED_DEMO"
+    shared_list = getattr(txn, "shared_with_user_ids", None) or []
+    is_shared_to_user = getattr(txn, "visibility", "PRIVATE") == "SHARED" and owner_id in shared_list
+    if not is_admin_principal(principal) and not is_shared_demo and not is_shared_to_user and (
         txn.owner_user_id is None or owner_id is None or txn.owner_user_id != owner_id
     ):
         raise HTTPException(
@@ -122,3 +147,30 @@ def explain_persisted_transaction(
         owner_user_id=principal_owner_id(principal),
         is_admin=is_admin_principal(principal),
     )
+
+
+@router.post("/{transaction_id}/share", response_model=TransactionResponseItem)
+def share_transaction(
+    transaction_id: str,
+    payload: TransactionShareRequest,
+    principal: AuthenticatedContext = Depends(require_analyst_or_admin),
+    db: Session = Depends(get_db),
+) -> TransactionResponseItem:
+    """Explicitly shares a transaction with authorized user IDs (owner or admin only)."""
+    txn = db.query(TransactionModel).filter_by(transaction_id=transaction_id).first()
+    if not txn:
+        raise HTTPException(status_code=404, detail=f"Transaction '{transaction_id}' not found.")
+
+    owner_id = principal_owner_id(principal)
+    if not is_admin_principal(principal) and txn.owner_user_id != owner_id:
+        raise HTTPException(status_code=403, detail="Only the transaction owner or an administrator can share this record.")
+
+    vis = payload.visibility.upper()
+    if vis not in {"SHARED", "PRIVATE"}:
+        raise HTTPException(status_code=400, detail="Visibility must be 'SHARED' or 'PRIVATE'.")
+
+    txn.visibility = vis
+    txn.shared_with_user_ids = sorted(set(int(u) for u in payload.user_ids)) if vis == "SHARED" else []
+    db.commit()
+    db.refresh(txn)
+    return TransactionResponseItem.model_validate(txn)

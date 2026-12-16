@@ -21,6 +21,7 @@ from src.backend.api.routes.predictions_history import router as predictions_his
 from src.backend.api.routes.alerts import router as alerts_router
 from src.backend.api.routes.analytics import router as analytics_router
 from src.backend.api.routes.datasets import router as datasets_router
+from src.backend.api.routes.disagreements import router as disagreements_router
 from src.backend.api.routes.supervised import router as supervised_router
 from src.backend.api.routes.unsupervised import router as unsupervised_router
 
@@ -36,6 +37,7 @@ api_v1_router.include_router(auth_router)
 api_v1_router.include_router(model_info_router, dependencies=_auth_guard)
 api_v1_router.include_router(prediction_router, dependencies=_auth_guard)
 api_v1_router.include_router(batch_router, dependencies=_auth_guard)
+api_v1_router.include_router(disagreements_router, dependencies=_auth_guard)
 api_v1_router.include_router(explanation_router, dependencies=_auth_guard)
 
 # Protected Stage 11 PostgreSQL Relational History & Management Routes

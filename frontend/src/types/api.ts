@@ -120,6 +120,9 @@ export interface SinglePredictionResponse {
 export interface BatchPredictionRequest {
   transactions: TransactionPayload[];
   model_id?: string;
+  workspace_id?: 'private' | 'shared_demo';
+  visibility?: 'PRIVATE' | 'SHARED_DEMO';
+  filename?: string;
 }
 
 export interface BatchSummary {
@@ -129,15 +132,220 @@ export interface BatchSummary {
   fraud_prevalence_pct: number;
   average_calibrated_probability: number;
   high_or_critical_risk_count: number;
+  high_risk_count?: number;
+  critical_risk_count?: number;
   operating_threshold: number;
 }
 
+export interface CsvMissingFieldInfo {
+  field: string;
+  reason: string;
+  resolution: string;
+}
+
+export interface CsvInspectionResponse {
+  filename?: string | null;
+  model_id: string;
+  feature_group: string;
+  total_rows_detected: number;
+  total_columns_detected: number;
+  valid_rows_count: number;
+  invalid_rows_count: number;
+  mapped_columns: Record<string, string>;
+  mapped_count: number;
+  derived_features: string[];
+  derived_count: number;
+  ignored_columns: string[];
+  ignored_count: number;
+  ambiguous_columns: Record<string, string[]>;
+  missing_essential_fields: CsvMissingFieldInfo[];
+  missing_count: number;
+  duplicate_transaction_ids: string[];
+  row_issues: Array<{ row_number: number; transaction_id?: string | null; reason: string }>;
+  status_messages: string[];
+  can_score: boolean;
+}
+
 export interface BatchPredictionResponse {
+  batch_id?: string | null;
+  workspace_id?: string;
+  visibility?: string;
   model_id: string;
   summary: BatchSummary;
   predictions: SinglePredictionResponse[];
   total_batch_latency_ms: number;
   disclaimer: string;
+  mapping_summary?: CsvInspectionResponse | null;
+}
+
+export interface ModelComparisonSummary {
+  model_id: string;
+  model_name: string;
+  feature_group: string;
+  feature_count: number;
+  operating_threshold: number;
+  fraud_count: number;
+  genuine_count: number;
+  average_probability: number;
+  high_or_critical_risk_count: number;
+  latency_ms: number;
+  precision?: number | null;
+  recall?: number | null;
+  f1_score?: number | null;
+  pr_auc?: number | null;
+  roc_auc?: number | null;
+  confusion_matrix?: number[][] | null;
+}
+
+export interface BatchComparisonRow {
+  transaction_id: string;
+  actual_label?: number | null;
+  primary_probability: number;
+  primary_prediction: string;
+  primary_risk_level: string;
+  secondary_probability: number;
+  secondary_prediction: string;
+  secondary_risk_level: string;
+  disagreement: boolean;
+}
+
+export interface BatchComparisonResponse {
+  batch_id?: string | null;
+  filename?: string | null;
+  total_transactions: number;
+  has_ground_truth: boolean;
+  primary_model: ModelComparisonSummary;
+  secondary_model: ModelComparisonSummary;
+  agreement_count: number;
+  agreement_pct: number;
+  disagreement_count: number;
+  disagreement_pct: number;
+  primary_only_fraud_count: number;
+  secondary_only_fraud_count: number;
+  both_fraud_count?: number;
+  both_genuine_count?: number;
+  investigations_created?: number;
+  rows: BatchComparisonRow[];
+  disclaimer: string;
+}
+
+export interface DisagreementHistoryItem {
+  id: number;
+  investigation_id: string;
+  actor_user_id?: number | null;
+  actor_username?: string | null;
+  action_type: string;
+  previous_status?: string | null;
+  new_status?: string | null;
+  previous_priority?: string | null;
+  new_priority?: string | null;
+  notes?: string | null;
+  created_at: string;
+}
+
+export interface DisagreementInvestigationItem {
+  id: number;
+  investigation_id: string;
+  transaction_id: string;
+  batch_id: string;
+  owner_user_id: number;
+  workspace_id: string;
+  visibility: string;
+  lightgbm_probability: number;
+  lightgbm_prediction: string;
+  lightgbm_threshold: number;
+  catboost_probability: number;
+  catboost_prediction: string;
+  catboost_threshold: number;
+  probability_delta: number;
+  disagreement_category: 'LIGHTGBM_ONLY_FRAUD' | 'CATBOOST_ONLY_FRAUD' | 'BOTH_FRAUD' | string;
+  investigation_priority: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW' | string;
+  review_status: 'PENDING' | 'UNDER_REVIEW' | 'CONFIRMED_FRAUD' | 'FALSE_POSITIVE' | 'INCONCLUSIVE' | string;
+  analyst_notes?: string | null;
+  reviewer_id?: number | null;
+  reviewed_at?: string | null;
+  ground_truth_label?: number | null;
+  transaction_amount?: number | null;
+  transaction_type?: string | null;
+  channel?: string | null;
+  sender_id?: string | null;
+  receiver_id?: string | null;
+  transaction_timestamp?: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DisagreementSummaryResponse {
+  total_disagreements: number;
+  lightgbm_only_fraud: number;
+  catboost_only_fraud: number;
+  both_fraud: number;
+  both_genuine: number;
+  unreviewed_count: number;
+  confirmed_fraud_count: number;
+  false_positive_count: number;
+}
+
+export interface DisagreementListResponse {
+  total: number;
+  limit: number;
+  offset: number;
+  summary: DisagreementSummaryResponse;
+  items: DisagreementInvestigationItem[];
+}
+
+export interface DisagreementAnalysisBlock {
+  flagged_model: string;
+  cleared_model: string;
+  probability_delta: number;
+  lightgbm_threshold_margin: number;
+  catboost_threshold_margin: number;
+  near_threshold_flag: boolean;
+  additional_features_only_in_combined: string[];
+  additional_feature_values: Record<string, unknown>;
+  objective_summary: string;
+}
+
+export interface DisagreementDetailResponse {
+  investigation: DisagreementInvestigationItem;
+  transaction_metadata: Record<string, unknown>;
+  analysis: DisagreementAnalysisBlock;
+  history: DisagreementHistoryItem[];
+}
+
+export interface ModelShapFeatureItem {
+  feature_name: string;
+  raw_value?: string | number | boolean | null;
+  shap_value: number;
+  direction: 'INCREASES_FRAUD_RISK' | 'DECREASES_FRAUD_RISK' | string;
+}
+
+export interface ModelExplainabilityBlock {
+  model_id: string;
+  model_name: string;
+  available: boolean;
+  unavailable_reason?: string | null;
+  calibrated_probability?: number | null;
+  operating_threshold?: number | null;
+  predicted_label?: string | null;
+  top_positive_contributors: ModelShapFeatureItem[];
+  top_negative_contributors: ModelShapFeatureItem[];
+}
+
+export interface FeatureImportanceComparisonItem {
+  feature_name: string;
+  lightgbm_shap?: number | null;
+  catboost_shap?: number | null;
+  raw_value?: string | number | boolean | null;
+}
+
+export interface DisagreementExplainabilityResponse {
+  investigation_id: string;
+  transaction_id: string;
+  lightgbm_explanation: ModelExplainabilityBlock;
+  catboost_explanation: ModelExplainabilityBlock;
+  feature_importance_comparison: FeatureImportanceComparisonItem[];
+  evidence_note: string;
 }
 
 // -------------------------------------------------------------

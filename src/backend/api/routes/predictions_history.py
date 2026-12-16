@@ -6,6 +6,7 @@ api/routes/predictions_history.py — Relational Prediction History Endpoints
 from datetime import datetime
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from src.backend.db.dependencies import get_db
@@ -43,8 +44,10 @@ def list_predictions(
         if owner_id is None:
             raise HTTPException(status_code=403, detail="User ownership context required.")
         query = query.filter(
-            PredictionModel.owner_user_id.is_not(None),
-            PredictionModel.owner_user_id == owner_id,
+            or_(
+                PredictionModel.owner_user_id == owner_id,
+                PredictionModel.analysis_user_id == owner_id,
+            )
         )
 
     if model_name:
@@ -83,9 +86,12 @@ def get_prediction_details(
             detail=f"Prediction record with id '{prediction_id}' not found."
         )
     owner_id = principal_owner_id(principal)
-    if not is_admin_principal(principal) and (
-        pred.owner_user_id is None or owner_id is None or pred.owner_user_id != owner_id
-    ):
+    has_access = (
+        is_admin_principal(principal)
+        or (owner_id is not None and pred.owner_user_id == owner_id)
+        or (owner_id is not None and getattr(pred, "analysis_user_id", None) == owner_id)
+    )
+    if not has_access:
         raise HTTPException(
             status_code=403,
             detail="You do not have permission to access this prediction record."

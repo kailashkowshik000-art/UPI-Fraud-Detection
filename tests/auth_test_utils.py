@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import uuid
 from fastapi.testclient import TestClient
+from sqlalchemy import text
 from sqlalchemy.orm import sessionmaker
 
 from src.backend.core.config import settings
@@ -25,6 +26,18 @@ TestSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=test_eng
 
 def ensure_test_schema() -> None:
     Base.metadata.create_all(bind=test_engine)
+    with test_engine.begin() as conn:
+        for ddl in (
+            "ALTER TABLE transactions ADD COLUMN IF NOT EXISTS batch_id VARCHAR(64)",
+            "ALTER TABLE transactions ADD COLUMN IF NOT EXISTS workspace_id VARCHAR(64) NOT NULL DEFAULT 'private'",
+            "ALTER TABLE transactions ADD COLUMN IF NOT EXISTS visibility VARCHAR(32) NOT NULL DEFAULT 'PRIVATE'",
+            "ALTER TABLE transactions ADD COLUMN IF NOT EXISTS shared_with_user_ids JSON",
+            "ALTER TABLE predictions ADD COLUMN IF NOT EXISTS analysis_user_id BIGINT REFERENCES users(id) ON DELETE SET NULL",
+            "ALTER TABLE predictions ADD COLUMN IF NOT EXISTS batch_id VARCHAR(64)",
+            "ALTER TABLE predictions ADD COLUMN IF NOT EXISTS workspace_id VARCHAR(64) NOT NULL DEFAULT 'private'",
+            "ALTER TABLE fraud_alerts ADD COLUMN IF NOT EXISTS batch_id VARCHAR(64)",
+        ):
+            conn.execute(text(ddl))
     with TestSessionLocal() as session:
         seed_model_registry(session)
 

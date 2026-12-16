@@ -63,6 +63,9 @@ class BatchPredictionRequest(BaseModel):
         "optimized_lightgbm_app",
         description="Model identifier to evaluate on entire batch."
     )
+    workspace_id: str = Field("private", description="Workspace scope: 'private' or 'shared_demo'")
+    visibility: str = Field("PRIVATE", description="Visibility: 'PRIVATE', 'SHARED_DEMO', or 'SHARED'")
+    filename: Optional[str] = Field(None, description="Optional uploaded CSV filename")
 
 
 class BatchSummary(BaseModel):
@@ -73,15 +76,96 @@ class BatchSummary(BaseModel):
     fraud_prevalence_pct: float
     average_calibrated_probability: float
     high_or_critical_risk_count: int
+    high_risk_count: int = 0
+    critical_risk_count: int = 0
     operating_threshold: float
 
 
 class BatchPredictionResponse(BaseModel):
     """Complete response for batch evaluation."""
+    batch_id: Optional[str] = None
+    workspace_id: str = "private"
+    visibility: str = "PRIVATE"
     model_id: str
     summary: BatchSummary
     predictions: List[SinglePredictionResponse]
     total_batch_latency_ms: float
+    disclaimer: str
+    mapping_summary: Optional[Dict[str, Any]] = None
+
+
+class CsvInspectionResponse(BaseModel):
+    """Result of flexible CSV column & schema inspection prior to scoring."""
+    filename: Optional[str] = None
+    model_id: str
+    feature_group: str
+    total_rows_detected: int
+    total_columns_detected: int
+    valid_rows_count: int
+    invalid_rows_count: int
+    mapped_columns: Dict[str, str]
+    mapped_count: int
+    derived_features: List[str]
+    derived_count: int
+    ignored_columns: List[str]
+    ignored_count: int
+    ambiguous_columns: Dict[str, List[str]]
+    missing_essential_fields: List[Dict[str, str]]
+    missing_count: int
+    duplicate_transaction_ids: List[str]
+    row_issues: List[Dict[str, Any]]
+    status_messages: List[str]
+    can_score: bool
+
+
+class ModelComparisonSummary(BaseModel):
+    model_id: str
+    model_name: str
+    feature_group: str
+    feature_count: int
+    operating_threshold: float
+    fraud_count: int
+    genuine_count: int
+    average_probability: float
+    high_or_critical_risk_count: int
+    latency_ms: float
+    precision: Optional[float] = None
+    recall: Optional[float] = None
+    f1_score: Optional[float] = None
+    pr_auc: Optional[float] = None
+    roc_auc: Optional[float] = None
+    confusion_matrix: Optional[List[List[int]]] = None
+
+
+class BatchComparisonRow(BaseModel):
+    transaction_id: str
+    actual_label: Optional[int] = None
+    primary_probability: float
+    primary_prediction: str
+    primary_risk_level: str
+    secondary_probability: float
+    secondary_prediction: str
+    secondary_risk_level: str
+    disagreement: bool
+
+
+class BatchComparisonResponse(BaseModel):
+    batch_id: Optional[str] = None
+    filename: Optional[str] = None
+    total_transactions: int
+    has_ground_truth: bool = False
+    primary_model: ModelComparisonSummary
+    secondary_model: ModelComparisonSummary
+    agreement_count: int
+    agreement_pct: float
+    disagreement_count: int
+    disagreement_pct: float
+    primary_only_fraud_count: int
+    secondary_only_fraud_count: int
+    both_fraud_count: int = 0
+    both_genuine_count: int = 0
+    investigations_created: int = 0
+    rows: List[BatchComparisonRow]
     disclaimer: str
 
 
