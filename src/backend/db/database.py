@@ -5,7 +5,15 @@ Configures the SQLAlchemy 2.0 engine, connection pool, and scoped sessionmaker.
 Provides connectivity checks and connection validation for PostgreSQL.
 """
 
+import os
 from typing import Dict, Any
+
+if "PSYCOPG_IMPL" not in os.environ:
+    try:
+        import psycopg_binary._psycopg  # noqa: F401
+    except ImportError:
+        os.environ["PSYCOPG_IMPL"] = "python"
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, Session
 from src.backend.core.config import settings

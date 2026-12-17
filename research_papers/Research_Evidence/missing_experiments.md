@@ -1,0 +1,12 @@
+# Missing & Pending Experiments Log
+
+To maintain strict scientific honesty, no results are fabricated for unexecuted algorithms or unavailable real-world datasets. Below is the exact inventory of pending experiments and an executable plan for future work:
+
+| Experiment ID | Target Paper | Description | Reason Currently Missing | Proposed Experimental Protocol |
+| :--- | :--- | :--- | :--- | :--- |
+| **EXP-P2-01** | Paper 2 | **Isolation Forest Benchmark** (`n_estimators=200`, `contamination=0.05`) | Host Windows Application Control blocked `sklearn.ensemble._hist_gradient_boosting.histogram` DLL during `sklearn.ensemble` import. | Execute in Linux/Docker CI container on `validation.csv` (`N=5,000` & `30,000`) and `upi_fraud_demo_20k.csv`; compare PR-AUC, ROC-AUC, and runtime against LOF, PCA, OCSVM, and DBSCAN. |
+| **EXP-P2-02** | Paper 2 | **Deep Autoencoder (PyTorch/TensorFlow)** reconstruction error detector | Not implemented in `src/ml_lab/unsupervised_lab.py`. | Train a symmetric MLP Autoencoder (`93 -> 48 -> 16 -> 48 -> 93`, ReLU, Adam, MSE loss) strictly on unlabelled training partitions; score out-of-time validation reconstruction MSE. |
+| **EXP-P2-03** | Paper 2 | **K-Means Distance-to-Centroid** anomaly scorer (`k in {5, 10, 20}`) | Not implemented in `src/ml_lab/unsupervised_lab.py`. | Fit `KMeans` on RobustScaled numeric + OHE features; use Euclidean distance to nearest cluster centroid as anomaly score; evaluate elbow/silhouette + post-hoc PR-AUC. |
+| **EXP-P2-04** | Paper 2 | **Hybrid Supervised–Unsupervised Cascade** on `synthetic_2026` | Phase 4 MAD/SVD features were fused in Phase 5–7 (`100k`), but `LOF`/`OCSVM` scores have not been fused into Stage 6–8 (`200k`). | Evaluate two-stage cascade: Stage 1 unsupervised pre-filter/feature augmentation + Stage 2 `optimized_lightgbm_app` scoring on `stage8_34k`. |
+| **EXP-P1-01** | Paper 1 | **Real-World NPCI / Bank Production Validation** | All datasets (`upi_transactions.csv`, `synthetic_2026`, `custom_80k_20k`) are synthetic simulations (`DATASET_AUTHENTICITY_AUDIT.md`). | Partner with a licensed PSP/bank under NDA to evaluate drift, calibration stability, and analyst triage accuracy on anonymized live UPI traffic. |
+| **EXP-P1-02** | Paper 1 | **Multi-Seed Statistical Significance Testing** (paired DeLong / bootstrap CIs) | Stage 5–7 and Phase 5–7 used fixed `random_state=42`. | Run 5-seed Optuna/SMOTENC training and compute 95% bootstrap confidence intervals for PR-AUC and F1 differences. |
